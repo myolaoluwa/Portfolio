@@ -115,8 +115,14 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
         assert.ok(html.includes('https://calendly.com/hello-delightech/30min'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
         assert.ok(html.includes('href="/#services"'));
-        if (path === '/work/elara' || path === '/work/cashflow') {
+        if (path === '/work/elara') {
           assert.ok(html.includes('The live product may require sign-in'));
+        }
+        if (path === '/work/cashflow') {
+          assert.ok(html.includes('href="https://www.cashflowapp.biz"'));
+          assert.ok(html.includes('Visit official website'));
+          assert.ok(html.includes('https://play.google.com/store/apps/details?id=biz.cashflowapp.mobile'));
+          assert.ok(!html.includes('cashflow-delight12.vercel.app'));
         }
       }
       if (path === '/privacy') {

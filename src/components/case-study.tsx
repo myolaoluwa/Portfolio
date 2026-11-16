@@ -84,12 +84,12 @@ export function CaseStudy({ study }: { study: Study }) {
             </a>
             {study.liveUrl && (
               <a href={study.liveUrl} target="_blank" rel="noreferrer">
-                Open live app <ArrowUpRight size={16} />
+                {study.slug === "cashflow" ? "Visit official website" : "Open live app"} <ArrowUpRight size={16} />
               </a>
             )}
             <PlayStoreLink project={study.slug} />
           </div>
-          {study.liveUrl && <p className={styles.visualNote}>The live product may require sign-in. You can explore the interface and workflow below without an account.</p>}
+          {study.liveUrl && study.slug !== "cashflow" && <p className={styles.visualNote}>The live product may require sign-in. You can explore the interface and workflow below without an account.</p>}
           <dl className={styles.facts}>
             <div>
               <dt>Built for</dt>

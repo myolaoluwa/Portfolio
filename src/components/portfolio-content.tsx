@@ -5,6 +5,7 @@ import { ProjectVideo } from "@/components/project-video";
 import { ContactPanel } from "@/components/contact-panel";
 import { PlayStoreLink, ProjectContext, SelectedWorkProof } from "@/components/studio-trust";
 import { DeferredDashboard } from "@/components/deferred-dashboard";
+import { WebsiteShowcase } from "@/components/website-showcase";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CodeXml, MapPin } from "lucide-react";
 
 const capabilityGroups = [
@@ -102,10 +103,19 @@ export function PortfolioContent({ services, engagement, insights }: {
             </h2>
           </div>
           <p>
-            Explore our own products and collaborative builds. See the
-            workflows, interfaces and engineering decisions behind each one—then
-            imagine what we could build for your business.
+            Author websites, web applications and mobile products. Explore
+            what we’ve built, how it works and the next step it makes possible
+            for the people using it.
           </p>
+        </div>
+        <nav aria-label="Selected work categories" className="work-category-links">
+          <a href="#websites">Websites <ArrowDownRight size={15} aria-hidden="true" /></a>
+          <a href="#applications">Web & mobile applications <ArrowDownRight size={15} aria-hidden="true" /></a>
+        </nav>
+        <WebsiteShowcase />
+        <div id="applications" className="application-work-heading">
+          <span className="section-index">WEB & MOBILE APPLICATIONS</span>
+          <h3>Products built for everyday use.</h3>
         </div>
         <SelectedWorkProof />
         <article className="featured-project elara-project">
@@ -220,7 +230,7 @@ export function PortfolioContent({ services, engagement, insights }: {
             <span>03</span>
             <span>FINTECH · WEB + MOBILE APP</span>
             <span className="status-chip status-prototype">
-              GOOGLE PLAY CLOSED TESTING
+              AVAILABLE ON GOOGLE PLAY
             </span>
           </div>
           <div className="feature-title-row">
@@ -249,11 +259,11 @@ export function PortfolioContent({ services, engagement, insights }: {
               Read the case study <ArrowRight size={15} />
             </Link>
             <a
-              href="https://cashflow-delight12.vercel.app"
+              href="https://www.cashflowapp.biz"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
-              Open web app <ArrowUpRight size={15} />
+              Visit official website <ArrowUpRight size={15} />
             </a>
             <PlayStoreLink project="cashflow" />
           </div>

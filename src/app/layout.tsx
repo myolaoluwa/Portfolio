@@ -56,7 +56,7 @@ const serifNormal = Instrument_Serif({
 export const metadata: Metadata = {
   title: "DelighTech — Web & Mobile Software Studio | Olaoluwa, CEO",
   description:
-    "Hire DelighTech for business websites, web applications, mobile apps, and ongoing product improvements. Meet Olaoluwa, CEO, and explore the studio’s work.",
+    "Hire DelighTech for business and author websites, web applications, mobile apps and product improvements. Explore real websites and products built by our studio.",
   metadataBase: siteUrl,
   robots: { index: indexingEnabled, follow: indexingEnabled },
   authors: [{ name: "Olaoluwa Moshood", url: "https://github.com/myolaoluwa" }],

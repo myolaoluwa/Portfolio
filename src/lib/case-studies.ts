@@ -202,7 +202,7 @@ export const caseStudies: Record<CaseStudy["slug"], CaseStudy> = {
     },
     boundaries:
       "Real-user usage is confirmed by DelighTech, without user counts or measured business-impact claims. The public Google Play listing was verified on November 2, 2026. The source repository is private, and previews use illustrative records rather than customer finances; they may differ from the current store version. Installation availability depends on Google Play’s device and regional requirements.",
-    liveUrl: "https://cashflow-delight12.vercel.app",
+    liveUrl: "https://www.cashflowapp.biz",
     next: { name: "Oracle", href: "/work/oracle" },
   },
   oracle: {

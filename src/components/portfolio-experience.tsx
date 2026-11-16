@@ -29,7 +29,7 @@ const cinematicChapters = [
       </>
     ),
     description:
-      "DelighTech designs and builds websites, web applications, and mobile apps for businesses—from the first product decision to launch.",
+      "DelighTech designs and builds websites for businesses and authors, alongside web and mobile applications—from the first idea to launch.",
     product: "DELIGHTECH",
     screenTitle: "A useful place to begin",
   },

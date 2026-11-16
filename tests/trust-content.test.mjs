@@ -59,6 +59,7 @@ test("Cashflow reflects its verified public Google Play release without impact c
   const { caseStudies } = moduleFrom("src/lib/case-studies.ts");
   const cashflow = caseStudies.cashflow;
   assert.match(cashflow.status, /Available on Google Play/);
+  assert.equal(cashflow.liveUrl, "https://www.cashflowapp.biz");
   assert.match(cashflow.result.body, /Cashflow: Business Cashbook, published by DelighTech/);
   assert.match(cashflow.boundaries, /November 2, 2026/);
   assert.doesNotMatch(JSON.stringify(cashflow), /closed testing|not yet available|no app-store release/);
@@ -67,4 +68,15 @@ test("Cashflow reflects its verified public Google Play release without impact c
     assert.equal(caseStudies[slug].format, 'walkthrough');
     assert.doesNotMatch(caseStudies[slug].status, /real users|finished product/i);
   }
+});
+
+test("Cashflow public links and launch copy do not regress to the Vercel preview", () => {
+  const card = fs.readFileSync("src/components/portfolio-content.tsx", "utf8").split('className="featured-project cashflow-project"')[1]?.split('className="featured-project nomi-project"')[0];
+  assert.ok(card, "Cashflow card exists");
+  assert.match(card, /href="https:\/\/www\.cashflowapp\.biz"/);
+  assert.match(card, /Visit official website/);
+  assert.match(card, /AVAILABLE ON GOOGLE PLAY/);
+  assert.doesNotMatch(card, /cashflow[^"\s]*vercel\.app|CLOSED TESTING/);
+  const { serviceOffers } = moduleFrom("src/lib/services.ts");
+  assert.doesNotMatch(JSON.stringify(serviceOffers), /store link will be added when supplied/);
 });

@@ -26,6 +26,7 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
       assert.ok(ready, `Production server did not start: ${output}`);
     }
     const paths = ['/', '/privacy', '/work/elara', '/work/cashflow', '/work/oracle', '/work/nomi', '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements'];
+    paths.push('/solutions/author-websites');
     const insightsResponse = await fetch(new URL('/insights', base));
     assert.equal(insightsResponse.status, 200);
     const insightsHtml = await insightsResponse.text();
@@ -126,6 +127,7 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
         }
       }
       if (path === '/privacy') {
+        assert.ok(html.includes('Optional analytics is disabled'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
         assert.ok(html.includes('US hosting region'));
         assert.ok(html.includes('six-month analytics data-retention period'));
@@ -144,7 +146,7 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
     assert.equal(sitemapResponse.status, 200);
     const sitemap = await sitemapResponse.text();
     const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-    assert.deepEqual(locations.sort(), paths.map(path => new URL(path, canonicalOrigin).href).sort());
+    assert.deepEqual(locations.sort(), indexable ? paths.map(path => new URL(path, canonicalOrigin).href).sort() : []);
     const missingResponse = await fetch(new URL('/not-a-real-page', base));
     assert.equal(missingResponse.status, 404);
     assert.match(await missingResponse.text(), /name="robots" content="noindex"/);

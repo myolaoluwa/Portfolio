@@ -20,6 +20,22 @@ Olaoluwa confirmed `https://delightech.net` as the production domain.
 
 ## Optional analytics — configuration-dependent
 
+### November 15, 2026 — disabled at the owner's request
+
+The root layout no longer mounts either `AnalyticsPreferences` or
+`PerformanceMetrics`. This removes the permission prompt and floating
+preferences button and stops optional page/event/vitals collection, even when
+the build has valid provider settings and the browser has an old saved consent.
+No tracking is silently enabled in place of consent. The privacy notice now
+describes disabled collection and distinguishes historical Umami retention
+from current visits. Provider configuration and historical account data were
+not deleted; the reusable adapter remains unmounted for a possible future
+review. `test:performance` now checks no UI or collection across routes/reloads
+with absent, declined and previously granted choices.
+
+This is a local change until an approved release. The earlier configuration
+history below describes the previously enabled implementation.
+
 ### November 2, 2026 configuration repair
 
 The ignored local configuration contained a malformed website UUID. It was

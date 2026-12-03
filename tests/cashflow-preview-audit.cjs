@@ -13,7 +13,9 @@ const base = process.env.BASE_URL || 'http://localhost:3000';
         await page.goto(`${base}${route}`);
         const figure = page.locator('figure[aria-label="CASHFLOW source-based dashboard preview with sample data"]');
         if (route === '/') {
-          await page.locator('.cashflow-project').scrollIntoViewIfNeeded();
+          // Target the actual lazy preview, not the top of a potentially tall
+          // article. The card's text can be visible before the preview is near.
+          await page.locator('[data-deferred-project="cashflow"]').scrollIntoViewIfNeeded();
         }
         await figure.waitFor();
         const layout = await figure.evaluate(element => {

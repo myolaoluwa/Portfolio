@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "./seo-metadata";
 
 export type CaseStudy = {
   slug: "elara" | "cashflow" | "oracle" | "nomi";
@@ -378,30 +379,5 @@ export const caseStudies: Record<CaseStudy["slug"], CaseStudy> = {
 export function caseStudyMetadata(study: CaseStudy): Metadata {
   const title = `${study.name} ${study.format === "walkthrough" ? "Product Walkthrough" : "Case Study"} — DelighTech`;
   const url = `/work/${study.slug}`;
-  return {
-    title,
-    description: study.introduction,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description: study.introduction,
-      url,
-      type: "website",
-      siteName: "DelighTech",
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: "DelighTech software studio — led by Olaoluwa, CEO",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: study.introduction,
-      images: ["/opengraph-image"],
-    },
-  };
+  return pageMetadata({ title, description: study.introduction, path: url });
 }

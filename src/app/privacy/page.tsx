@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo-metadata";
 import Link from "next/link";
 import styles from "./privacy.module.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy notice — DelighTech",
   description:
-    "How DelighTech handles optional portfolio analytics, browser preferences, and privacy enquiries.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy notice — DelighTech",
-    description: "Clear information about optional analytics and your choices.",
-    url: "/privacy",
-  },
-};
+    "How DelighTech handles website delivery, enquiries, external services and privacy questions. Optional portfolio analytics is disabled.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const email = "hello@delightech.net";
@@ -32,10 +27,10 @@ export default function PrivacyPage() {
           <span className={styles.eyebrow}>DELIGHTECH / YOUR PRIVACY</span>
           <h1>Privacy notice</h1>
           <p>
-            What this portfolio collects, why we use optional analytics, and how
-            you stay in control.
+            What this portfolio processes, how enquiries work, and how to
+            contact us about your privacy.
           </p>
-          <span className={styles.updated}>Last updated: October 10, 2026</span>
+          <span className={styles.updated}>Last updated: November 15, 2026</span>
         </div>
         <section>
           <h2>1. Who is responsible</h2>
@@ -74,95 +69,38 @@ export default function PrivacyPage() {
             >
               Calendly’s privacy notice
             </a>
-            . Opening the link does not grant consent to portfolio analytics.
+            . Optional portfolio analytics is disabled.
           </p>
         </section>
         <section>
           <h2>3. Optional analytics</h2>
           <p>
-            When configured, we use Umami Cloud only after you select{" "}
-            <strong>Allow analytics</strong>. This helps us understand which
-            projects visitors explore and whether they reach contact options.
-            It also helps us identify loading and interaction problems.
-          </p>
-          <p>
-            With the same permission, we send Core Web Vitals samples for
-            loading speed (LCP), responsiveness (INP) and layout stability (CLS).
-            These contain a rounded timing or score, its performance category,
-            a coarse compact/wide viewport category and the known document
-            pathname. We do not send performance-entry details, element text,
-            resource URLs or metric identifiers. Browser timing observations
-            stay local when consent is absent or withdrawn; no previous samples
-            are queued for later transmission.
-          </p>
-          <p>
-            Our integration sends a known portfolio pathname, the hostname, an
-            event name, and sometimes a project name. Events include page
-            visits, project and service section views, contact section views,
-            project-link clicks, full project-video plays, and clicks on enabled
-            email links and the Calendly booking link. A contact or booking-link
-            click is not evidence that an enquiry was sent or a meeting booked.
-            Known page visits include the homepage, project stories and service
-            pages, the Insights hub and published articles; the privacy notice
-            itself is excluded from collection.
-          </p>
-          <p>
-            We do not include query strings, URL fragments, referrers, form
-            contents, email addresses, or an assigned visitor ID in analytics
-            payloads. Muted hover previews are not recorded as full video plays.
-            We do not enable advertising trackers, session replay, or
-            cross-device identity tracking.
-          </p>
-          <p>
-            Umami nevertheless receives network information, including your IP
-            address and browser headers. It can derive pseudonymous session
-            identifiers from this information. Our use of minimal payloads does
-            not mean no personal data is processed. Read{" "}
-            <a
-              href="https://docs.umami.is/docs/sessions"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Umami’s session documentation
-            </a>{" "}
-            and{" "}
-            <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">
-              its privacy policy
-            </a>
-            .
+            Optional analytics is disabled on this portfolio. We do not load
+            the Umami integration or send portfolio page views, interaction
+            events or Core Web Vitals samples to it. No analytics permission
+            prompt or preferences button is displayed. We do not enable
+            advertising trackers, session replay or cross-device identity tracking.
           </p>
         </section>
         <section>
           <h2>4. Your choices and browser storage</h2>
           <p>
-            You can decline optional analytics and continue using the portfolio.
-            If you previously allowed it, use the{" "}
-            <strong>Analytics preferences</strong> button to turn it off.
-            Withdrawal stops future collection by this integration; it does not
-            automatically erase records already received by Umami.
-          </p>
-          <p>
-            We store only your analytics choice in browser local storage under{" "}
-            <code>delightech.analytics-choice</code>. This is a preference, not
-            a visitor identifier or tracking cookie. It remains until you change
-            your choice or clear this website’s browser storage. Clearing it
-            means you will be asked again.
-          </p>
-          <p>
-            Do Not Track and Global Privacy Control override an earlier consent
-            choice. If browser storage is unavailable, optional collection stays
-            off. No analytics consent controls appear when analytics is
-            unconfigured or those privacy signals prevent collection.
+            You can browse without making an analytics choice. A previous
+            version may have stored a choice under{" "}
+            <code>delightech.analytics-choice</code> in browser local storage.
+            The current version does not use that saved preference to activate
+            tracking, even if you previously allowed analytics. You may remove
+            the old preference by clearing this website’s browser storage.
           </p>
         </section>
         <section>
           <h2>5. Providers, retention, and other websites</h2>
           <p>
-            We use Umami Cloud’s free Hobby plan in the US hosting region, with
-            a six-month analytics data-retention period. Analytics records are
-            held in that account; the portfolio does not maintain a separate
-            analytics database. This means optional analytics data is processed
-            in the United States, including for visitors outside the US. See{" "}
+            Previously collected, consented analytics records may remain in
+            DelighTech’s Umami Cloud Hobby account in the US hosting region,
+            subject to its six-month analytics data-retention period. Disabling
+            collection does not automatically delete those historical records.
+            The portfolio does not maintain a separate analytics database. See{" "}
             <a
               href="https://docs.umami.is/docs/cloud/faq"
               target="_blank"
@@ -176,8 +114,8 @@ export default function PrivacyPage() {
           <p>
             Links to GitHub, project apps, stores, or other external services
             take you to independently operated websites. Their own policies
-            apply. We do not send form contents or contact details to Umami
-            through this integration.
+            apply. The portfolio does not send form contents or contact details
+            to Umami.
           </p>
         </section>
         <section>

@@ -1,19 +1,8 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/lib/case-studies";
-import { siteUrl } from "@/lib/site-config";
-import { serviceOffers } from "@/lib/services";
-import { getPublishedInsights } from "@/lib/insights";
+import { indexingEnabled, siteUrl } from "@/lib/site-config";
+import { getPublicSeoPages } from "@/lib/seo-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getPublishedInsights();
-  return [
-    "/",
-    "/privacy",
-    ...Object.values(caseStudies).map(({ slug }) => `/work/${slug}`),
-    ...serviceOffers.map(({ slug }) => `/services/${slug}`),
-    ...(articles.length ? ["/insights", ...articles.map(article => `/insights/${article.slug}`)] : []),
-  ].map((path) => {
-    const article = articles.find(entry => path === `/insights/${entry.slug}`);
-    return { url: new URL(path, siteUrl).href, ...(article ? { lastModified: article.updatedAt || article.publishedAt! } : {}) };
-  });
+  if (!indexingEnabled) return [];
+  return getPublicSeoPages().map(({ path, lastModified }) => ({ url: new URL(path, siteUrl).href, ...(lastModified ? { lastModified } : {}) }));
 }

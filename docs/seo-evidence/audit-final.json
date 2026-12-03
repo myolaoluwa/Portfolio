@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-03T15:14:08.109Z",
+  "base": "http://localhost:3123",
+  "pages": [
+    {
+      "path": "/",
+      "title": "DelighTech — Web & Mobile Software Studio | Olaoluwa, CEO",
+      "description": "Hire DelighTech for business and author websites, web applications, mobile apps and product improvements. Explore real websites and products built by our studio.",
+      "h1": "Good software begins with a better question.",
+      "htmlBytes": 136652,
+      "schemaTypes": [
+        "Organization",
+        "WebSite"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy notice — DelighTech",
+      "description": "How DelighTech handles website delivery, enquiries, external services and privacy questions. Optional portfolio analytics is disabled.",
+      "h1": "Privacy notice",
+      "htmlBytes": 21988,
+      "schemaTypes": [
+        "Organization",
+        "WebSite"
+      ]
+    },
+    {
+      "path": "/work/elara",
+      "title": "Elara Case Study — DelighTech",
+      "description": "Bringing meetings, tasks, follow-ups, and executive context into one workspace—with AI assistance that stays grounded in the work.",
+      "h1": "Elara A connected workspace for a day full of moving parts.",
+      "htmlBytes": 85683,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/work/cashflow",
+      "title": "Cashflow Case Study — DelighTech",
+      "description": "A cashbook workspace for separating business records, recording money movement, and controlling who can change each book.",
+      "h1": "Cashflow Business money, organized around the way people work.",
+      "htmlBytes": 83275,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/work/oracle",
+      "title": "Oracle Product Walkthrough — DelighTech",
+      "description": "Oracle brings unusual on-chain activity into a radar workspace, explains why it was flagged, and connects the signal to the tokens and wallets behind it. On-chain activity means transactions recorded on a blockchain.",
+      "h1": "Oracle Understand a market signal before following it.",
+      "htmlBytes": 74530,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/work/nomi",
+      "title": "Nomi Product Walkthrough — DelighTech",
+      "description": "Nomi is a personal dashboard that brings recorded spending, activities, tasks, habits, and goals together. Watch the film or follow the guide below—no account is needed to understand the experience.",
+      "h1": "Nomi Bring money, time, and daily progress into one picture.",
+      "htmlBytes": 78116,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/services/business-websites",
+      "title": "Business Website Design & Development — DelighTech",
+      "description": "Business website design and development from DelighTech: clear service messaging, responsive interfaces, enquiry paths and a considered launch plan.",
+      "h1": "Business websites designed for a clearer next step.",
+      "htmlBytes": 40896,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/services/web-applications",
+      "title": "Custom Web Application Development — DelighTech",
+      "description": "DelighTech builds web applications around real workflows: dashboards, accounts, connected data and scoped integrations, from product decisions to launch.",
+      "h1": "Custom web applications built around your business.",
+      "htmlBytes": 39860,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/services/mobile-apps",
+      "title": "Mobile App Development Services — DelighTech",
+      "description": "Mobile app development from DelighTech: mobile-first workflows, connected interfaces and Android delivery where appropriate, with platform requirements scoped up front.",
+      "h1": "Mobile app development for everyday workflows.",
+      "htmlBytes": 39100,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/services/ongoing-improvements",
+      "title": "Website & App Improvements — DelighTech",
+      "description": "Website and app improvements from DelighTech: scoped interface fixes, performance investigation, feature work and regression checks without an unnecessary rebuild.",
+      "h1": "Website and app improvements, without starting over.",
+      "htmlBytes": 40275,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/solutions/author-websites",
+      "title": "Author Website Design & Development — DelighTech",
+      "description": "Author websites with clear book pages, ebook-ordering journeys and Amazon paperback links. Explore two real websites built by DelighTech and discuss your own.",
+      "h1": "Author websites that bring your story and books together.",
+      "htmlBytes": 34419,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "path": "/insights",
+      "title": "Insights — Software & Product Decisions | DelighTech",
+      "description": "Practical perspectives on planning websites, web applications and mobile products, from the DelighTech studio.",
+      "h1": "Better decisions.More useful software.",
+      "htmlBytes": 23514,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/insights/how-to-scope-a-web-application",
+      "title": "How to scope a web application before development — DelighTech",
+      "description": "A practical guide to defining users, workflows, priorities and acceptance criteria before commissioning a web application.",
+      "h1": "How to scope a web application before development",
+      "htmlBytes": 33897,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "Article",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/insights/responsive-website-or-mobile-app",
+      "title": "Responsive website or mobile app: what should your business build? — DelighTech",
+      "description": "Choose a delivery format around your users’ tasks, device needs and release responsibilities—not simply because an app sounds more advanced.",
+      "h1": "Responsive website or mobile app: what should your business build?",
+      "htmlBytes": 34101,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "Article",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "/insights/prepare-for-software-discovery-call",
+      "title": "What to prepare before hiring a software development studio — DelighTech",
+      "description": "A practical discovery checklist covering goals, workflows, scope, evidence, access and the commercial questions to clarify before a software build.",
+      "h1": "What to prepare before hiring a software development studio",
+      "htmlBytes": 33536,
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "Article",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "pageCount": 15,
+  "reachablePages": 15,
+  "externalLinks": 14,
+  "errors": [],
+  "warnings": []
+}

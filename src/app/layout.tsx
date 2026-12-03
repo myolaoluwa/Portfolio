@@ -8,9 +8,7 @@ import {
 import "./globals.css";
 import "./refinements.css";
 import { indexingEnabled, siteUrl } from "@/lib/site-config";
-import { AnalyticsPreferences } from "@/components/analytics-preferences";
 import { OrganizationData } from "@/components/structured-data";
-import { PerformanceMetrics } from "@/components/performance-metrics";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -61,16 +59,10 @@ export const metadata: Metadata = {
   robots: { index: indexingEnabled, follow: indexingEnabled },
   authors: [{ name: "Olaoluwa Moshood", url: "https://github.com/myolaoluwa" }],
   creator: "DelighTech",
-  keywords: [
-    "software studio",
-    "DelighTech",
-    "web application development",
-    "mobile app development",
-    "web design",
-    "mobile product",
-    "Next.js",
-    "Capacitor",
-  ],
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   icons: {
     icon: "/delightech-mark.svg",
   },
@@ -113,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable} ${serifNormal.variable}`}
     >
-      <body><OrganizationData />{children}<AnalyticsPreferences /><PerformanceMetrics /></body>
+      <body><OrganizationData />{children}</body>
     </html>
   );
 }

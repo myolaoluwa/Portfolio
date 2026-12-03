@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
         // script policy needs separate nonce/static-rendering verification.
         { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ...(["preview", "development"].includes(process.env.VERCEL_ENV || "") || process.env.SITE_INDEXING_ENABLED === "false"
+          ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
       ],
     }];
   },

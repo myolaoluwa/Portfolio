@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Local mocked-collector audit. */
+/* eslint-disable @typescript-eslint/no-require-imports -- Local analytics-disabled regression audit. */
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.BASE_URL || 'http://localhost:3000';
@@ -21,38 +21,16 @@ const base = process.env.BASE_URL || 'http://localhost:3000';
       const page = await context.newPage();
       await page.goto(base, { waitUntil: 'networkidle' });
       const configured = await page.getByRole('button', { name: /Analytics preferences|Allow analytics/ }).count() > 0;
-      if (choice === null) {
-        const decline = page.getByRole('button', { name: 'Decline', exact: true });
-        if (await decline.isVisible()) await decline.click();
-      }
+      assert.equal(configured, false, 'Analytics UI must not be mounted');
+      assert.equal(await page.locator('script[src*="umami"]').count(), 0, 'No external tracker script');
       await page.locator('.cinema-skip').click();
-      if (choice === 'granted' && configured) {
-        await page.waitForFunction(() => document.querySelector('#work') !== null);
-        // LCP finalises after the first trusted interaction, not by a fake
-        // metric event. Allow asynchronous observer and collector callbacks.
-        for (let attempt = 0; attempt < 100 && !requests.some(r => r.payload?.name === 'web_vital_lcp'); attempt++) {
-          await new Promise(resolve => setTimeout(resolve, 50));
-        }
-        assert.equal(requests.filter(r => r.payload?.name === 'web_vital_lcp').length, 1);
-        const sample = requests.find(r => r.payload.name === 'web_vital_lcp').payload;
-        assert.equal(sample.url, '/');
-        assert.ok(sample.data.value >= 0);
-        assert.equal(sample.data.unit, 'ms');
-        assert.equal(sample.data.scope, 'document');
-        assert.deepEqual(Object.keys(sample.data).sort(), ['rating', 'scope', 'unit', 'value', 'viewport']);
-        await page.getByRole('button', { name: 'Analytics preferences' }).click();
-        await page.getByRole('button', { name: 'Turn analytics off' }).click();
-        assert.equal(await page.evaluate(() => localStorage.getItem('delightech.analytics-choice')), 'denied');
-        await page.waitForLoadState('networkidle');
-        const count = requests.length;
-        await page.reload({ waitUntil: 'networkidle' });
-        await page.locator('.cinema-skip').click();
-        assert.equal(requests.length, count, 'No collection after withdrawal');
-        console.log('PASS real LCP callback, minimal mocked payload and withdrawal across reload');
-      } else {
-        assert.equal(requests.length, 0, 'No collection without consent/configuration');
-        console.log(`PASS no collection: ${choice ?? 'no choice'}${configured ? '' : ' / unconfigured'}`);
+      for (const route of ['/work/cashflow', '/services/business-websites', '/privacy', '/']) {
+        await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
+        assert.equal(await page.getByRole('button', { name: /Analytics preferences|Allow analytics/ }).count(), 0);
       }
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(requests.length, 0, 'No collection, including previously granted consent');
+      console.log(`PASS analytics disabled across navigation/reload: ${choice ?? 'no saved choice'}`);
       await context.close();
     }
   } finally { await browser.close(); }

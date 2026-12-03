@@ -24,6 +24,7 @@ test("Vercel preview and development cannot accidentally enable indexing", () =>
   for (const VERCEL_ENV of ["preview", "development"]) {
     assert.equal(configuration({ VERCEL_ENV, SITE_INDEXING_ENABLED: "true" }).indexingEnabled, false);
   }
+  assert.equal(configuration({ NODE_ENV: "development" }).indexingEnabled, false);
 });
 
 test("canonical origin rejects insecure or non-origin values", () => {

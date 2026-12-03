@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "./seo-metadata";
 
 export const serviceOffers = [
   {
@@ -70,9 +71,5 @@ export function serviceMetadata(service: ServiceOffer): Metadata {
   };
   const title = `${titles[service.slug]} — DelighTech`;
   const url = `/services/${service.slug}`;
-  return {
-    title, description: service.description, alternates: { canonical: url },
-    openGraph: { title, description: service.description, url, type: "website", siteName: "DelighTech", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "DelighTech web and mobile software studio" }] },
-    twitter: { card: "summary_large_image", title, description: service.description, images: ["/opengraph-image"] },
-  };
+  return pageMetadata({ title, description: service.description, path: url });
 }

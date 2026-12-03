@@ -1,5 +1,9 @@
 # Phase 4 — search acquisition and international positioning
 
+> Historical phase record. The current release has 15 eligible public URLs and
+> optional analytics disabled. See [SEO-AUDIT.md](SEO-AUDIT.md) for current evidence
+> and [SEO-DEPLOYMENT-CHECKLIST.md](SEO-DEPLOYMENT-CHECKLIST.md) for configuration.
+
 ## Implemented locally
 
 Four substantive, statically rendered English service pages:

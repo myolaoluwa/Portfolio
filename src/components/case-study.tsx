@@ -67,7 +67,7 @@ export function CaseStudy({ study }: { study: Study }) {
           <p className={styles.category}>{study.category}</p>
           <ProjectContext project={study.slug} />
           <h1 id="case-title">
-            {study.name}
+            {study.name}{" "}
             <span>{study.title}</span>
           </h1>
           <p className={styles.introduction}>{study.introduction}</p>

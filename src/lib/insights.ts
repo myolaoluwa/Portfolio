@@ -118,6 +118,9 @@ export function getPublishedInsights(entries: Insight[] = insights) {
   return entries.filter(entry =>
     entry.published && entry.reviewed && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug) &&
     entry.title.trim() && entry.description.trim() && entry.author.trim() &&
+    !entries.some(other => other !== entry && other.published && other.reviewed && (
+      other.slug === entry.slug || other.title.trim().toLowerCase() === entry.title.trim().toLowerCase() ||
+      other.description.trim().toLowerCase() === entry.description.trim().toLowerCase())) &&
     validDate(entry.publishedAt) && (!entry.updatedAt || (validDate(entry.updatedAt) && entry.updatedAt >= entry.publishedAt!)) &&
     entry.sections.length > 0 && entry.sections.every(section =>
       section.heading.trim() && section.paragraphs.length > 0 && section.paragraphs.every(text => text.trim())),

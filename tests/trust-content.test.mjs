@@ -3,9 +3,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
+import nodePath from "node:path";
 
 function moduleFrom(path) {
-  const context = { exports: {}, URL };
+  const context = { exports: {}, URL, process: { env: {} }, require: name => {
+    assert.ok(name.startsWith("."), "Only local data modules are loaded by this test");
+    return moduleFrom(nodePath.resolve(nodePath.dirname(path), `${name}.ts`));
+  } };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(path, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText, context);

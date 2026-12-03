@@ -1,5 +1,11 @@
 # DelighTech SEO roadmap
 
+> Historical October roadmap. Current December 3 implementation, configuration,
+> evidence and remaining account actions are recorded in [SEO-AUDIT.md](SEO-AUDIT.md)
+> and [SEO-DEPLOYMENT-CHECKLIST.md](SEO-DEPLOYMENT-CHECKLIST.md). In particular,
+> optional browser analytics is now disabled by owner choice; the consent-based
+> setup described below is historical, not an instruction to reactivate it.
+
 Objective: attract qualified enquiries from international business buyers, not maximise irrelevant traffic. Work through these stages in order. Timing below is a working cadence, not a ranking forecast. No top-position, lead-volume or indexing guarantee is made.
 
 ## 1. Baseline and search eligibility — first week

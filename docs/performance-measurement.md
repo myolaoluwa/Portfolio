@@ -1,5 +1,10 @@
 # Consented performance measurement
 
+> Current status — December 3, 2026: optional analytics and browser Web Vitals
+> collection are disabled by owner choice. The adapter described below is
+> dormant. See [SEO-MAINTENANCE.md](SEO-MAINTENANCE.md) for the current workflow
+> and [SEO-AUDIT.md](SEO-AUDIT.md) for fresh laboratory evidence.
+
 Local implementation — October 11, 2026. Uses the existing Umami collector and
 Next's built-in `next/web-vitals` hook; no new package, account or environment
 variable is required. Hosting still needs the existing public analytics values

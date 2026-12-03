@@ -20,4 +20,4 @@ const hostedPreview =
   process.env.VERCEL_ENV === "preview" ||
   process.env.VERCEL_ENV === "development";
 export const indexingEnabled =
-  !hostedPreview && process.env.SITE_INDEXING_ENABLED !== "false";
+  !hostedPreview && process.env.NODE_ENV !== "development" && process.env.SITE_INDEXING_ENABLED !== "false";

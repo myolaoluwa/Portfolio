@@ -68,6 +68,7 @@ export function WebsiteShowcase() {
       <div className={styles.nextStep}>
         <p><strong>Your website should make the next step clear.</strong> We build websites for authors, businesses and the people they want to reach.</p>
         <Link href="/services/business-websites">Explore website development <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link href="/solutions/author-websites">Website design for authors <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
       <p className={styles.note}>Screenshots show the sites as reviewed; live content may change. Ordering links demonstrate the reader journey, not verified sales results. Amazon handles orders placed on Amazon.</p>
     </section>

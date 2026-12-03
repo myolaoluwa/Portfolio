@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --test tests/seo.test.mjs tests/insights.test.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -21,11 +22,14 @@
     "test:accessibility": "node tests/accessibility-audit.cjs",
     "test:browser": "node tests/browser-check.cjs",
     "test:production": "node tests/production-check.cjs",
-    "test:operations": "node scripts/operations-check.mjs"
+    "test:operations": "node scripts/operations-check.mjs",
+    "test:seo": "node tests/seo-audit.cjs",
+    "test:seo-lab": "node tests/seo-lab.cjs",
+    "seo:indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",
-    "next": "16.4.4",
+    "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -36,7 +40,7 @@
     "@types/react-dom": "^19",
     "axe-core": "4.14.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "16.4.6",
     "playwright": "1.64.0",
     "tailwindcss": "^4",
     "typescript": "^5"

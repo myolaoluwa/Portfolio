@@ -1,0 +1,33 @@
+{
+  "type": "Local Chrome laboratory; not Lighthouse or real-user percentiles; INP not measured",
+  "conditions": "390x844, reduced motion, CPU 4x, 3 Mbps down, 1 Mbps up, 150ms latency, browser cache disabled, 6s observation, 3 samples",
+  "samples": [
+    {
+      "lcp": 1472,
+      "cls": 0,
+      "ttfb": 214,
+      "transferred": 284438,
+      "javascriptBytes": 156715,
+      "overflow": false
+    },
+    {
+      "lcp": 1288,
+      "cls": 0,
+      "ttfb": 166.40000000037253,
+      "transferred": 284438,
+      "javascriptBytes": 156715,
+      "overflow": false
+    },
+    {
+      "lcp": 1288,
+      "cls": 0,
+      "ttfb": 159.2000000011176,
+      "transferred": 284438,
+      "javascriptBytes": 156715,
+      "overflow": false
+    }
+  ],
+  "medianLcp": 1288,
+  "medianCls": 0,
+  "medianJavascriptBytes": 156715
+}

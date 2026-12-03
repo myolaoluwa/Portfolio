@@ -5,6 +5,7 @@ import { InsightsShell } from "@/components/insights-shell";
 import { StructuredData } from "@/components/structured-data";
 import { getInsight, getPublishedInsights, readingMinutes } from "@/lib/insights";
 import { siteUrl } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo-metadata";
 import styles from "@/components/service-page.module.css";
 
 export const dynamicParams = false;
@@ -17,11 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) notFound();
   const url = `/insights/${article.slug}`;
   const title = `${article.title} — DelighTech`;
-  return {
-    title, description: article.description, alternates: { canonical: url },
-    openGraph: { title, description: article.description, url, type: "article", publishedTime: article.publishedAt!, modifiedTime: article.updatedAt || article.publishedAt!, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title, description: article.description, images: ["/opengraph-image"] },
-  };
+  return pageMetadata({ title, description: article.description, path: url, article: { publishedTime: article.publishedAt!, modifiedTime: article.updatedAt || article.publishedAt! } });
 }
 
 export default async function InsightPage({ params }: Props) {

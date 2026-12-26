@@ -13,7 +13,7 @@ export type AnalyticsEvent =
   | "contact_view"
   | "project_open"
   | "contact_click"
-  | "booking_click"
+  | "brief_open"
   | "video_play";
 
 // Classify only approved destinations. No address, destination URL, or booking
@@ -21,11 +21,11 @@ export type AnalyticsEvent =
 export function analyticsLinkEvent(href: string):
   | { name: AnalyticsEvent; project?: string }
   | null {
-  const project = /^\/work\/(elara|cashflow|oracle|nomi)\/?$/.exec(href)?.[1];
+  const project = /^\/work\/(portlix|cashflow|oracle|bookforge|story|edmund-katso|pj-ray)\/?$/.exec(href)?.[1];
   if (project) return { name: "project_open", project };
   if (href.startsWith("mailto:")) return { name: "contact_click" };
-  if (href === "https://calendly.com/hello-delightech/30min")
-    return { name: "booking_click" };
+  if (href === "/start")
+    return { name: "brief_open" };
   return null;
 }
 
@@ -68,7 +68,7 @@ export function privacySignalEnabled() {
 
 export function trackEvent(name: AnalyticsEvent, project?: string) {
   const data =
-    project && /^(elara|cashflow|oracle|nomi|bizflow)$/.test(project)
+    project && /^(portlix|cashflow|oracle|bookforge|story|edmund-katso|pj-ray)$/.test(project)
       ? { project }
       : undefined;
   sendAnalyticsEvent(name, window.location.pathname, data);
@@ -88,7 +88,7 @@ function sendAnalyticsEvent(
   }
   // Only known portfolio paths and project names are ever sent.
   const normalized = path.replace(/\/$/, "");
-  if (!/^\/(?:work\/(?:elara|cashflow|oracle|nomi)\/?|services\/(?:business-websites|web-applications|mobile-apps|ongoing-improvements)\/?)?$/.test(path) && normalized !== "/insights" && !analyticsInsightPaths.includes(normalized)) return false;
+  if (!/^\/(?:work\/(?:portlix|cashflow|oracle|bookforge|story|edmund-katso|pj-ray)\/?|services\/(?:business-websites|web-applications|mobile-apps|ongoing-improvements)\/?)?$/.test(path) && normalized !== "/insights" && !analyticsInsightPaths.includes(normalized)) return false;
   void fetch(config.endpoint, {
     method: "POST",
     credentials: "omit",

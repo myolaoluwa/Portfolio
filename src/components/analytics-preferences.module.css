@@ -5,10 +5,10 @@
   left: 16px;
   width: min(440px, calc(100vw - 32px));
   padding: 20px;
-  background: #f1f3ec;
-  color: #18211d;
-  border: 1px solid #4f5d52;
-  box-shadow: 0 8px 32px #18211d30;
+  background: #f8f6f2;
+  color: #101e30;
+  border: 1px solid #495565;
+  box-shadow: 0 8px 32px #101e3030;
   font: 13px/1.6 var(--sans);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
@@ -37,9 +37,9 @@
   cursor: pointer;
   font: 12px var(--sans);
   padding: 10px 14px;
-  background: #18211d;
+  background: #101e30;
   color: #fafbf7;
-  border: 1px solid #4f5d52;
+  border: 1px solid #495565;
   min-height: 44px;
 }
 .preferences {

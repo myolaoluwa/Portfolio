@@ -1,0 +1,97 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+require("./agency-browser.cjs")(
+  "opening and flight",
+  async ({ page, base, assert, click }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    const skip = page.getByRole("button", { name: "Skip intro" });
+    await skip.waitFor();
+    await skip.click();
+    await click("Replay cinematic intro");
+    await skip.waitFor();
+    await page.keyboard.press("Escape");
+    assert.ok(await skip.isHidden());
+    await page.reload();
+    assert.ok(await skip.isHidden());
+    const bird = page.locator('button[aria-label^="Click me"]');
+    await bird.waitFor();
+    const rest = async () => page.waitForTimeout(3230);
+    const scroll = async (y) =>
+      page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
+    await page.waitForTimeout(2350);
+    const home = await bird.boundingBox();
+    await scroll(180);
+    await page.waitForTimeout(400);
+    assert.ok(await bird.isVisible(), "Pip should take time to fly out");
+    await scroll(1100);
+    await bird.waitFor({ state: "hidden" });
+    await page.locator("#pip-work").evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
+    await rest();
+    assert.equal(await page.locator('#pip-work [aria-label^="Click me"]').count(), 1);
+    await scroll(1250);
+    await bird.waitFor({ state: "hidden" });
+    assert.ok(await bird.isHidden(), "No fixed bird covering project images");
+    await scroll(0);
+    await rest();
+    assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2);
+    await bird.click();
+    await page.getByRole("dialog").waitFor();
+    await page.keyboard.press("Escape");
+
+    const perch = page.locator("#pip-perch");
+    const checkFeet = async () => {
+      const branch = await perch.boundingBox();
+      const pip = await bird.boundingBox();
+      assert.ok(Math.abs(pip.x + (pip.width * 140) / 248 - branch.x) < 2);
+      assert.ok(Math.abs(pip.y + (pip.height * 146) / 190 - branch.y) < 2);
+    };
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      const y = await perch.evaluate(
+        (el) => scrollY + el.getBoundingClientRect().top - 422,
+      );
+      await scroll(y);
+      await page.waitForTimeout(700);
+      assert.ok(
+        (await bird.boundingBox()).width < (width === 390 ? 112 : 153),
+        "Pip approaches from the clouds",
+      );
+      await rest();
+      await checkFeet();
+      await scroll(y + 60);
+      await page.waitForTimeout(110);
+      await checkFeet();
+      await scroll(y + 500);
+      await rest();
+      assert.ok(await bird.isHidden(), "Pip leaves the tree and disappears");
+      await scroll(y);
+      await rest();
+      await checkFeet();
+      await bird.click();
+      await page.getByRole("dialog").waitFor();
+      await page.keyboard.press("Escape");
+      await scroll(0);
+      await rest();
+    }
+    await page.locator("#contact").evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+    await rest();
+    await page.locator('#pip-contact [aria-label^="Click me"]').click();
+    await page.getByRole("link", {name:"Send your idea"}).waitFor();
+    await page.keyboard.press("Escape");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await perch.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(80);
+    assert.equal(
+      await bird.evaluate(
+        (el) =>
+          el
+            .getAnimations({ subtree: true })
+            .filter((a) => a.playState === "running").length,
+      ),
+      0,
+    );
+  },
+).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

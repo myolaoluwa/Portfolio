@@ -36,6 +36,6 @@ export default async function InsightPage({ params }: Props) {
       {article.references && <section className={styles.section} aria-labelledby="references-title"><h2 id="references-title">Further reading</h2><ul>{article.references.map(reference => <li key={reference.href}><a className={styles.inlineLink} href={reference.href}>{reference.title}</a></li>)}</ul></section>}
     </article>
     <nav className={styles.related} aria-label="Related reading">{article.related.map(link => <Link key={link.href} href={link.href}>{link.title}</Link>)}</nav>
-    <section className={styles.close}><h2>Put the thinking into practice.</h2><p>Discuss your project with the DelighTech team.</p><div className={styles.actions}><a className={styles.primary} href="https://calendly.com/hello-delightech/30min" target="_blank" rel="noopener noreferrer">Book a discovery call ↗</a><Link href="/insights">All insights</Link></div></section>
+    <section className={styles.close}><h2>Put the thinking into practice.</h2><p>Discuss your project with the DelighTech team.</p><div className={styles.actions}><a className={styles.primary} href="/start">Start a project ↗</a><Link href="/insights">All insights</Link></div></section>
   </InsightsShell>;
 }

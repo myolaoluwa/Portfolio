@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00.900 --> 00:02.366
+There's money in your wallet.
+
+00:02.386 --> 00:04.547
+So why can't you buy a coffee?
+
+00:05.500 --> 00:06.745
+Because it's scattered.
+
+00:06.765 --> 00:08.173
+Some SOL.
+
+00:08.193 --> 00:09.276
+Some dollars.
+
+00:09.296 --> 00:10.461
+A few tokens.
+
+00:10.481 --> 00:13.015
+And the merchant only wants one thing.
+
+00:13.035 --> 00:15.998
+So now you're a trader, standing at a counter.
+
+00:16.018 --> 00:17.322
+Which one do I sell?
+
+00:17.342 --> 00:18.460
+How much?
+
+00:18.480 --> 00:20.804
+Will it even go through?
+
+00:22.700 --> 00:23.702
+This is Nomi.
+
+00:23.721 --> 00:25.211
+Many assets in.
+
+00:25.230 --> 00:26.858
+One payment out.
+
+00:29.200 --> 00:30.562
+Scan the invoice.
+
+00:30.582 --> 00:32.511
+Nomi reads your wallet, follows your
+
+00:32.531 --> 00:35.101
+rules, and builds the payment for you.
+
+00:35.121 --> 00:37.458
+You asked to always keep twenty-five dollars
+
+00:37.478 --> 00:40.081
+in stablecoins, so it only uses what's above
+
+00:40.102 --> 00:43.309
+that, and covers the rest with a little SOL.
+
+00:43.329 --> 00:46.141
+Every choice is explained before you sign.
+
+00:46.162 --> 00:47.326
+And the merchant receives
+
+00:47.346 --> 00:49.705
+exactly what's on the invoice.
+
+00:51.000 --> 00:52.373
+But how does Nomi know which
+
+00:52.393 --> 00:54.648
+tokens to trust with your payment?
+
+00:54.669 --> 00:55.763
+CoinGecko.
+
+00:55.783 --> 00:57.840
+And not as a price ticker in the corner.
+
+00:57.861 --> 01:00.592
+CoinGecko is the decision engine.
+
+01:02.900 --> 01:05.764
+Every asset has to pass four checks.
+
+01:05.977 --> 01:06.932
+Identity.
+
+01:06.952 --> 01:08.580
+Is this really the token it claims
+
+01:08.600 --> 01:11.309
+to be, matched by its mint address?
+
+01:11.329 --> 01:12.748
+Liquidity.
+
+01:12.768 --> 01:15.860
+Is there real depth in its on-chain pools?
+
+01:15.880 --> 01:17.056
+Freshness.
+
+01:17.076 --> 01:19.796
+Is this data less than two minutes old?
+
+01:19.816 --> 01:20.794
+And fairness.
+
+01:20.814 --> 01:22.396
+Does the live swap quote agree
+
+01:22.416 --> 01:24.845
+with CoinGecko's reference price?
+
+01:26.900 --> 01:28.900
+Here it is, on live data.
+
+01:28.920 --> 01:30.920
+This wallet holds Mango.
+
+01:30.940 --> 01:32.488
+CoinGecko shows twenty-nine
+
+01:32.508 --> 01:34.438
+thousand dollars of liquidity.
+
+01:34.458 --> 01:35.924
+The rule says fifty.
+
+01:35.944 --> 01:38.316
+So Nomi leaves it out, tells you exactly
+
+01:38.336 --> 01:41.242
+why, and builds the payment without it.
+
+01:41.262 --> 01:43.018
+CoinGecko even prices every
+
+01:43.038 --> 01:44.899
+euro and pound invoice.
+
+01:44.919 --> 01:46.443
+Take it away, and Nomi won't
+
+01:46.463 --> 01:48.937
+touch a volatile token at all.
+
+01:50.900 --> 01:51.960
+Then everything becomes
+
+01:51.980 --> 01:53.817
+one Solana transaction.
+
+01:53.837 --> 01:56.012
+Two swaps, routed through Jupiter.
+
+01:56.032 --> 01:56.998
+One payment.
+
+01:57.018 --> 01:58.159
+One signature.
+
+01:58.179 --> 02:01.264
+Either all of it happens, or none of it does.
+
+02:01.477 --> 02:04.069
+Simulated against live mainnet, the merchant's
+
+02:04.089 --> 02:07.250
+balance rises by the exact invoice amount.
+
+02:07.270 --> 02:08.990
+To the last decimal.
+
+02:10.100 --> 02:12.170
+And before your wallet even opens,
+
+02:12.190 --> 02:14.678
+your phone inspects every instruction.
+
+02:14.698 --> 02:16.164
+Right merchant.
+
+02:16.184 --> 02:17.534
+Right amount.
+
+02:17.554 --> 02:18.845
+Nothing hidden.
+
+02:18.866 --> 02:22.106
+Change a single byte, and Nomi stops it.
+
+02:24.400 --> 02:26.017
+Across one hundred simulated
+
+02:26.037 --> 02:27.991
+wallets, a standard single-token
+
+02:28.011 --> 02:30.475
+router completed sixty payments.
+
+02:30.495 --> 02:32.577
+Nomi completed seventy-seven.
+
+02:32.597 --> 02:35.478
+And it never broke a single spending rule.
+
+02:37.400 --> 02:38.192
+Your wallet.
+
+02:38.213 --> 02:39.168
+Your rules.
+
+02:39.188 --> 02:40.120
+One payment.
+
+02:40.140 --> 02:41.001
+Nomi.
+
+02:41.022 --> 02:42.998
+Built for Solana Seeker.

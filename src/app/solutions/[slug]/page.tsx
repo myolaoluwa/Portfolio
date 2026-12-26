@@ -31,7 +31,7 @@ export default async function SolutionPage(props: Props) {
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">DelighTech</Link><span aria-hidden="true">/</span><span aria-current="page">{entry.name}</span></nav>
     <section className={styles.hero}>
       <span className={styles.eyebrow}>{entry.name.toUpperCase()}</span><h1>{entry.heading}</h1><p>{entry.introduction}</p>
-      <div className={styles.actions}><a className={styles.primary} href="https://calendly.com/hello-delightech/30min" target="_blank" rel="noopener noreferrer">{entry.cta} ↗</a><a href="#solution-examples">Explore the work ↓</a></div>
+      <div className={styles.actions}><a className={styles.primary} href="/start">{entry.cta} ↗</a><a href="#solution-examples">Explore the work ↓</a></div>
     </section>
     <section className={styles.split}><h2>Built around your goals.</h2><p>{entry.audience}</p></section>
     <section className={styles.section} id="solution-examples"><h2>Explore the work behind the offer.</h2><div className={styles.proof}>{entry.proof.map(item => <article key={item.href}>
@@ -40,7 +40,7 @@ export default async function SolutionPage(props: Props) {
     </article>)}</div></section>
     {entry.sections.map(section => <section className={styles.split} key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
     <section className={styles.section}><h2>Questions before we begin.</h2>{entry.questions.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
-    <section className={styles.close}><h2>{entry.closingTitle}</h2><p>{entry.closingBody}</p><div className={styles.actions}><a className={styles.primary} href="https://calendly.com/hello-delightech/30min" target="_blank" rel="noopener noreferrer">Book a discovery call ↗</a><a href="mailto:hello@delightech.net">Email DelighTech ↗</a></div></section>
+    <section className={styles.close}><h2>{entry.closingTitle}</h2><p>{entry.closingBody}</p><div className={styles.actions}><a className={styles.primary} href="/start">Start a project ↗</a><a href="mailto:hello@delightech.net">Email DelighTech ↗</a></div></section>
     <nav className={styles.related} aria-label="Related services and guidance">{entry.related.map(item => <Link key={item.href} href={item.href}>{item.title} →</Link>)}</nav>
   </InsightsShell>;
 }

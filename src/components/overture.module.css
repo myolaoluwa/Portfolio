@@ -1,0 +1,130 @@
+.screen {
+  display: none;
+}
+.cue[data-playing] + .screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #0d261e;
+  isolation: isolate;
+  animation: reveal 2.35s ease-in-out forwards;
+}
+.screen:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #071f16b3, #0e291c47 55%, #071e14cc),
+    url(/media/skyline.webp) 58% center / cover;
+  animation: push 2.4s cubic-bezier(0.22, 0.55, 0.32, 1) both;
+}
+.screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #133421 10%, #173c2b77 63%, transparent);
+  mix-blend-mode: color;
+  z-index: -1;
+}
+.title {
+  display: grid;
+  justify-items: center;
+  gap: 19px;
+  text-shadow: 0 4px 26px #0915248c;
+  animation: signature 2.1s ease-out both;
+}
+.title strong {
+  line-height: 1;
+  font-weight: 550;
+  font-size: clamp(51px, 8.5vw, 138px);
+  letter-spacing: -0.078em;
+}
+.title span {
+  font: 500 clamp(10px, 1vw, 16px) var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+}
+.title svg {
+  color: var(--accent);
+  width: clamp(145px, 18vw, 280px);
+  height: auto;
+}
+.title path + path {
+  stroke-dasharray: 1;
+  animation: trace 1.15s ease-out backwards;
+}
+.title circle {
+  animation: sunrise 1s 0.14s ease-out backwards;
+}
+.screen button {
+  position: absolute;
+  bottom: 5%;
+  right: 6%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 19px;
+  font-size: 14px;
+  background: #0814268c;
+  border: 1px solid #fff6;
+  border-radius: 28px;
+}
+.screen button:hover {
+  color: var(--ink);
+  background: white;
+}
+@keyframes push {
+  from {
+    transform: scale(1.26) translateY(7%);
+  }
+  to {
+    transform: scale(1.04) translateY(-1%);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sunrise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes signature {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  32%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-17px) scale(1.05);
+  }
+}
+@keyframes reveal {
+  0%,
+  73% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay,
+  .cue[data-playing] + .screen {
+    display: none !important;
+  }
+}

@@ -23,7 +23,7 @@ const base = process.env.BASE_URL || 'http://localhost:3000';
       const configured = await page.getByRole('button', { name: /Analytics preferences|Allow analytics/ }).count() > 0;
       assert.equal(configured, false, 'Analytics UI must not be mounted');
       assert.equal(await page.locator('script[src*="umami"]').count(), 0, 'No external tracker script');
-      await page.locator('.cinema-skip').click();
+      await page.locator('.pitch .outline').click();
       for (const route of ['/work/cashflow', '/services/business-websites', '/privacy', '/']) {
         await page.goto(`${base}${route}`, { waitUntil: 'networkidle' });
         assert.equal(await page.getByRole('button', { name: /Analytics preferences|Allow analytics/ }).count(), 0);

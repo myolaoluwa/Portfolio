@@ -14,7 +14,7 @@ function fixture() {
     navigator: {},
     localStorage: { getItem: (key) => storage.get(key) },
     window: {
-      location: { pathname: "/work/elara", hostname: "delightech.net" },
+      location: { pathname: "/work/portlix", hostname: "delightech.net" },
       innerWidth: 393,
     },
     fetch: (...args) => {
@@ -44,7 +44,7 @@ test("collection requires valid configuration and explicit consent", () => {
   f.api.trackEvent("page_view");
   assert.equal(f.requests.length, 0);
   f.storage.set(f.api.analyticsChoiceKey, "granted");
-  f.api.trackEvent("video_play", "elara");
+  f.api.trackEvent("video_play", "portlix");
   assert.equal(f.requests.length, 1);
   const request = f.requests[0][1];
   assert.equal(request.credentials, "omit");
@@ -52,30 +52,30 @@ test("collection requires valid configuration and explicit consent", () => {
   assert.deepEqual(JSON.parse(request.body).payload, {
     website: "12345678-1234-1234-1234-123456789abc",
     hostname: "delightech.net",
-    url: "/work/elara",
+    url: "/work/portlix",
     name: "video_play",
-    data: { project: "elara" },
+    data: { project: "portlix" },
   });
 });
 
-test("approved booking clicks are intent only and respect consent", () => {
+test("approved brief clicks are intent only and respect consent", () => {
   const f = fixture();
   f.configure();
-  const action = f.api.analyticsLinkEvent("https://calendly.com/hello-delightech/30min");
-  assert.equal(action.name, "booking_click");
-  assert.equal(f.api.analyticsLinkEvent("https://calendly.com/someone-else/30min"), null);
-  assert.equal(f.api.analyticsLinkEvent("https://calendly.com/hello-delightech/30min?email=private"), null);
+  const action = f.api.analyticsLinkEvent("/start");
+  assert.equal(action.name, "brief_open");
+  assert.equal(f.api.analyticsLinkEvent("https://example.org/start"), null);
+  assert.equal(f.api.analyticsLinkEvent("/start?email=private"), null);
   assert.equal(f.api.analyticsLinkEvent("/work/unknown"), null);
-  assert.equal(f.api.analyticsLinkEvent("/work/elara").project, "elara");
+  assert.equal(f.api.analyticsLinkEvent("/work/portlix").project, "portlix");
   assert.equal(f.api.analyticsLinkEvent("mailto:hello@delightech.net").name, "contact_click");
   f.api.trackEvent(action.name);
   assert.equal(f.requests.length, 0);
   f.storage.set(f.api.analyticsChoiceKey, "granted");
   f.api.trackEvent(action.name);
   const payload = JSON.parse(f.requests[0][1].body).payload;
-  assert.equal(payload.name, "booking_click");
+  assert.equal(payload.name, "brief_open");
   assert.equal(payload.data, undefined);
-  assert.equal(JSON.stringify(payload).includes("calendly"), false);
+  assert.equal(JSON.stringify(payload).includes("example.org"), false);
   f.storage.set(f.api.analyticsChoiceKey, "denied");
   f.api.trackEvent(action.name);
   assert.equal(f.requests.length, 1);
@@ -169,7 +169,7 @@ test("Insights measurement requires consent and excludes drafts or unknown artic
 test('Web Vitals send only minimal, deduplicated document samples after consent', () => {
   const f = fixture();
   f.configure();
-  const report = f.api.createWebVitalsReporter('/work/elara');
+  const report = f.api.createWebVitalsReporter('/work/portlix');
   const metric = { name: 'LCP', value: 2722.768, id: 'local-only', entries: [{ url: 'private', text: 'private' }] };
   report(metric);
   assert.equal(f.requests.length, 0);
@@ -196,7 +196,7 @@ test('Web Vitals respect withdrawal, privacy signals, invalid metrics and route 
   const f = fixture();
   f.configure();
   f.storage.set(f.api.analyticsChoiceKey, 'granted');
-  const report = f.api.createWebVitalsReporter('/work/elara');
+  const report = f.api.createWebVitalsReporter('/work/portlix');
   for (const metric of [{ name: 'FCP', value: 20, id: 'x' }, { name: 'LCP', value: NaN, id: 'x' }, { name: 'LCP', value: Infinity, id: 'x' }, { name: 'CLS', value: -1, id: 'x' }, { name: 'INP', value: 20, id: '' }]) report(metric);
   const metric = { name: 'LCP', value: 2500, id: 'not-sent' };
   f.storage.set(f.api.analyticsChoiceKey, 'denied'); report(metric);
@@ -208,7 +208,7 @@ test('Web Vitals respect withdrawal, privacy signals, invalid metrics and route 
   f.context.window.location.pathname = '/privacy'; report(metric);
   f.api.createWebVitalsReporter('/privacy')(metric);
   f.context.window.location.pathname = '/work/cashflow'; report(metric);
-  f.context.window.location.pathname = '/work/elara';
+  f.context.window.location.pathname = '/work/portlix';
   f.context.localStorage.getItem = () => { throw Error('Unavailable'); }; report(metric);
   assert.equal(f.requests.length, 0);
 });

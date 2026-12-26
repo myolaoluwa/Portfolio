@@ -49,7 +49,7 @@ export const insights: Insight[] = [
     ],
     related: [
       { title: "Web application development", href: "/services/web-applications" },
-      { title: "Explore the Elara case study", href: "/work/elara" },
+      { title: "Explore the Portlix case study", href: "/work/portlix" },
     ],
   },
   {

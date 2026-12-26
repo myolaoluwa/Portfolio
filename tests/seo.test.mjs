@@ -48,7 +48,7 @@ test('SEO registry maps unique keyword clusters to actual public pages without i
 
 test('Existing service and project templates retain useful content and complete unique metadata', () => {
   const { serviceOffers, serviceMetadata } = load('src/lib/services.ts');
-  const { caseStudies, caseStudyMetadata } = load('src/lib/case-studies.ts');
+  const { projects: caseStudies, projectMetadata: caseStudyMetadata } = load('src/lib/projects.ts');
   const titles = new Set(), descriptions = new Set();
   const inspect = (metadata, expectedPath) => {
     assert.ok(metadata.title && metadata.description);
@@ -64,8 +64,8 @@ test('Existing service and project templates retain useful content and complete 
   }
   for (const study of Object.values(caseStudies)) {
     inspect(caseStudyMetadata(study), `/work/${study.slug}`);
-    for (const field of ['name', 'title', 'introduction', 'audience', 'scope', 'boundaries']) assert.ok(study[field].trim(), field);
-    assert.ok(study.workflow.length && study.decisions.length && study.result.body.trim());
+    for (const field of ['name', 'title', 'category', 'problem', 'decision', 'benefit']) assert.ok(study[field].trim(), field);
+    assert.ok(study.steps.length >= 3 && study.steps.every(([title, body]) => title && body));
   }
 });
 

@@ -73,6 +73,15 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
       if (!href || /^(mailto:|tel:|javascript:)/.test(href)) continue;
       const target = new URL(href, new URL(path, origin));
       if (target.origin !== origin) { if (target.protocol === 'https:') externals.add(target.href); continue; }
+      // Check downloadable assets independently of the HTML page graph.
+      const mime = target.pathname === '/DelighTech.pdf' ? 'application/pdf'
+        : /^\/media\/[\w/-]+\.webp$/.test(target.pathname) ? 'image/webp' : null;
+      if (mime) {
+        const asset = await fetch(new URL(target.pathname, base), { method: 'HEAD', redirect: 'manual' });
+        check(asset.status === 200 && asset.headers.get('content-type')?.startsWith(mime)
+          && Number(asset.headers.get('content-length')) > 0, `${path}: unavailable asset ${href}`);
+        continue;
+      }
       const targetDoc = documents.get(target.pathname);
       if (!targetDoc) {
         check(false, `${path}: internal page absent from sitemap or broken: ${target.pathname}`);

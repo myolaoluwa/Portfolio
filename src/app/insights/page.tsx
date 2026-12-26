@@ -36,13 +36,13 @@ export default function InsightsPage() {
       </article>)}</div> : <div className={styles.boundary}>
         <h3>Our first studio notes are on the way.</h3>
         <p>We’re preparing practical articles grounded in our work. In the meantime, explore the decisions behind our products and the services we offer.</p>
-        <Link className={styles.inlineLink} href="/work/elara">Explore the Elara case study <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className={styles.inlineLink} href="/work/portlix">Explore the Portlix case study <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>}
     </section>
     <section className={styles.close} aria-labelledby="insights-next-title">
       <span className={styles.eyebrow}>START WITH YOUR QUESTION</span><h2 id="insights-next-title">Working through a product decision?</h2>
       <p>Bring your goal, workflow and constraints. Let’s discuss what a useful next step could look like.</p>
-      <div className={styles.actions}><a className={styles.primary} href="https://calendly.com/hello-delightech/30min" target="_blank" rel="noopener noreferrer">Book a discovery call <ArrowUpRight size={17} aria-hidden="true" /></a><Link href="/services/web-applications">Web application development <ArrowRight size={17} aria-hidden="true" /></Link></div>
+      <div className={styles.actions}><a className={styles.primary} href="/start">Start a project <ArrowUpRight size={17} aria-hidden="true" /></a><Link href="/services/web-applications">Web application development <ArrowRight size={17} aria-hidden="true" /></Link></div>
     </section>
   </InsightsShell>;
 }

@@ -1,43 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import {
-  DM_Mono,
-  DM_Sans,
-  Instrument_Serif,
-  Space_Grotesk,
-} from "next/font/google";
+import { Instrument_Serif, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import "./refinements.css";
+import { Header } from "@/components/showroom";
+import { Footer } from "@/components/footer";
 import { indexingEnabled, siteUrl } from "@/lib/site-config";
 import { OrganizationData } from "@/components/structured-data";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
-  // Keep the metric-adjusted fallback on slow first visits rather than
-  // repainting the largest text block when the font eventually arrives.
-  display: "optional",
-  variable: "--font-display",
-});
-
-const body = DM_Sans({
-  subsets: ["latin"],
-  display: "optional",
-  preload: false,
-  variable: "--font-body",
-});
-
-const mono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
-  preload: false,
-  variable: "--font-mono",
+  variable: "--font-display",
 });
 
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
-  display: "optional",
+  display: "swap",
   variable: "--font-serif",
 });
 
@@ -52,16 +31,20 @@ const serifNormal = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "DelighTech — Web & Mobile Software Studio | Olaoluwa, CEO",
+  title: "DelighTech — Web Design & Software Development Agency",
   description:
-    "Hire DelighTech for business and author websites, web applications, mobile apps and product improvements. Explore real websites and products built by our studio.",
+    "DelighTech creates websites, web and mobile apps, SaaS products, AI workflow automations and UGC videos. Explore our work and request a proposal.",
   metadataBase: siteUrl,
   robots: { index: indexingEnabled, follow: indexingEnabled },
   authors: [{ name: "Olaoluwa Moshood", url: "https://github.com/myolaoluwa" }],
   creator: "DelighTech",
   verification: {
-    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
   icons: {
     icon: "/delightech-mark.svg",
@@ -75,13 +58,13 @@ export const metadata: Metadata = {
     siteName: "DelighTech",
     title: "DelighTech — Web & Mobile Software Studio",
     description:
-      "Business websites, web applications, mobile apps, and product improvements from the DelighTech team, led by Olaoluwa, CEO.",
+      "Custom websites, apps, SaaS, AI automation and UGC video production for teams worldwide.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "DelighTech software studio — led by Olaoluwa Moshood, CEO.",
+        alt: "DelighTech — Digital products that take flight.",
       },
     ],
   },
@@ -89,23 +72,30 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DelighTech — Web & Mobile Software Studio",
     description:
-      "Business websites, web applications, mobile apps, and product improvements from the DelighTech team, led by Olaoluwa, CEO.",
+      "Custom websites, apps, SaaS, AI automation and UGC video production for teams worldwide.",
     images: ["/opengraph-image"],
   },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#18211d",
+  colorScheme: "light",
+  themeColor: "#0b1b2d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable} ${serifNormal.variable}`}
+      className={`${display.variable} ${serif.variable} ${serifNormal.variable}`}
     >
-      <body><OrganizationData />{children}</body>
+      <body>
+        <OrganizationData />
+        <Header />
+        <div id="main" tabIndex={-1}>
+          {children}
+        </div>
+        <Footer />
+      </body>
     </html>
   );
 }

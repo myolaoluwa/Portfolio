@@ -1,4 +1,4 @@
-import { caseStudies } from "./case-studies";
+import { projects } from "./projects";
 import { getPublishedInsights } from "./insights";
 import { serviceOffers } from "./services";
 import { getPublishedSolutions } from "./solutions";
@@ -8,10 +8,24 @@ import { getPublishedSolutions } from "./solutions";
 export function getPublicSeoPages() {
   const articles = getPublishedInsights();
   return [
-    { path: "/" }, { path: "/privacy" },
-    ...Object.values(caseStudies).map(({ slug }) => ({ path: `/work/${slug}` })),
+    { path: "/" },
+    { path: "/work" },
+    { path: "/about" },
+    { path: "/start" },
+    { path: "/privacy" },
+    ...Object.values(projects).map(({ slug }) => ({ path: `/work/${slug}` })),
     ...serviceOffers.map(({ slug }) => ({ path: `/services/${slug}` })),
-    ...getPublishedSolutions().map(({ slug }) => ({ path: `/solutions/${slug}` })),
-    ...(articles.length ? [{ path: "/insights" }, ...articles.map(article => ({ path: `/insights/${article.slug}`, lastModified: article.updatedAt || article.publishedAt! }))] : []),
+    ...getPublishedSolutions().map(({ slug }) => ({
+      path: `/solutions/${slug}`,
+    })),
+    ...(articles.length
+      ? [
+          { path: "/insights" },
+          ...articles.map((article) => ({
+            path: `/insights/${article.slug}`,
+            lastModified: article.updatedAt || article.publishedAt!,
+          })),
+        ]
+      : []),
   ] as { path: string; lastModified?: string }[];
 }

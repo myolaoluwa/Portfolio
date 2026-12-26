@@ -12,7 +12,7 @@ const base = process.env.BASE_URL || 'http://localhost:3000';
       await page.goto(`${base}/insights`);
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-      assert.equal(await page.getByRole('link', { name: /Book a discovery call/ }).getAttribute('href'), 'https://calendly.com/hello-delightech/30min');
+      assert.equal(await page.locator('main').getByRole('link', { name: /Start a project/ }).getAttribute('href'), '/start');
       const articlePaths = await page.locator('main article h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')));
       assert.equal(articlePaths.length, 3);
       if (process.env.AXE_SCRIPT) {

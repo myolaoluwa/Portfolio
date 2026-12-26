@@ -25,7 +25,7 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
       }
       assert.ok(ready, `Production server did not start: ${output}`);
     }
-    const paths = ['/', '/privacy', '/work/elara', '/work/cashflow', '/work/oracle', '/work/nomi', '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements'];
+    const paths = ['/', '/privacy', '/work/portlix', '/work/cashflow', '/work/oracle', '/work/bookforge', '/work/story', '/work/pj-ray', '/work/edmund-katso', '/work', '/start', '/about', '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements','/services/ai-automation','/services/saas-products','/services/ugc-video'];
     paths.push('/solutions/author-websites');
     const insightsResponse = await fetch(new URL('/insights', base));
     assert.equal(insightsResponse.status, 200);
@@ -97,41 +97,46 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
         assert.ok(html.includes('In this article'));
       }
       if (path.startsWith('/services/')) {
-        assert.ok(html.includes('Book a discovery call'));
+        assert.ok(html.includes('Start a project'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
         assert.ok(html.includes('Important boundaries.'));
         assert.ok(html.includes('See the thinking in practice.'));
-        assert.match(html, /href="(?:\/work\/(?:elara|cashflow)|\/)"/);
+        assert.match(html, /href="(?:\/work\/(?:portlix|cashflow|story)|\/)"/);
       }
       if (path === '/') {
         assert.ok(html.includes('Available for new projects'));
-        assert.ok(html.includes('https://calendly.com/hello-delightech/30min'));
+        assert.ok(html.includes('/start'));
         assert.ok(html.includes('DelighTech designs and builds websites, web applications, and mobile apps for businesses'));
-        assert.ok(html.includes('Explore our work'));
-        assert.ok(html.includes('Studio leadership and team'));
-        assert.ok(html.includes('CEO, DelighTech'));
+        assert.ok(html.includes('View work'));
+        assert.ok(html.includes('Meet the studio'));
+        assert.ok(html.includes('Olaoluwa Moshood'));
       }
       if (path.startsWith('/work/')) {
-        assert.ok(html.includes('Have a similar challenge?'));
-        assert.ok(html.includes('https://calendly.com/hello-delightech/30min'));
+        assert.ok(html.includes('Why it matters'));
+        assert.ok(html.includes('/start'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
         assert.ok(html.includes('href="/#services"'));
-        if (path === '/work/elara') {
-          assert.ok(html.includes('The live product may require sign-in'));
+        if (path === '/work/portlix') {
+          assert.ok(html.includes('Product walkthrough'));
         }
         if (path === '/work/cashflow') {
           assert.ok(html.includes('href="https://www.cashflowapp.biz"'));
-          assert.ok(html.includes('Visit official website'));
+          assert.ok(html.includes('Visit Cashflow'));
           assert.ok(html.includes('https://play.google.com/store/apps/details?id=biz.cashflowapp.mobile'));
           assert.ok(!html.includes('cashflow-delight12.vercel.app'));
         }
+      }
+      if (path === '/start') {
+        assert.ok(html.includes('src="https://portlix.site/e/delightech/embed"'));
+        assert.ok(!html.includes('Open directly in Portlix'));
       }
       if (path === '/privacy') {
         assert.ok(html.includes('Optional analytics is disabled'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
         assert.ok(html.includes('US hosting region'));
         assert.ok(html.includes('six-month analytics data-retention period'));
-        assert.ok(html.includes('https://calendly.com/legal/privacy-notice'));
+        assert.ok(html.includes('Portlix receives'));
+        assert.ok(html.includes('your contact details and message'));
         assert.ok(!html.includes('Local preview: privacy contact details are pending'));
         assert.ok(!html.includes('dedicated privacy contact email is being prepared'));
       }

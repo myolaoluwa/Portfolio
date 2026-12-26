@@ -4,10 +4,8 @@ import { pathToFileURL } from 'node:url';
 const origin = 'https://delightech.net';
 const assets = [
   ['/delightech-logo.png', 'image/png'],
-  ['/media/chapter-0.webp', 'image/webp'],
-  ['/media/elara-showcase.mp4', 'video/mp4'],
-  ['/media/nomi-showcase.mp4', 'video/mp4'],
-  ['/media/elara-captions.en.vtt', 'text/vtt'],
+  ['/media/city.webp', 'image/webp'],
+  ['/media/cash-current-dashboard.webp','image/webp'], ['/media/story.webp','image/webp'], ['/media/bookforge.webp','image/webp'], ['/media/01-home.webp','image/webp'],
 ];
 
 // Read-only HTTP checks: no browser scripts, analytics, enquiries or bookings.
@@ -44,8 +42,8 @@ export async function checkOperations({ fetchImpl = fetch, log = console.log, re
     assert.equal(url.origin, origin, 'Sitemap must use the approved HTTPS apex');
     assert.equal(url.search + url.hash, '', 'Sitemap must not contain query/fragment URLs');
   }
-  for (const path of ['/', '/privacy', '/insights', '/work/elara', '/work/cashflow', '/work/oracle', '/work/nomi',
-    '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements']) {
+  for (const path of ['/', '/privacy', '/insights', '/work/portlix', '/work/cashflow', '/work/oracle', '/work/bookforge', '/work/story', '/work/pj-ray', '/work/edmund-katso', '/work', '/start', '/about',
+    '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements','/services/ai-automation','/services/saas-products','/services/ugc-video']) {
     assert.ok(locations.includes(`${origin}${path}`), `Missing essential route: ${path}`);
   }
   log(`PASS sitemap: ${locations.length} unique approved URLs`);
@@ -71,15 +69,15 @@ export async function checkOperations({ fetchImpl = fetch, log = console.log, re
     assert.ok(!/name="robots" content="[^"]*noindex/.test(html), `Page blocks indexing: ${location}`);
     if (location === `${origin}/`) {
       assert.ok(html.includes('mailto:hello@delightech.net'), 'Email enquiry link missing');
-      assert.ok(html.includes('https://calendly.com/hello-delightech/30min'), 'Booking link missing');
+      assert.ok(html.includes('/start'), 'Project brief link missing');
     }
     log(`PASS route: ${new URL(location).pathname}`);
   }
 
-  const redirect = await request('https://www.delightech.net/work/elara?source=operations');
+  const redirect = await request('https://www.delightech.net/work/portlix?source=operations');
   assert.ok([301, 308].includes(redirect.status), 'www must permanently redirect to apex');
   assert.equal(new URL(redirect.headers.get('location'), 'https://www.delightech.net').href,
-    `${origin}/work/elara?source=operations`, 'www redirect must preserve path/query');
+    `${origin}/work/portlix?source=operations`, 'www redirect must preserve path/query');
   await redirect.body?.cancel();
   log('PASS www redirect: permanent, correct direction, path/query preserved');
 

@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/work/elara", destination: "/work", permanent: true },
+      { source: "/work/nomi", destination: "/work#nomi-film", permanent: true },
+    ];
+  },
   images: { qualities: [60, 65, 75] },
   headers() {
     return [{

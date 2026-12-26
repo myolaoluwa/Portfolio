@@ -1,6 +1,6 @@
 .page {
-  background: #f1f3ec;
-  color: #18211d;
+  background: #f7f8f1;
+  color: #13271f;
   min-height: 100svh;
 }
 .page a {
@@ -18,7 +18,7 @@
   left: 12px;
   z-index: 110;
   padding: 12px;
-  background: #f1f3ec;
+  background: #f7f8f1;
   transform: translateY(-150%);
 }
 .skip:focus {
@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid #cbd3c8;
+  border-bottom: 1px solid #d4dbce;
 }
 .header .brand {
   gap: 12px;
@@ -67,7 +67,7 @@
 .eyebrow,
 .updated {
   display: block;
-  color: #4f5d52;
+  color: #46554e;
   font: 11px/1.6 var(--mono);
 }
 .hero h1 {
@@ -77,13 +77,13 @@
 }
 .hero p {
   max-width: 650px;
-  color: #4f5d52;
+  color: #46554e;
   font: 18px/1.7 var(--sans);
   margin: 0 0 22px;
 }
 .pending {
   padding: 22px;
-  background: #e3e9dd;
+  background: #e9eee1;
   border-left: 3px solid #b5412b;
   font: 14px/1.7 var(--sans);
 }
@@ -92,7 +92,7 @@
 }
 .main section {
   padding: 32px 0;
-  border-bottom: 1px solid #cbd3c8;
+  border-bottom: 1px solid #d4dbce;
 }
 .main h2 {
   margin: 0 0 18px;
@@ -100,7 +100,7 @@
 }
 .main section p {
   font: 15px/1.85 var(--sans);
-  color: #4f5d52;
+  color: #46554e;
   margin: 0 0 16px;
 }
 .main section p:last-child {
@@ -111,14 +111,14 @@
   font: 12px var(--mono);
 }
 .main section a {
-  color: #91402d;
+  color: #285837;
   overflow-wrap: anywhere;
 }
 .footer {
-  border-top: 1px solid #cbd3c8;
+  border-top: 1px solid #d4dbce;
   border-bottom: 0;
   flex-wrap: wrap;
-  color: #4f5d52;
+  color: #46554e;
   padding-bottom: 90px;
 }
 @media (max-width: 600px) {

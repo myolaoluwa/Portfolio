@@ -49,6 +49,25 @@ require("./agency-browser.cjs")(
     assert.ok(approaching.width > distant.width * 2 && approaching.x < distant.x);
     await page.waitForFunction(() => !document.querySelector('.hero [data-pip]').parentElement.hasAttribute('data-airborne'));
     const home = await bird.boundingBox();
+    const checkFront = async () => {
+      const pose = await bird.evaluate(el => {
+        const part = name => el.querySelector(`[data-part="${name}"]`);
+        const center = node => {
+          const box = node.getBoundingClientRect();
+          return box.x + box.width/2;
+        };
+        return {
+          front: getComputedStyle(part("front")).opacity,
+          side: getComputedStyle(part("profile")).opacity,
+          offset: center(part("note")) - center(part("front")),
+          upright: part("note").querySelector("text").getScreenCTM().a > 0,
+        };
+      });
+      assert.equal(pose.front, "1");
+      assert.equal(pose.side, "0");
+      assert.ok(pose.upright && Math.abs(pose.offset) < 3);
+    };
+    await checkFront();
     assert.ok(home.width > approaching.width);
     await scroll(180);
     await page.waitForTimeout(400);
@@ -65,6 +84,7 @@ require("./agency-browser.cjs")(
     await scroll(0);
     await rest();
     assert.notEqual(await heading(), firstHeading, "Return from the opposite side");
+    await checkFront();
     assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2);
     await scroll(180);
     await page.waitForTimeout(540);
@@ -78,6 +98,7 @@ require("./agency-browser.cjs")(
 
     const perch = page.locator("#pip-perch");
     const checkFeet = async () => {
+      await checkFront();
       const branch = await perch.boundingBox();
       const pip = await bird.boundingBox();
       assert.ok(Math.abs(pip.x + (pip.width * 140) / 248 - branch.x) < 2);

@@ -64,6 +64,49 @@ function deliverLetter() {
   return note;
 }
 
+function FrontPigeon() {
+  return (
+    <g data-part="front" className={styles.front}>
+      <defs>
+        <radialGradient id="crown" cx=".36" cy=".18" r=".82">
+          <stop stopColor="#9cb1ca" />
+          <stop offset=".38" stopColor="#556d8a" />
+          <stop offset=".71" stopColor="#314462" />
+          <stop offset="1" stopColor="#16293e" />
+        </radialGradient>
+      </defs>
+      <path d="M124 121L123 142L112 146M123 142L129 146M156 121L157 142L168 146M157 142L151 146"
+        stroke="#fa9875" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M108 60C77 81 94 137 140 137C186 137 203 81 172 60Z" fill="url(#plume)" />
+      {[false,true].map(right => (
+        <g key={String(right)} transform={right ? "translate(280 0) scale(-1 1)" : undefined}>
+          <path d="M115 59C94 55 79 72 79 95Q77 115 69 122Q95 124 110 102Z" fill="url(#plume)" />
+          <path d="M80 86Q87 97 103 98L101 105Q88 105 79 94ZM78 99Q87 109 97 110L91 116Q81 114 76 108ZM71 119L89 118L69 123Z" fill="#354561" />
+          <path d="M85 79Q92 62 108 65M86 85Q93 92 98 83" stroke="#e1f0ff" strokeWidth="2" />
+        </g>
+      ))}
+      <path d="M113 39Q114 56 103 70C92 91 121 104 140 108C159 104 188 91 177 70Q166 56 167 39Z" fill="url(#throat)" />
+      <path d="M108 71Q119 80 127 77M172 71Q161 80 153 77M109 79Q118 86 126 84M171 79Q162 86 154 84"
+        stroke="#acffe5" opacity=".58" strokeWidth="2" />
+      <path d="M108 40C108 -1 172 -1 172 40C172 57 154 67 140 67C126 67 108 57 108 40" fill="url(#crown)" />
+      <path d="M113 27Q127 3 155 15Q129 7 113 27" fill="#d9f5ff" />
+      <g className={styles.gaze}>
+        {[122,158].map(x => (
+          <g key={x}>
+            <circle cx={x} cy="39" r="9" fill="#172336" />
+            <circle cx={x} cy="39" r="7.5" fill="#ffb849" />
+            <circle cx={x} cy="39" r="5.5" fill="#121523" />
+            <circle cx={x-2} cy="36.8" r="2.2" fill="white" />
+          </g>
+        ))}
+      </g>
+      <path d="M130 51Q140 41 150 51L140 65Z" fill="#263046" stroke="#edceaa" strokeWidth="1.5" />
+      <path d="M130 51Q132 42 140 46Q148 42 150 51Q140 48 130 51" fill="#fff4dc" />
+      <path d="M133 52L140 51L140 61Z" fill="#65718b" />
+    </g>
+  );
+}
+
 function Pigeon({ note }: { note: string }) {
   return (
     <svg viewBox="0 0 248 190" fill="none" aria-hidden="true">
@@ -92,49 +135,77 @@ function Pigeon({ note }: { note: string }) {
           <stop offset="1" stopColor="#cef379" />
         </linearGradient>
       </defs>
-      <g data-part="tail" className={styles.tail}>
+      <g data-part="profile" className={styles.profile}>
+        <g data-part="tail" className={styles.tail}>
+          <path
+            d="M156 98L234 118L239 128Q237 136 223 134L162 122Z"
+            fill="#52627e"
+          />
+          <path d="M171 102L222 121L215 132L167 116" fill="#212d48" />
+          <path d="M170 99L238 118L232 124L174 113" fill="#aebed6" />
+        </g>
+        <g
+          data-part="feet" className={styles.feet}
+          stroke="#ed8b65"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M131 126L128 143L118 146M128 143L134 146M154 126L150 143L141 146M150 143L158 146" />
+        </g>
+        <FlightWing near={false} />
         <path
-          d="M156 98L234 118L239 128Q237 136 223 134L162 122Z"
-          fill="#52627e"
+          d="M95 76C90 94 84 103 96 120C112 144 167 140 193 112C176 83 123 69 95 76"
+          fill="url(#plume)"
         />
-        <path d="M171 102L222 121L215 132L167 116" fill="#212d48" />
-        <path d="M170 99L238 118L232 124L174 113" fill="#aebed6" />
+        <g data-part="head">
+        <path
+          d="M85 62C80 32 126 26 131 52C134 70 139 72 158 83C146 95 123 109 97 102C86 98 97 79 85 62"
+          fill="url(#throat)"
+        />
+        <path d="M86 55Q92 31 119 41Q98 37 86 55" fill="#efffff" />
+        <path
+          d="M93 74Q103 85 121 78M94 81Q107 94 128 84M101 94Q113 100 124 94"
+          stroke="#b5f4dd"
+          strokeOpacity=".55"
+          strokeWidth="1.5"
+        />
+        <g>
+          <circle cx="101" cy="55" r="7.7" fill="#20263a" />
+          <circle cx="101" cy="55" r="6.4" fill="#ffb849" />
+          <circle cx="100" cy="55" r="4.5" fill="#141526" />
+          <circle cx="98.5" cy="53" r="1.8" fill="white" />
+        </g>
+        <path
+          d="M91 56Q78 56 66 68L89 66L94 61"
+          fill="#35354b"
+          stroke="#edceaa"
+          strokeWidth="1"
+        />
+        <path d="M78 60Q80 51 89 55L92 60L80 62" fill="#fbf5e7" />
+        </g>
+        <g data-part="fold">
+          <path
+            d="M126 104Q132 77 158 82Q185 84 214 119Q171 120 151 116Q128 114 126 104"
+            fill="url(#plume)"
+          />
+          <path
+            d="M151 114Q176 103 166 87L174 91Q185 103 161 116ZM169 117Q187 107 181 96L188 101Q196 110 181 118ZM189 118L197 109L214 119"
+            fill="#39455f"
+          />
+          <path
+            d="M131 96Q146 81 164 90M133 100Q149 112 162 97"
+            stroke="#f4fbff"
+            strokeWidth="2"
+            opacity=".75"
+          />
+        </g>
+        <FlightWing near />
       </g>
-      <g
-        data-part="feet" className={styles.feet}
-        stroke="#ed8b65"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M131 126L128 143L118 146M128 143L134 146M154 126L150 143L141 146M150 143L158 146" />
-      </g>
-      <FlightWing near={false} />
-      <path
-        d="M95 76C90 94 84 103 96 120C112 144 167 140 193 112C176 83 123 69 95 76"
-        fill="url(#plume)"
-      />
-      <g data-part="head">
-      <path
-        d="M85 62C80 32 126 26 131 52C134 70 139 72 158 83C146 95 123 109 97 102C86 98 97 79 85 62"
-        fill="url(#throat)"
-      />
-      <path d="M86 55Q92 31 119 41Q98 37 86 55" fill="#efffff" />
-      <path
-        d="M93 74Q103 85 121 78M94 81Q107 94 128 84M101 94Q113 100 124 94"
-        stroke="#b5f4dd"
-        strokeOpacity=".55"
-        strokeWidth="1.5"
-      />
-      <g className={styles.eye}>
-        <circle cx="101" cy="55" r="7.7" fill="#20263a" />
-        <circle cx="101" cy="55" r="6.4" fill="#ffb849" />
-        <circle cx="100" cy="55" r="4.5" fill="#141526" />
-        <circle cx="98.5" cy="53" r="1.8" fill="white" />
-      </g>
+      <FrontPigeon />
       <g data-part="note" className={styles.note}>
         <path
-          d="M69 67L19 111M69 67L89 111"
+          d="M55 80L19 106M55 80L89 106"
           stroke="#fdd89b"
           strokeWidth="1.8"
         />
@@ -166,31 +237,6 @@ function Pigeon({ note }: { note: string }) {
           {note}
         </text>
       </g>
-      <path
-        d="M91 56Q78 56 66 68L89 66L94 61"
-        fill="#35354b"
-        stroke="#edceaa"
-        strokeWidth="1"
-      />
-      <path d="M78 60Q80 51 89 55L92 60L80 62" fill="#fbf5e7" />
-      </g>
-      <g data-part="fold">
-        <path
-          d="M126 104Q132 77 158 82Q185 84 214 119Q171 120 151 116Q128 114 126 104"
-          fill="url(#plume)"
-        />
-        <path
-          d="M151 114Q176 103 166 87L174 91Q185 103 161 116ZM169 117Q187 107 181 96L188 101Q196 110 181 118ZM189 118L197 109L214 119"
-          fill="#39455f"
-        />
-        <path
-          d="M131 96Q146 81 164 90M133 100Q149 112 162 97"
-          stroke="#f4fbff"
-          strokeWidth="2"
-          opacity=".75"
-        />
-      </g>
-      <FlightWing near />
     </svg>
   );
 }

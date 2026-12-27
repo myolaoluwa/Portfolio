@@ -34,18 +34,20 @@
   /* Flight sets the transform every frame, including the distant first pose. */
   transition: none;
 }
+.profile { opacity: 0; transform-origin: 140px 146px; }
+.front { transform-origin: 140px 146px; }
 .note {
-  transform-origin: 69px 67px;
-  transform: rotate(4deg);
+  transform-origin: 55px 80px;
+  transform: translate(85px, -16px);
   transition: transform 0.22s ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
   .bird:hover .note {
-    transform: rotate(-3deg) scale(1.06);
+    transform: translate(85px, -16px) rotate(-3deg) scale(1.06);
   }
 }
 .bird:active .note {
-  transform: scale(0.96);
+  transform: translate(85px, -16px) scale(0.96);
 }
 @media (max-width: 1000px) {
   .bird {
@@ -379,21 +381,14 @@ body:has(.panel[open]) {
   aspect-ratio: 248/190;
   transform: translate(-56.45%, -76.84%);
 }
-.perched:not([data-airborne]) .tail {
-  transform: rotate(4deg);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .perched:not([data-airborne]) .bird svg {
+  .carrier:not([data-airborne]) .bird svg {
     transform-origin: 56.45% 76.84%;
     animation: touchdown 0.38s ease-out;
   }
-  .perched:not([data-airborne]) .eye {
-    transform-origin: 101px 55px;
-    animation: blink 3.4s 0.54s ease-in-out 2;
-  }
-  .perched:not([data-airborne]) .tail {
-    animation: balance 0.8s ease-out;
+  .carrier:not([data-airborne]) .gaze {
+    transform-origin: 140px 39px;
+    animation: blink 4.6s 0.54s ease-in-out infinite;
   }
 }
 @keyframes touchdown {
@@ -412,13 +407,5 @@ body:has(.panel[open]) {
   }
   2% {
     transform: scaleY(0.1);
-  }
-}
-@keyframes balance {
-  35% {
-    transform: rotate(-9deg);
-  }
-  70% {
-    transform: rotate(8deg);
   }
 }

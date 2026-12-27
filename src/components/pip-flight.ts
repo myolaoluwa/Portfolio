@@ -2,7 +2,7 @@ type Stop = "studio" | "work" | "tree" | "contact";
 type Side = 1 | -1;
 type Pose = {
   x: number; y: number; vx: number; vy: number;
-  size: number; opacity: number; angle: number; phase: number; spread: number;
+  size: number; opacity: number; angle: number; phase: number; spread: number; front: number;
 };
 export type FlightMemory = {
   visits: Partial<Record<Stop, number>>;
@@ -65,6 +65,7 @@ function rig(bird: HTMLButtonElement) {
   const part = (name: string) => bird.querySelector<SVGGElement>(`[data-part="${name}"]`)!;
   const note = part("note"), tail = part("tail"), head = part("head");
   const feet = part("feet"), fold = part("fold");
+  const profile = part("profile"), front = part("front");
   const wings = Array.from(bird.querySelectorAll<SVGGElement>("[data-wing]"));
   const far = wing(wings[0], -1), near = wing(wings[1], 1);
   return {
@@ -76,7 +77,21 @@ function rig(bird: HTMLButtonElement) {
       bird.style.opacity = String(p.opacity);
       // Extend the neck in cruise and keep the gaze stable as the body pitches.
       head.setAttribute("transform", `translate(${-9*open} ${6*open-pump*2}) rotate(${pitch*.65} 101 55)`);
-      note.style.transform = `rotate(${4-open*24+pitch*.35+3*pump}deg) translateX(${turn*68}px)`;
+      // Foreshorten the side view as Pip squares up over the landing point.
+      const yaw = p.front;
+      const reveal = ease(.32,.76,yaw);
+      const width = 1 - yaw*.55;
+      profile.style.transform = `scaleX(${width})`;
+      profile.style.opacity = String(1-reveal);
+      front.style.transform = `translateX(${-38*(1-yaw)}px) scaleX(${.72+.28*yaw})`;
+      front.style.opacity = String(reveal);
+      // Keep one envelope suspended from the moving beak in both poses.
+      const a = pitch*.65*Math.PI/180;
+      const beakX = 101-32*Math.cos(a)-12*Math.sin(a)-9*open;
+      const beakY = 55-32*Math.sin(a)+12*Math.cos(a)+6*open-pump*2;
+      const holdX = mix(140+(beakX-140)*width,140-38*(1-yaw),reveal);
+      const angle = (13-open*24+pitch*.35+3*pump)*(1-yaw);
+      note.style.transform = `translate(${holdX-55+turn*68}px,${mix(beakY,64,reveal)-80}px) rotate(${angle}deg)`;
       tail.style.transform = `rotate(${-12*open+3*pump}deg) scaleY(${1+0.75*Math.abs(bank)+.45*power})`;
       feet.style.transform = `rotate(${-78*ease(.25,.88,open)}deg) scale(${1-.32*open})`;
       feet.style.opacity = String(1-ease(.62,.94,open));
@@ -89,7 +104,7 @@ function rig(bird: HTMLButtonElement) {
       bird.style.removeProperty("opacity");
       bird.style.removeProperty("filter");
       head.removeAttribute("transform");
-      for (const node of [feet, tail, note, fold, ...wings]) node.removeAttribute("style");
+      for (const node of [profile, front, feet, tail, note, fold, ...wings]) node.removeAttribute("style");
     },
   };
 }
@@ -229,6 +244,8 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
       : mix(last?.size ?? (leaving ? 1 : .21),leaving ? .26 : 1,growth);
     pose = {
       x,y,vx,vy,phase,spread:open,
+      front: leaving ? (last?.front ?? 1)*(1-ease(0,.15,t))
+        : mix(last?.front ?? 0,1,ease(.79,.98,t)),
       size: size * (1-.12*turn),
       angle: mix(last?.angle ?? 0,tilt,ease(0,.16,t)),
       opacity: sunrise ? mix(.35,1,ease(0,.13,t)) : studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),

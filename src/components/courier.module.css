@@ -29,7 +29,11 @@
   scale: -1 1;
 }
 .carrier[data-airborne] .note { transition: none; }
-.bird { transform-origin: 56.45% 50%; }
+.bird {
+  transform-origin: 56.45% 50%;
+  /* Flight sets the transform every frame, including the distant first pose. */
+  transition: none;
+}
 .note {
   transform-origin: 69px 67px;
   transform: rotate(4deg);

@@ -87,6 +87,7 @@ function rig(bird: HTMLButtonElement) {
     clear() {
       bird.style.removeProperty("transform");
       bird.style.removeProperty("opacity");
+      bird.style.removeProperty("filter");
       head.removeAttribute("transform");
       for (const node of [feet, tail, note, fold, ...wings]) node.removeAttribute("style");
     },
@@ -128,6 +129,8 @@ function studioRoute(host: HTMLElement, box: DOMRect, variant: number) {
   const turn = variant === 1 || cx > x(525);
   return {
     clip, turn,
+    sunX: x(797)-cx, sunY: y(207)-cy,
+    dip: Math.min(h*.14, origin.bottom-y(207)-box.height*.45),
     x: x(591 + variant*10)-cx, y: y(205 + variant*7)-cy,
     nearX: edge-cx, nearY: y(variant === 2 ? 293 : 235)-cy,
     farX: turn ? -Math.min(cx*.67, w*.19) : Math.max(12, (edge-cx)*.46),
@@ -150,7 +153,8 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
   const variant = leaving ? Number(host.dataset.route || 0) : (visit + lane[scene]) % 3;
   const box = bird.getBoundingClientRect();
   const studio = studioRoute(host, box, variant);
-  const facing = studio && (leaving || !last) ? (leaving || studio.turn ? 1 : -1)
+  const sunrise = scene === "studio" && visit === 0 && !last && studio;
+  const facing = sunrise ? -1 : studio && (leaving || !last) ? (leaving || studio.turn ? 1 : -1)
     : leaving ? memory.facing : last && Math.abs(last.x) > 25
     ? (last.x > 0 ? -1 : 1)
     : entry[scene] * (visit % 2 ? -1 : 1) as Side;
@@ -163,7 +167,7 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
   const direction = leaving ? facing : -facing;
   const distance = direction * ((direction > 0 ? innerWidth-center : center) + box.width*.58);
   const h = Math.min(innerHeight*.36, Math.max(120, innerWidth*.25));
-  const duration = last ? 1480 : leaving ? 1740 : scene === "studio" ? 2230 : 2860;
+  const duration = sunrise ? 3700 : last ? 1480 : leaving ? 1740 : scene === "studio" ? 2230 : 2860;
   const x0 = last?.x ?? (leaving ? 0 : studio?.x ?? distance);
   const y0 = last?.y ?? (leaving ? 0 : studio?.y ?? [-h, h*.46, -h*.38][variant]);
   const x1 = last ? x0 + last.vx*duration*.24 : studio ? (leaving ? studio.farX : studio.nearX) : leaving ? distance*.1 : distance*.72;
@@ -189,10 +193,20 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     if (t >= 1) { finish(); return; }
     const dt = Math.max(0, now-clock);
     clock = now;
-    const x = curve(x0,x1,x2,x3,t), y = curve(y0,y1,y2,y3,t);
+    let x = curve(x0,x1,x2,x3,t), y = curve(y0,y1,y2,y3,t);
+    if (sunrise) {
+      // A slow distant approach, a dive past the falls, then a flare and touchdown.
+      const travel = ease(0,.95,t);
+      x = sunrise.sunX * (1-travel);
+      y = sunrise.sunY * (1-travel) + sunrise.dip * (
+        .88 * Math.sin(Math.PI*ease(.04,.76,t)) - .26 * Math.sin(Math.PI*ease(.62,.98,t))
+      );
+      const light = ease(.08,.72,t);
+      bird.style.filter = light < 1 ? `brightness(${mix(.24,1,light)}) sepia(${1-light})` : "";
+    }
     const vx = pose && dt ? (x-pose.x)/dt : last?.vx ?? 0;
     const vy = pose && dt ? (y-pose.y)/dt : last?.vy ?? 0;
-    if (studio) {
+    if (studio && !sunrise) {
       const behind = leaving ? t > .53 : t < .47 && (!last || last.size < .55);
       if (behind && !host.style.clipPath) host.style.clipPath = studio.clip;
       if (!behind && host.style.clipPath) host.style.removeProperty("clip-path");
@@ -211,12 +225,13 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     const bank = open * (.32*Math.sin(t*Math.PI*2) + turn*.52);
     const tilt = (11 + Math.min(12,Math.max(-16,vy*70)) - brake*21) * open * side;
     const growth = leaving ? ease(.12,1,t) : ease(0,.91,t);
-    const size = mix(last?.size ?? (leaving ? 1 : .21),leaving ? .26 : 1,growth);
+    const size = sunrise ? mix(.085,1,growth ** 1.65)
+      : mix(last?.size ?? (leaving ? 1 : .21),leaving ? .26 : 1,growth);
     pose = {
       x,y,vx,vy,phase,spread:open,
       size: size * (1-.12*turn),
       angle: mix(last?.angle ?? 0,tilt,ease(0,.16,t)),
-      opacity: studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
+      opacity: sunrise ? mix(.35,1,ease(0,.13,t)) : studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
     };
     const look = side === 1 ? "right" : "left";
     if (host.dataset.facing !== look) host.dataset.facing = look;

@@ -11,15 +11,33 @@ require("./agency-browser.cjs")(
     await skip.waitFor();
     await page.keyboard.press("Escape");
     assert.ok(await skip.isHidden());
-    await page.reload();
+    await page.reload({waitUntil: "domcontentloaded"});
     assert.ok(await skip.isHidden());
     const bird = page.locator('button[data-pip]');
-    await bird.waitFor();
+    // Capture in the browser so slow test runners don't miss the first frame.
+    const [distant, approaching] = await page.evaluate(() => new Promise(resolve => {
+      let first;
+      const sample = () => {
+        const pip = document.querySelector(".hero [data-pip]");
+        if (pip && !pip.parentElement.hidden) {
+          const {x, width} = pip.getBoundingClientRect();
+          first ??= {x, width};
+          if (width > first.width * 3 || !pip.parentElement.hasAttribute("data-airborne")) {
+            resolve([first, {x, width}]);
+            return;
+          }
+        }
+        requestAnimationFrame(sample);
+      };
+      sample();
+      setTimeout(() => resolve([]), 10000);
+    }));
     const passBehindStudio = () => page.waitForFunction(() => {
       const pip = document.querySelector('.hero [data-pip]');
       return pip?.parentElement.style.clipPath.startsWith("polygon") && pip.style.opacity === "1";
     });
-    await passBehindStudio();
+    const hero = await page.locator(".hero").boundingBox();
+    assert.ok(distant.x > hero.width*.88 && distant.width < 28, "Start small on the sun side");
     const heading = () => bird.evaluate(el => el.parentElement.dataset.facing);
     const firstHeading = await heading();
     const feathers = bird.locator('[data-wing="near"] path').nth(1);
@@ -30,8 +48,10 @@ require("./agency-browser.cjs")(
     const rest = async () => page.waitForTimeout(3230);
     const scroll = async (y) =>
       page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
-    await page.waitForTimeout(2350);
+    assert.ok(approaching.width > distant.width * 2 && approaching.x < distant.x);
+    await page.waitForFunction(() => !document.querySelector('.hero [data-pip]').parentElement.hasAttribute('data-airborne'));
     const home = await bird.boundingBox();
+    assert.ok(home.width > approaching.width);
     await scroll(180);
     await page.waitForTimeout(400);
     assert.ok(await bird.isVisible(), "Pip should take time to fly out");

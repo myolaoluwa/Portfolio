@@ -1188,6 +1188,10 @@ em {
   object-position: 68% center;
   object-fit: fill;
 }
+/* Keep the sun in frame when the studio panorama is cropped to portrait. */
+.hero[data-view="above"] .backdrop {
+  object-position: 96% center;
+}
 .hero:before {
   background:
     linear-gradient(

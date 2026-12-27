@@ -266,6 +266,28 @@ export function Hero() {
   );
 }
 
+// Slow connections can trigger native lazy loading several screens early.
+export function Pine() {
+  const pine = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "800px 0px" });
+    observer.observe(pine.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="pine" ref={pine}>
+      {nearby && <Image src="/media/perch.webp" alt="" fill unoptimized loading="eager" />}
+      <div id="pip-perch" />
+    </div>
+  );
+}
+
 export function Gallery({ full = false }: { full?: boolean }) {
   const [filter, set] = useState("All");
   const [alternate, flip] = useState<Record<string, boolean>>({});
@@ -310,7 +332,9 @@ export function Gallery({ full = false }: { full?: boolean }) {
             <Link className="caption" href={"/work/" + p.slug}>
               <div className="meta">
                 {!full && "0" + (i + 1) + " / "}
-                {p.type}
+                {p.slug === "cashflow" || p.slug === "portlix" ? (
+                  <span className="ownership">DelighTech-owned app</span>
+                ) : p.type}
               </div>
               <h3>
                 {p.name}

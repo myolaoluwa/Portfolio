@@ -11,14 +11,6 @@ export default function Work() {
   return (
     <main className="agency wrap block">
       <h1>Our work</h1>
-      <div className="filmLinks">
-        <a className="textlink" href="#films">
-          SaaS product films ↓
-        </a>
-        <a className="textlink" href="#ugc">
-          Product UGC ↓
-        </a>
-      </div>
       <Gallery full />
       <ProductFilms />
       <ProductUGC />

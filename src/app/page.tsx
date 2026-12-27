@@ -2,7 +2,7 @@ import { ProductFilms, ProductUGC } from "@/components/product-films";
 import { Labs } from "@/components/labs";
 import { QuickEnquiry } from "@/components/enquiry";
 import { projects, storeUrl } from "@/lib/projects";
-import { Hero, Gallery, Visual } from "@/components/showroom";
+import { Hero, Gallery, Visual, Pine } from "@/components/showroom";
 import { catalogue, offerKeys } from "@/lib/catalogue";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -12,23 +12,9 @@ export default function Home() {
     <main className="agency">
       <Hero />
       <section className="wrap block" id="work">
-        <div id="pip-work" />
-        <div className="row">
+        <div className="workHeading">
           <h2>Selected work</h2>
-          <Link className="textlink" href="/work">
-            All projects <ArrowUpRight />
-          </Link>
-        </div>
-        <div className="filmLinks">
-          <a className="textlink shipped" href={storeUrl}>
-            Our own app · Cashflow on Google Play ↗
-          </a>
-          <a className="textlink" href="#films">
-            SaaS product films ↓
-          </a>
-          <a className="textlink" href="#ugc">
-            Vellune · Product UGC ↓
-          </a>
+          <div id="pip-work" />
         </div>
         <Gallery />
         <ProductUGC featured />
@@ -48,10 +34,7 @@ export default function Home() {
         ))}
       </section>
       <section className="grove" aria-labelledby="grove-title">
-        <div className="pine">
-          <Image src="/media/perch.webp" alt="" fill unoptimized />
-          <div id="pip-perch" />
-        </div>
+        <Pine />
         <div className="wrap">
           <h2 id="grove-title">
             Still shaping

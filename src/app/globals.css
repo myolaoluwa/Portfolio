@@ -1823,13 +1823,15 @@ em {
 }
 @media (hover: hover) and (min-width: 1000px) {
   .indexLink {
+    grid-template-columns: 5% 34% 1fr 31% auto;
     position: relative;
   }
+  .indexLink .projectSummary {grid-column:4}
   .indexLink .peek {
     display: grid;
     position: absolute;
-    width: 26%;
-    left: 50%;
+    width: 17%;
+    left: 51%;
     top: 50%;
     opacity: 0;
     pointer-events: none;
@@ -1991,12 +1993,6 @@ em {
   }
 }
 
-.filmLinks {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 28px;
-  align-items: center;
-}
 
 @media (max-width: 740px) {
   #work .indexLink {
@@ -2025,12 +2021,6 @@ em {
   }
   #work .gallery {
     margin-top: 16px;
-  }
-  #work .filmLinks {
-    column-gap: 16px;
-  }
-  #work .filmLinks a {
-    font-size: 14px;
   }
 }
 
@@ -2070,8 +2060,22 @@ body:has(.studioReel[open]) {overflow:hidden}
 .studioReel .row button {width:44px;justify-content:center}
 .studioReel a {color:var(--accent)}
 .studioReel video {display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;background:#000}
-#work {position:relative}
-#pip-work {position:absolute;left:66%;top:clamp(115px,12vw,185px)}
+.workHeading {position:relative}
+#pip-work {position:absolute;left:76%;bottom:0}
+@media (max-width:740px) {
+  #work h2 {font-size:clamp(32px,9.4vw,54px)}
+}
+.tile .ownership {
+  display:inline-block;
+  font:600 13px/1.5 var(--sans, sans-serif);
+  text-transform:none;
+  letter-spacing:normal;
+  color:#20472f;
+  background:#e1ecd8;
+  padding:3px 10px;
+  border-radius:20px;
+}
+.filters button {min-height:44px}
 #pip-contact {position:absolute;top:100px;right:19%}
 body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
 .artLink {position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
@@ -2083,10 +2087,12 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
 #work .art.portlix {background:radial-gradient(circle at 55% 16%,#e5eafa,#879bbc)}
 #work .art.story {background:#ebd8bb}
 #work .art .storyPhone {height:86%;position:absolute;width:auto;border:5px solid #16261c;border-radius:24px;box-shadow:0 14px 36px #28180655}
-.switchView {position:absolute;bottom:14px;left:14px;z-index:1;background:#0c251ef5;color:white;display:flex;align-items:center;gap:8px;padding:9px 15px;min-height:44px;border:1px solid #ffffff70;border-radius:40px;font-size:14px}
+#work .gallery .tile .art {aspect-ratio:auto}
+#work .artLink {position:relative;width:100%;aspect-ratio:1.55}
+#work .artLink .phone {width:25%}
+#work .artLink .cash-stack {width:93%}
+.switchView {margin:0 0 12px;background:#0c251ef5;color:white;display:flex;align-items:center;gap:8px;padding:9px 15px;min-height:44px;border:1px solid #ffffff70;border-radius:40px;font-size:14px}
 .switchView:hover {background:var(--accent);color:var(--ink)}
-#work .filmLinks {margin-bottom:16px}
-#work .shipped {margin-right:auto}
 .tryService {display:block;color:#245736;margin-top:16px;font-weight:550;font-size:15px}
 .offer:hover .tryService {text-decoration:underline;text-underline-offset:5px}
 .evidence {border-bottom:1px solid var(--line)}
@@ -2102,7 +2108,6 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
 @media(min-width:1000px) {
   #work .gallery .tile {grid-template-columns:60% minmax(0,1fr);gap:5%}
   #work .gallery .tile:nth-child(even) {grid-template-columns:minmax(0,1fr) 60%}
-  #work .gallery .tile .art {aspect-ratio:1.56}
 }
 @media(max-width:940px) {
   .agency .pitch h1 {font-size:5.25vw}
@@ -2118,12 +2123,6 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
   .reel .controls > span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .watchReel {font-size:14px;gap:7px}
   .watchReel svg {width:33px;height:33px;padding:9px}
-  #work .filmLinks {margin-bottom:0}
-  #work .shipped {width:100%;font-size:13px}
-  #work .row {flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
-  #work .row h2 {font-size:clamp(32px,9.4vw,54px)}
-  #work .filmLinks a {min-height:36px}
-  #work .switchView {left:7px;bottom:7px;min-height:36px;padding:7px 11px;font-size:12px}
   .studioHome .wrap,.studio.founder .wrap {padding:clamp(220px,65vw,340px) 0 42px}
   .studioHome p,.studio.founder p {max-width:41ch}
   .studioHome > img {height:78vw!important;object-position:86% 23%}

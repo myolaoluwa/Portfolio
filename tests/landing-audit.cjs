@@ -48,6 +48,18 @@ require("./agency-browser.cjs")(
       await page.locator(".pitch .outline").click();
       await page.waitForURL("**/#work");
       assert.equal(await page.locator("#work .tile").count(), 3);
+      assert.equal(await page.locator("#work > a:not(.indexLink), #work .workHeading a, #work .filmLinks, #work > .row a").count(), 0);
+      assert.deepEqual(
+        await page.locator("#work .caption:has(.ownership) h3").allTextContents(),
+        ["Cashflow", "Portlix"],
+      );
+      for (const button of await page.locator("#work .switchView").all()) {
+        assert.ok(await button.evaluate((el) => {
+          const button = el.getBoundingClientRect();
+          const preview = el.parentElement.querySelector(".artLink").getBoundingClientRect();
+          return button.height >= 44 && button.top >= preview.bottom - 0.5;
+        }), `Preview control overlaps the project or is too short at ${width}px`);
+      }
       assert.equal(
         await page
           .locator('#work #ugc button[aria-label^="Play Vellune"]')

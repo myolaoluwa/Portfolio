@@ -34,9 +34,11 @@ require("./agency-browser.cjs")(
             .reduce((n, r) => n + r.transferSize, 0) < 650000,
       ),
     );
-    for (const selector of ["#work .pair img", ".pine img", ".studioHome img"]) {
-      const pictures = page.locator(selector);
-      await pictures.first().scrollIntoViewIfNeeded();
+    for (const selector of ["#work .pair", ".pine", ".studioHome"]) {
+      const section = page.locator(selector).first();
+      await section.scrollIntoViewIfNeeded();
+      const pictures = section.locator("img");
+      await pictures.first().waitFor({ state: "attached" });
       await pictures.evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
     }
   },

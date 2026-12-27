@@ -163,8 +163,8 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
           <Link href="/films/vellune">Vellune <em>Dew Veil</em></Link>
         </Heading>
         <p>
-          This AI-generated skincare video follows a morning routine, from a
-          close-up of the cream’s texture to the finish on skin.
+          See how Dew Veil fits into a morning routine, from the first touch of
+          cream to the finish on skin.
         </p>
         <div
           className={styles.cuts}
@@ -188,7 +188,7 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
           {start === null ? (
             <button
               type="button"
-              aria-label="Play Vellune Dew Veil AI-generated product video, 40 seconds"
+              aria-label="Play Vellune Dew Veil skincare film, 40 seconds"
               onClick={() => play(0)}
             >
               <Image src={poster} alt="" fill unoptimized />

@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           <p>
             Optional analytics is disabled on this portfolio. We do not load the
             Umami integration or send portfolio page views, interaction events
-            or Core Web Vitals samples to it. No analytics permission prompt or
+            or Core Web Vitals measurements to it. No analytics permission prompt or
             preferences button is displayed. We do not enable advertising
             trackers, session replay or cross-device identity tracking.
           </p>

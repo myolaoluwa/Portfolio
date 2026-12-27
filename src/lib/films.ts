@@ -23,7 +23,7 @@ export const films = [
     slug: "vellune",
     name: "Vellune",
     heading: "Vellune Dew Veil skincare film",
-    description: "Watch an AI-generated skincare video for Vellune Dew Veil. See how the product reveal, texture and application fit into one morning routine.",
+    description: "Watch Vellune Dew Veil in a 40-second skincare film. Close-ups show the cream’s texture, how it spreads and the finish it leaves on skin.",
     seconds: 40,
     action: "Explore product video services",
     href: "/services/ugc-video"

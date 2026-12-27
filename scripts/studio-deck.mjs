@@ -19,7 +19,7 @@ try {
     [
       "Our practice",
       "What we build",
-      "<b>Websites</b> / From an author’s first book to a booking platform.<br><br><b>Software</b> / Web and mobile apps, SaaS, customer portals and dashboards.<br><br><b>Growth</b> / AI automation, ongoing improvements and AI-generated or creator-led videos.",
+      "<b>Websites</b> / From an author’s first book to a booking platform.<br><br><b>Software</b> / Web and mobile apps, SaaS, customer portals and dashboards.<br><br><b>Growth</b> / AI automation, ongoing improvements and product videos.",
       "",
       "Explore services",
     ],

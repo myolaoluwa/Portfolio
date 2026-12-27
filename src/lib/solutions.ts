@@ -23,27 +23,27 @@ export const solutions: Solution[] = [{
   introduction: "Give readers a home for your work beyond a marketplace listing. DelighTech designs and builds responsive author websites that introduce you, help readers explore your books and make the next step to ordering clear.",
   sections: [
     { heading: "A book catalogue readers can navigate", body: "Plan the site around your actual books: covers, descriptions, available editions and a clear route to each title. A single memoir may need a focused presentation; a collection needs a structure that makes different books easy to discover. We shape the navigation around the work rather than making every author fit the same template." },
-    { heading: "Direct ebook ordering or retailer links?", body: "These are different journeys. A retailer link takes readers to Amazon or another seller to finish their order. Direct ordering keeps more of the journey on your website and needs a defined payment, delivery and support arrangement. We agree which approach fits your books before including checkout or ebook fulfilment in the scope. An ordering button alone is not proof that every payment or delivery step has been tested." },
-    { heading: "Your author identity, not just a book cover", body: "An author introduction, a considered visual hierarchy and space for your writing help connect the books to the person behind them. Bring your approved biography, portraits and cover artwork. We can plan room for future titles, contact details and other content without publishing empty sections or invented reader reviews." },
+    { heading: "Direct ebook ordering or retailer links?", body: "These are different journeys. A retailer link takes readers to Amazon or another seller to finish their order. Direct ordering keeps more of the journey on your website and needs a defined payment, delivery and support arrangement. We agree which approach fits your books before including checkout or ebook fulfilment in the scope." },
+    { heading: "Your author identity, not just a book cover", body: "An author introduction, a considered visual hierarchy and space for your writing help connect the books to the person behind them. Bring your approved biography, portraits and cover artwork. We can plan room for future titles, contact details and other content." },
     { heading: "A useful experience on a reader’s phone", body: "Readers may follow a link from a social post or a book recommendation. Book information and ordering links should remain readable and easy to use on that small screen. Responsive layouts, image delivery, page metadata and agreed browser checks belong in the build—not a desktop-only presentation scaled down at the end." },
-    { heading: "Plan launch and updates before the handover", body: "We agree who provides book details, controls the domain and hosting, updates retailer links and manages any connected service. Editing tools, newsletters, analytics, payment providers and ongoing maintenance are separate scope decisions. A well-prepared website helps readers understand your offer; it does not guarantee book sales or search rankings." },
+    { heading: "Plan launch and updates before the handover", body: "We agree who provides book details, controls the domain and hosting, updates retailer links and manages any connected service. Editing tools, newsletters, analytics, payment providers and ongoing maintenance are separate scope decisions." },
   ],
   proof: [
-    { title: "Edmund Spencer Katso", href: "/work/edmund-katso", body: "A completed author website with a book collection, individual book discovery, direct ebook-ordering paths and paperback links to Amazon. The portfolio shows actual desktop and mobile captures; no sales figures are claimed.", image: "/media/websites/edmund-katso-desktop.webp", alt: "Edmund Spencer Katso author website showing the author and book collection" },
-    { title: "P.J. Ray — Living with Bipolar", href: "/work/pj-ray", body: "A focused author and memoir website with an introduction to the story, book discovery and Amazon ordering links. This demonstrates a retailer-led reader journey, not a verified direct ebook checkout.", image: "/media/websites/pj-ray-desktop.webp", alt: "P.J. Ray author website introducing the memoir Living with Bipolar" },
+    { title: "Edmund Spencer Katso", href: "/work/edmund-katso", body: "A completed author website with a book collection, individual book discovery, direct ebook-ordering paths and paperback links to Amazon.", image: "/media/websites/edmund-katso-desktop.webp", alt: "Edmund Spencer Katso author website showing the author and book collection" },
+    { title: "P.J. Ray — Living with Bipolar", href: "/work/pj-ray", body: "A focused author and memoir website with an introduction to the story, book discovery and Amazon ordering links.", image: "/media/websites/pj-ray-desktop.webp", alt: "P.J. Ray author website introducing the memoir Living with Bipolar" },
   ],
   questions: [
-    { question: "Can readers buy paperback books through Amazon?", answer: "Yes. We can connect the appropriate book and edition to its Amazon listing. Amazon handles those purchases under its own terms; a link from your website does not replace the listing or control retailer availability." },
+    { question: "Can readers buy paperback books through Amazon?", answer: "Yes. We can connect the appropriate book and edition to its Amazon listing. Readers choose an edition on your site and complete the purchase on Amazon." },
     { question: "Can I sell ebooks directly?", answer: "Direct ebook ordering can be scoped. We first clarify payment processing, file delivery, licences, customer support and any relevant platform restrictions. The exact implementation and responsibilities should be agreed before launch." },
     { question: "What should I prepare?", answer: "Your approved biography, book covers and descriptions, edition details, ordering URLs, portraits you can use, and the main action you want readers to take. Include your current website if this is an improvement project." },
-    { question: "Can the website grow when I publish another book?", answer: "We can plan the content structure for additional titles. Discuss who will update it and whether a CMS belongs in your scope. An ongoing publishing or maintenance service is not assumed." },
+    { question: "Can the website grow when I publish another book?", answer: "We can plan the content structure for additional titles. Discuss who will update it and whether a CMS belongs in your scope." },
   ],
   related: [{ title: "Business website design and development", href: "/services/business-websites" }, { title: "Improving an existing website", href: "/services/ongoing-improvements" }, { title: "Prepare for a discovery call", href: "/insights/prepare-for-software-discovery-call" }],
 }, {
   slug: "publishing-agency-websites",
   name: "Publishing agency websites",
   title: "Publishing Agency Website Design — DelighTech",
-  description: "Guide authors from a first draft to a clear quote request. See how The Story House and BookForge present publishing services, samples and next steps.",
+  description: "Guide authors from a first draft to a clear quote request. See how The Story House and BookForge present publishing services, past projects and next steps.",
   heading: "Help authors choose the right publishing service.",
   audience: "Publishing studios, editors and book production teams who spend time untangling incomplete quote requests.",
   introduction: "An author arrives with a manuscript and a deadline. They may have no idea whether to ask for a developmental edit or a proofread. We design your website around the questions your team asks on that first exchange.",
@@ -56,7 +56,7 @@ export const solutions: Solution[] = [{
       body: "Offer a few recognisable starting points. A writer with a rough draft can explore editorial support. Someone with a final text can see cover design, typesetting and distribution options. Give returning clients a direct path to a specific service."
     },
     {
-      heading: "Put the sample beside the decision",
+      heading: "Show the work behind each service",
       body: "A finished cover tells an author little about interior layout. Pair each service with an approved example, a short explanation of what your team contributed and a link to request that service. Show a spread at a readable size on a phone."
     },
     {
@@ -148,7 +148,7 @@ export const solutions: Solution[] = [{
     }
   ],
   closingTitle: "Walk us through a day at the till.",
-  closingBody: "Describe one transaction and who checks it. Use sample figures and leave out customer or bank details.",
+  closingBody: "Describe one transaction and who checks it. Leave out customer and bank details.",
   cta: "Plan my cashbook app",
   related: [
     {

@@ -8,7 +8,7 @@ const scenarios: Record<string, [string, string, string][]> = {
     [
       "I have a first draft",
       "Editorial support",
-      "Start with a sample chapter and the questions you want an editor to answer.",
+      "Start with a chapter and the questions you want an editor to answer.",
     ],
     [
       "My text is ready",

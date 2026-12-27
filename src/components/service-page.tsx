@@ -95,10 +95,6 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className={styles.note}>
-              These are scope options, not a fixed package. Deliverables, cost,
-              dependencies and schedule are agreed in your proposal.
-            </p>
           </div>
         </section>
         <section aria-labelledby="decisions-title" className={styles.section}>
@@ -134,7 +130,7 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
           <p>{service.inputs}</p>
         </section>
         <aside className={styles.boundary} aria-labelledby="boundary-title">
-          <h2 id="boundary-title">Important boundaries.</h2>
+          <h2 id="boundary-title">What we plan together.</h2>
           <p>{service.boundary}</p>
         </aside>
         <section className={styles.section} aria-labelledby="questions-title">

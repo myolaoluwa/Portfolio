@@ -12,7 +12,7 @@ import s from "./service-preview.module.css";
 const sites = [
   ["Real estate", "pavilion", "Bay House", "Sea views · 3 bedrooms", "View property", "Two terraces, an open kitchen and direct beach access."],
   ["Booking", "city", "A city escape", "Two nights · Two guests", "See availability", "Friday to Sunday · Two rooms available"],
-  ["Shop", "vellune-film", "Dew Veil", "Vellune · AI-generated campaign", "Add to bag", "1 item in your bag · Dew Veil"],
+  ["Shop", "vellune-film", "Dew Veil", "Vellune · Daily moisturizer", "Add to bag", "1 item in your bag · Dew Veil"],
   ["Business", "story", "The Story House", "Publishing services", "See services", "Editing, book design and publishing support"],
 ];
 const screens = ["01-home", "02-clients", "03-projects", "04-follow-ups"];
@@ -37,7 +37,7 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
   }
   return <section className={s.stage} aria-label="Interactive service preview">
     {kind === "business-websites" && <>
-      <small>Explore a sample website</small>
+      <small>Explore the website</small>
       {choices(sites.map(item => item[0]))}
       <div className={s.cover} aria-live="polite">
         <Image src={"/media/" + site[1] + ".webp"} fill alt="" unoptimized />
@@ -57,7 +57,7 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
       </div>
     </>}
     {kind === "web-applications" && <>
-      <small>Cashflow / Sample cashbook</small>
+      <small>Cashflow / Shop cashbook</small>
       <div className={s.ledger} aria-live="polite">
         <span>Available balance</span>
         <strong>${[420,505,473][step]}.00</strong>
@@ -68,7 +68,7 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
       <Link href="/work/cashflow#preview">Explore the full dashboard <ArrowUpRight size={16}/></Link>
     </>}
     {kind === "ai-automation" && <>
-      <small>Inbox simulation / Sample enquiries</small>
+      <small>Inbox / Enquiry routing</small>
       {choices(flow.options)}
       <div className={s.flow} aria-live="polite">
         {flow.steps.map((label,index) => <div key={label} aria-current={step === index ? "step" : undefined}>
@@ -79,18 +79,18 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
       {next(flow.steps[step+1], 3)}
     </>}
     {kind === "saas-products" && <>
-      <small>Sample subscription / No payments</small>
+      <small>Workspace / Plan selection</small>
       <strong>{["Choose a workspace", "Review your plan", "Your workspace is ready"][step]}</strong>
       {step === 0 && choices(plans.map(plan => plan[0]))}
       <div className={s.ledger} aria-live="polite">
         <span>{plans[i][0]} · {plans[i][2]}</span>
         <strong>${plans[i][1]} / month</strong>
-        <p>{step === 2 ? "Your first project board is ready. Add a task or invite a collaborator." : "14 days free. Cancel during the trial to avoid a charge."}</p>
+        <p>{step === 2 ? "Your first project board is ready. Add a task or invite a collaborator." : "Explore the workspace included in this plan."}</p>
       </div>
-      {next(step ? "Start sample trial" : "Review plan", 2)}
+      {next(step ? "Preview workspace" : "Review plan", 2)}
     </>}
     {kind === "ongoing-improvements" && <>
-      <small>Before and after / Sample checkout</small>
+      <small>Checkout / Before and after</small>
       <div className={s.compare} style={{"--cut": split + "%"} as React.CSSProperties}>
         {[false,true].map(after => <div key={String(after)}>
           <b>{after ? "After" : "Before"}</b>

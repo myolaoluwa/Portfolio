@@ -74,7 +74,7 @@ export const catalogue = {
     label: "UGC video",
     title: "Show the product in use",
     summary:
-      "AI-generated and creator-led product demos, launch clips and vertical ads for TikTok, Reels and Shorts.",
+      "Product demos, launch clips and vertical ads for TikTok, Reels and Shorts.",
     examples: [
       "Product demonstrations built around one customer problem",
       "Creator-led launch videos and screen recordings with voiceover",

@@ -27,7 +27,7 @@ export const insights: Insight[] = [
     publishedAt: "2026-10-10",
     sections: [
       { heading: "Start with the task, not the feature list", paragraphs: [
-        "A brief that asks for a dashboard, an app and an AI assistant describes possible interfaces, not the job the product must do. Before discussing screens, write one sentence naming the user, the task and the useful outcome. For example: a team coordinator needs to assign a follow-up and know whether the person responsible has completed it. This is an illustrative workflow, not a claim about a particular client.",
+        "A brief that asks for a dashboard, an app and an AI assistant describes possible interfaces, not the job the product must do. Before discussing screens, write one sentence naming the user, the task and the useful outcome. For example: a team coordinator needs to assign a follow-up and know whether the person responsible has completed it.",
         "Map the current journey from trigger to completion. Identify who supplies information, who approves changes and where work currently gets stuck. Record what happens when information is missing or someone cannot complete a step. A successful first release should support a complete useful task, even if it supports fewer tasks overall.",
       ] },
       { heading: "Define users, records and permissions together", paragraphs: [
@@ -68,10 +68,10 @@ export const insights: Insight[] = [
       ] },
       { heading: "Consider an app when there is a clear device or distribution need", paragraphs: [
         "An app can be appropriate when the agreed product requires device capabilities, installation or a store-based distribution route. Make a list of those needs and assess each one against the target platform and implementation approach. Do not assume every requirement behaves identically on Android, iOS and the web.",
-        "Capacitor is a runtime for bringing web applications into native application environments, with access to platform capabilities through plugins. Cashflow’s inspected implementation includes a responsive web product and an Android Capacitor project. That is evidence of its delivery approach—not a claim that any website can become a finished, store-approved app without further design and testing.",
+        "Capacitor is a runtime for bringing web applications into native application environments, with access to platform capabilities through plugins. We used Capacitor for Cashflow on Android. For a shop owner entering a sale at the counter, the key design question was how to make that task easy on a phone.",
       ] },
       { heading: "Account for the release work, not just the screens", paragraphs: [
-        "App delivery can involve developer accounts, store assets, permissions, device testing and review requirements. Agree who supplies accounts, who prepares submissions and who maintains the product after release. Store approval and review timing should not be guaranteed by the development team.",
+        "App delivery can involve developer accounts, store assets, permissions, device testing and review requirements. Agree who supplies accounts, who prepares submissions and who maintains the product after release. Allow time for the app store to review the submission.",
         "For both formats, define how accounts, data and third-party services are managed. Discuss version compatibility, expected connections, failure states and recurring provider costs. Compare the total responsibilities of the options rather than assuming one is always cheaper or faster.",
       ], points: ["Which platforms are required for the first release?", "What specific capabilities need validation?", "Who owns the hosting, store and provider accounts?", "What devices and workflows will be tested?", "What maintenance is included, and what needs a separate agreement?"] },
       { heading: "Make the decision with a small, testable brief", paragraphs: [

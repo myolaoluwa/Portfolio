@@ -9,7 +9,7 @@ export const demos = [
     type: "AI automation",
     title: "Where does a new lead go?",
     intro:
-      "Choose a sample enquiry and follow it from the inbox to a team member’s desk.",
+      "Choose an enquiry and follow it from the inbox to a team member’s desk.",
     options: ["A quote for 80 guests", "Move my reservation"],
     steps: [
       "Read the enquiry",
@@ -94,7 +94,7 @@ export function Labs() {
   return (
     <section id="labs" className="lab block">
       <div className="wrap">
-        <div className="eyebrow">Interactive concepts / Sample data</div>
+        <div className="eyebrow">Interactive studio</div>
         <h2>
           DelighTech <em>Labs</em>
         </h2>

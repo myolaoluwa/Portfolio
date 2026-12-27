@@ -67,7 +67,7 @@ export default function Home() {
               <p>{catalogue[key].summary}</p>
               <span className="tryService">{[
                 "Explore four website concepts", "Try the cashbook", "Walk through Portlix",
-                "Start a sample subscription", "Route a sample enquiry", "Watch the skincare campaign",
+                "Explore a subscription plan", "Route an enquiry", "Watch the skincare campaign",
                 "Compare two checkouts",
               ][index]} →</span>
             </Link>
@@ -194,8 +194,8 @@ export default function Home() {
               "Yes. We offer white-label design and development. We’ll agree on how we present the work, who speaks to your client and how we hand over the files.",
             ],
             [
-              "Do you offer both AI-generated and creator-led videos?",
-              "Yes. We can produce AI-generated videos like Vellune or work with human creators. We’ll agree on the format, usage rights and deliverables before production.",
+              "Can you create a launch video for my product?",
+              "Yes. Send us a product link and tell us who you want to reach. We can script a short demo, show the product in use and cut versions for your website, Reels, TikTok and Shorts.",
             ],
             [
               "How will we review progress?",

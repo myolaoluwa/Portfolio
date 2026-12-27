@@ -25,7 +25,7 @@ require("./agency-browser.cjs")("studio premiere", async ({page, goto, click, as
     ["web-applications",["Record $85 sale","Pay $32 for supplies"],/473/],
     ["ai-automation",["Route to the right team","Draft a reply","Queue for review"],/Sales reviews/],
     ["mobile-apps",["Next screen","Next screen","Next screen"],/Try again/],
-    ["saas-products",["Team","Review plan","Start sample trial"],/workspace is ready/],
+    ["saas-products",["Team","Review plan","Preview workspace"],/workspace is ready/],
     ["ongoing-improvements",["Before","After"],/Guest checkout/],
   ]){
     await goto("/services/"+key);

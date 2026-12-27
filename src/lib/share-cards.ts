@@ -69,8 +69,8 @@ export const cards: Record<string, [string, string]> = {
     "DelighTech — Better apps & websites. Redesigns, upgrades & support"
   ],
   "/services/ugc-video": [
-    "services-ugc-video-0e8c745e10",
-    "DelighTech — Product films & UGC video. Creator-led & AI-generated"
+    "services-ugc-video-f7524327f0",
+    "DelighTech — Product films & UGC video. Product demos and launch ads"
   ],
   "/services/ai-automation": [
     "services-ai-automation-e60c2ce7cb",
@@ -117,7 +117,7 @@ export const cards: Record<string, [string, string]> = {
     "DelighTech — Nomi payments. Digital payments film"
   ],
   "/films/vellune": [
-    "films-vellune-248b6c4535",
-    "DelighTech — Vellune Dew Veil. AI skincare video"
+    "films-vellune-94a03d6776",
+    "DelighTech — Vellune Dew Veil. A morning skincare ritual"
   ]
 };

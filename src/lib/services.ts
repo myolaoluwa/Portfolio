@@ -28,7 +28,7 @@ export const serviceOffers = [
     inputs:
       "Bring your offer, audience, brand assets, current website and examples of work you can publish. We’ll identify which pages need content, who supplies it, and whether editing tools or third-party integrations belong in scope.",
     boundary:
-      "A website launch does not guarantee Google rankings or enquiries. Copywriting, CMS setup, integrations, ongoing hosting and content updates need an agreed scope. Search performance depends on content, competition, reputation and continued work after launch.",
+      "We choose which pages to launch first, who will write the copy and how your team will update the site. We also plan hosting, integrations and how to track enquiries.",
     proof: [
       {
         href: "/work/story",
@@ -60,7 +60,7 @@ export const serviceOffers = [
       {
         question: "Will I be able to update the site?",
         answer:
-          "Discuss who will edit the content during discovery. A CMS or editing workflow can be included when it fits the scope; it is not assumed to be part of every build.",
+          "Yes. We can set up a content editor so your team can update pages, images and service details.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const serviceOffers = [
     inputs:
       "Bring an example of the workflow, the people involved, the data it uses and the decisions it should support. Explain any existing systems or provider accounts. Share anonymised examples rather than passwords or private customer records.",
     boundary:
-      "Integrations depend on provider access, pricing and API limitations. AI-assisted features need a defined context, review path and boundaries; they should not be treated as a guarantee of correct answers. Security and regulatory requirements must be scoped for your particular product.",
+      "We check how your existing tools connect, what access each user needs and which decisions require a human review. We include security and compliance requirements in the project plan.",
     proof: [
       {
         href: "/work/portlix",
@@ -142,7 +142,7 @@ export const serviceOffers = [
     inputs:
       "Bring your target users, required platforms, existing web app or backend, and any device features you need. Tell us where people use the product and whether intermittent connectivity matters. Store accounts and publication responsibilities should be discussed early.",
     boundary:
-      "Native iOS delivery, offline sync, background tasks and push notifications are not assumed. Each requires its own feasibility and scope decisions. Store approval is controlled by the platform, not guaranteed by DelighTech. The Cashflow implementation uses Capacitor; it is not evidence of a React Native build.",
+      "We choose the devices to support and decide which tasks need offline access, background sync or notifications. We plan submissions around each app store’s review process.",
     proof: [
       {
         href: "/work/cashflow",
@@ -189,7 +189,7 @@ export const serviceOffers = [
     inputs:
       "Bring the current product URL, reproducible issues, the relevant codebase and your priorities. Arrange access through an appropriate secure channel. Useful evidence includes user feedback, error reports and performance measurements—not only screenshots of a preferred redesign.",
     boundary:
-      "A review covers the agreed scope, not an unrestricted security audit. Lab performance scores are diagnostic, not proof of every visitor’s experience. Maintenance coverage, response times, hosting management and ongoing fees must be agreed rather than assumed.",
+      "We use performance measurements and feedback from your users to prioritise fixes. For ongoing support, we agree on response times, hosting responsibilities and fees.",
     proof: [
       {
         href: "/work/cashflow",
@@ -236,7 +236,7 @@ export const serviceOffers = [
     inputs:
       "Tell us who pays, who uses the product and what they need to finish on their first visit.",
     boundary:
-      "Payment provider availability, third-party fees, support and hosting depend on your market and the agreed launch plan.",
+      "We check which payment providers serve your customers and map out fees, hosting and support for launch.",
     proof: [
       {
         href: "/work/portlix",
@@ -283,7 +283,7 @@ export const serviceOffers = [
     inputs:
       "Walk us through one task using an anonymised example. List your tools and tell us when a person needs to make a decision.",
     boundary:
-      "Feasibility depends on the tools, permissions and quality of available data. We agree on provider costs and review requirements before rollout.",
+      "We check what your tools can share, test the workflow end to end and agree on review steps and running costs.",
     proof: [
       {
         href: "/work/portlix",
@@ -318,7 +318,7 @@ export const serviceOffers = [
       "An agreed set of short-form videos, from concept and script through recording, editing, captions and platform exports.",
     scope: [
       "Creative direction, script and shot list",
-      "AI-generated scenes, creator-led footage or product screen recordings",
+      "Product close-ups, creator-led footage or screen recordings",
       "Vertical edits, captions and audio treatment",
       "Alternate hooks and calls to action for testing",
     ],
@@ -330,12 +330,17 @@ export const serviceOffers = [
     inputs:
       "Send a product link, intended audience, target platform and the message you want the viewer to remember.",
     boundary:
-      "We agree on creator sourcing, usage rights, paid placements, music clearance, revisions and delivery formats before production. Media buying is separate.",
+      "We choose the formats for each channel and agree on revisions, usage rights and music licences. You can use the finished edits in your own campaigns.",
     proof: [
       {
         href: "/work/cashflow",
-        title: "A product demo idea for Cashflow",
-        body: "A possible storyboard starts with a shop owner counting receipts, shows a sale being logged and ends on the updated balance. Explore the actual interface behind the idea.",
+        title: "Cashflow in action",
+        body: "Follow a shop owner from a sale to a daily report, then try the same steps in the interactive cashbook.",
+      },
+      {
+        href: "/films/vellune",
+        title: "Vellune Dew Veil",
+        body: "See how close-ups of texture and application tell a skincare story in 40 seconds.",
       },
     ],
     questions: [

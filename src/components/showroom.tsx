@@ -174,11 +174,11 @@ function StudioReel() {
         onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
         <div>
           <div className="row">
-            <strong>Studio reel · Vellune is AI-generated</strong>
+            <strong>Studio reel</strong>
             <button aria-label="Close showreel" onClick={() => dialog.current?.close()}><X /></button>
           </div>
           {open && <video controls playsInline autoPlay muted src="/media/studio-reel.mp4"
-            aria-label="Silent studio montage of Cashflow, Portlix, The Story House, BookForge, AI-generated Vellune, Nomi and an automation concept" />}
+            aria-label="Silent studio montage of Cashflow, Portlix, The Story House, BookForge, Vellune Dew Veil, Nomi and an automation concept" />}
           <div className="row">
             <a href="#work" onClick={() => dialog.current?.close()}>Explore the projects ↓</a>
             <Link href="/start" onClick={() => dialog.current?.close()}>Start a project ↗</Link>
@@ -385,7 +385,6 @@ function ConsoleDemo({ cash, step }: { cash: boolean; step: number }) {
       <div>
         {cash ? <Wallet /> : <Activity />}
         {cash ? "Cashflow" : "Oracle"}
-        <small>Sample</small>
       </div>
       <small>
         {cash ? "Shop balance" : step === 2 ? "Volume comparison" : "Radar"}
@@ -507,11 +506,11 @@ export function CashflowScreens() {
             height={mobile ? 1712 : 935}
             unoptimized
             loading="eager"
-            alt={"Cashflow " + title + " with demonstration records"}
+            alt={"Cashflow " + title}
           />
         </a>
         <div aria-live="polite">
-          <div className="meta">Product screen · Sample records</div>
+          <div className="meta">Inside Cashflow</div>
           <p>{description}</p>
           {control}
           <a
@@ -557,8 +556,8 @@ export function Tour({ p }: { p: Project }) {
           {port
             ? "Product walkthrough"
             : cash
-              ? "Try a separate shop example"
-              : "Interactive example · Sample data"}{" "}
+              ? "Shop cashbook"
+              : "Explore the radar"}{" "}
           &nbsp; {i + 1} / {p.steps.length}
         </div>
         <div aria-live="polite">

@@ -55,7 +55,7 @@ export const projects: Project[] = [
     problem:
       "An author with a rough draft may not know whether to ask for editing, design or publishing support.",
     decision:
-      "We designed the agency website around the stage of the book. An illustrated story draws readers in, then a guided route leads from services to work samples and a quotation.",
+      "We designed the agency website around the stage of the book. An illustrated story draws readers in, then a guided route leads from services to past projects and a quotation.",
     benefit:
       "Authors can explain what they need in their own terms and give the agency a clearer starting point.",
     steps: [
@@ -126,14 +126,14 @@ export const projects: Project[] = [
     problem:
       "A researcher sees unusual activity on a blockchain. A percentage alone doesn’t explain which tokens or wallets were involved, or why the change triggered an alert.",
     decision:
-      "We collaborated on a radar feed that connects an alert to the observations behind it. Researchers can investigate related tokens and wallets, then follow the activity they want to revisit. The example above demonstrates the first part of that investigation with sample data.",
+      "We collaborated on a radar feed that connects an alert to the observations behind it. Researchers can investigate related tokens and wallets, then follow the activity they want to revisit.",
     benefit:
       "Researchers can separate an unusual observation from a conclusion and decide what deserves a closer look.",
     url: "https://github.com/myolaoluwa/Oracle",
     steps: [
       [
         "Scan the radar",
-        "Review the incoming changes across the sample markets.",
+        "Compare activity across markets.",
       ],
       [
         "Filter for volume",
@@ -141,7 +141,7 @@ export const projects: Project[] = [
       ],
       [
         "Inspect the evidence",
-        "Check the time and compare the observation with the previous hour. This is sample data, not a recommendation.",
+        "Check the time and compare the observation with the previous hour.",
       ],
     ],
   },

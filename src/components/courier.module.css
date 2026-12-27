@@ -5,13 +5,10 @@
   width: clamp(192px, 16vw, 240px);
   z-index: 2;
   cursor: pointer;
-  --distance: 65vw;
-  animation: arrive 2.15s cubic-bezier(0.25, 0.48, 0.32, 1) both;
   border-radius: 20%;
   color: var(--ink);
 }
 .bird svg {
-  animation: glide 2.15s ease-in-out both;
   width: 100%;
   display: block;
   overflow: visible;
@@ -20,34 +17,22 @@
 .bird:focus-visible {
   outline: 3px solid var(--accent);
 }
-.wing,
-.far,
-.fold {
-  transform-origin: 139px 99px;
+.wing { opacity: 0; }
+.tail { transform-origin: 169px 105px; }
+.feet { transform-origin: 144px 128px; }
+.carrier[data-facing="right"] .bird svg {
+  transform-origin: 56.45% 76.84%;
+  scale: -1 1;
 }
-.wing,
-.far {
-  animation:
-    beat 0.295s ease-in-out 6,
-    tuck 0.24s ease-out 1.77s forwards;
+.carrier[data-facing="right"] .note text {
+  transform-origin: 55px 130px;
+  scale: -1 1;
 }
-.far {
-  animation-duration: 0.295s, 0.22s;
-}
-.fold {
-  animation: fold 1.96s ease-out;
-}
-.tail {
-  transform-origin: 169px 105px;
-  animation: tail 2.08s ease-out;
-}
-.feet {
-  transform-origin: 144px 128px;
-  animation: reach 1.94s ease-out;
-}
+.carrier[data-airborne] .note { transition: none; }
+.carrier[data-airborne] .dismiss { visibility: hidden; }
+.bird { transform-origin: 56.45% 50%; }
 .note {
   transform-origin: 69px 67px;
-  animation: swing 2.55s ease-out;
   transform: rotate(4deg);
   transition: transform 0.22s ease-out;
 }
@@ -59,98 +44,6 @@
 .bird:active .note {
   transform: scale(0.96);
 }
-@keyframes arrive {
-  from {
-    transform: translateX(var(--distance)) scale(0.52);
-  }
-  to {
-    transform: translateX(0) scale(1);
-  }
-}
-@keyframes glide {
-  0% {
-    transform: translateY(-39vh) rotate(-10deg);
-  }
-  25% {
-    transform: translateY(-12vh) rotate(-8deg);
-  }
-  48% {
-    transform: translateY(-16vh) rotate(4deg);
-  }
-  78% {
-    transform: translateY(-7vh) rotate(8deg);
-  }
-  94% {
-    transform: translate3d(0, 3px, 0) rotate(-2deg);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-@keyframes beat {
-  0%,
-  100% {
-    transform: rotate(-9deg) scaleY(0.95);
-  }
-  50% {
-    transform: rotate(52deg) scaleY(-0.55);
-  }
-}
-@keyframes tuck {
-  to {
-    transform: rotate(44deg) scale(0.52, 0.14);
-    opacity: 0;
-  }
-}
-@keyframes fold {
-  0%,
-  88% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes reach {
-  0%,
-  77% {
-    transform: rotate(-76deg) scale(0.6);
-  }
-  94% {
-    transform: rotate(7deg);
-  }
-}
-@keyframes tail {
-  0% {
-    transform: rotate(-18deg);
-  }
-  75% {
-    transform: rotate(16deg);
-  }
-  95% {
-    transform: rotate(-8deg);
-  }
-}
-@keyframes swing {
-  0% {
-    transform: rotate(-48deg);
-  }
-  35% {
-    transform: rotate(-32deg);
-  }
-  60% {
-    transform: rotate(-45deg);
-  }
-  75% {
-    transform: rotate(22deg);
-  }
-  86% {
-    transform: rotate(-11deg);
-  }
-  94% {
-    transform: rotate(9deg);
-  }
-}
 @media (max-width: 1000px) {
   .bird {
     left: 45.5%;
@@ -160,7 +53,6 @@
 }
 @media (max-width: 740px) {
   .bird {
-    --distance: 105vw;
     left: 4%;
     bottom: 62px;
     width: clamp(148px, 42vw, 190px);
@@ -178,8 +70,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wing,
-  .far {
+  .wing {
     display: none;
   }
   .bird,
@@ -215,18 +106,6 @@
   width: 114px;
   height: 87px;
 }
-.station .bird,
-.station .bird svg,
-.station .bird g,
-.flying .bird,
-.flying .bird svg,
-.flying .bird g {
-  animation: none;
-}
-.station .wing,
-.station .far {
-  opacity: 0;
-}
 .station .bird:focus-visible {
   outline-color: #235898;
 }
@@ -244,38 +123,6 @@
   color: white;
   background: var(--ink);
   box-shadow: 0 1px 6px #0003;
-}
-.flying .bird .wing,
-.flying .bird .far {
-  opacity: 1;
-  animation: beat 0.39s ease-in-out infinite;
-}
-.flying .fold {
-  opacity: 0;
-}
-.flying .feet {
-  transform: rotate(-70deg);
-}
-.flying .note {
-  transform: rotate(-12deg);
-}
-.flying .dismiss {
-  visibility: hidden;
-}
-.flying.outbound .bird svg {
-  transform: scaleX(-1);
-}
-.outbound .note text {
-  transform-origin: 55px 130px;
-  transform: scaleX(-1);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .station .feet,
-  .station .fold {
-    transition:
-      transform 0.21s ease-out,
-      opacity 0.16s ease-out;
-  }
 }
 .panel {
   position: fixed;
@@ -508,7 +355,7 @@
     width: 133px;
   }
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .bird:hover,
   .bird:hover * {
     animation-play-state: paused;
@@ -560,23 +407,21 @@ body:has(.panel[open]) {
     height: 26px;
   }
 }
-.perched.flying .dismiss {
-  visibility: hidden;
-}
-.perched:not(.flying) .tail {
+
+.perched:not([data-airborne]) .tail {
   transform: rotate(4deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .perched:not(.flying) .bird svg {
-    transform-origin: 56% 77%;
+  .perched:not([data-airborne]) .bird svg {
+    transform-origin: 56.45% 76.84%;
     animation: touchdown 0.38s ease-out;
   }
-  .perched:not(.flying) .eye {
+  .perched:not([data-airborne]) .eye {
     transform-origin: 101px 55px;
     animation: blink 3.4s 0.54s ease-in-out 2;
   }
-  .perched:not(.flying) .tail {
+  .perched:not([data-airborne]) .tail {
     animation: balance 0.8s ease-out;
   }
 }

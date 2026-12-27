@@ -15,6 +15,13 @@ require("./agency-browser.cjs")(
     assert.ok(await skip.isHidden());
     const bird = page.locator('button[aria-label^="Click me"]');
     await bird.waitFor();
+    const heading = () => bird.evaluate(el => el.parentElement.dataset.facing);
+    const firstHeading = await heading();
+    const feathers = bird.locator('[data-wing="near"] path').nth(1);
+    const initialWing = await feathers.getAttribute("d");
+    await page.waitForFunction(initial =>
+      document.querySelector('[data-wing="near"] path:nth-child(2)')?.getAttribute("d") !== initial,
+    initialWing);
     const rest = async () => page.waitForTimeout(3230);
     const scroll = async (y) =>
       page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
@@ -33,7 +40,14 @@ require("./agency-browser.cjs")(
     assert.ok(await bird.isHidden(), "No fixed bird covering project images");
     await scroll(0);
     await rest();
+    assert.notEqual(await heading(), firstHeading, "Return from the opposite side");
     assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2);
+    await scroll(180);
+    await page.waitForTimeout(540);
+    await scroll(0);
+    await page.waitForTimeout(1850);
+    assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2, "Recover after a mid-flight reversal");
+    assert.equal(await bird.evaluate(el => el.parentElement.hasAttribute("data-airborne")), false);
     await bird.click();
     await page.getByRole("dialog").waitFor();
     await page.keyboard.press("Escape");

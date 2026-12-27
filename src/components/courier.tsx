@@ -18,6 +18,7 @@ import {
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./courier.module.css";
+import { flyPip, type FlightMemory } from "./pip-flight";
 
 import {
   catalogue,
@@ -35,6 +36,18 @@ const icons = {
   "ugc-video": Clapperboard,
   "ongoing-improvements": Wrench,
 };
+function FlightWing({ near }: { near: boolean }) {
+  return (
+    <g data-wing={near ? "near" : "far"} className={styles.wing}>
+      <path fill={near ? "url(#flight)" : "#6d809e"} />
+      <path fill={near ? "#354563" : "#243553"} stroke="#bdcbe0" strokeWidth=".7" />
+      <path fill={near ? "#b2c4dd" : "#879aba"} />
+      <path stroke={near ? "#526580" : "#455671"} strokeWidth="4" strokeLinecap="round" />
+      <path stroke="#edf6ff" strokeWidth="1.4" opacity=".7" />
+    </g>
+  );
+}
+
 function Pigeon({ note }: { note: string }) {
   return (
     <svg viewBox="0 0 248 190" fill="none" aria-hidden="true">
@@ -63,7 +76,7 @@ function Pigeon({ note }: { note: string }) {
           <stop offset="1" stopColor="#cef379" />
         </linearGradient>
       </defs>
-      <g className={styles.tail}>
+      <g data-part="tail" className={styles.tail}>
         <path
           d="M156 98L234 118L239 128Q237 136 223 134L162 122Z"
           fill="#52627e"
@@ -72,7 +85,7 @@ function Pigeon({ note }: { note: string }) {
         <path d="M170 99L238 118L232 124L174 113" fill="#aebed6" />
       </g>
       <g
-        className={styles.feet}
+        data-part="feet" className={styles.feet}
         stroke="#ed8b65"
         strokeWidth="3"
         strokeLinecap="round"
@@ -80,16 +93,12 @@ function Pigeon({ note }: { note: string }) {
       >
         <path d="M131 126L128 143L118 146M128 143L134 146M154 126L150 143L141 146M150 143L158 146" />
       </g>
-      <g className={styles.far}>
-        <path
-          d="M137 103Q86 59 110 7L120 27L126 10L133 34L143 16L143 46L157 29L154 83Z"
-          fill="#9baaca"
-        />
-      </g>
+      <FlightWing near={false} />
       <path
         d="M95 76C90 94 84 103 96 120C112 144 167 140 193 112C176 83 123 69 95 76"
         fill="url(#plume)"
       />
+      <g data-part="head">
       <path
         d="M85 62C80 32 126 26 131 52C134 70 139 72 158 83C146 95 123 109 97 102C86 98 97 79 85 62"
         fill="url(#throat)"
@@ -107,7 +116,7 @@ function Pigeon({ note }: { note: string }) {
         <circle cx="100" cy="55" r="4.5" fill="#141526" />
         <circle cx="98.5" cy="53" r="1.8" fill="white" />
       </g>
-      <g className={styles.note}>
+      <g data-part="note" className={styles.note}>
         <path
           d="M69 67L19 111M69 67L89 111"
           stroke="#fdd89b"
@@ -148,7 +157,8 @@ function Pigeon({ note }: { note: string }) {
         strokeWidth="1"
       />
       <path d="M78 60Q80 51 89 55L92 60L80 62" fill="#fbf5e7" />
-      <g className={styles.fold}>
+      </g>
+      <g data-part="fold">
         <path
           d="M126 104Q132 77 158 82Q185 84 214 119Q171 120 151 116Q128 114 126 104"
           fill="url(#plume)"
@@ -164,22 +174,7 @@ function Pigeon({ note }: { note: string }) {
           opacity=".75"
         />
       </g>
-      <g className={styles.wing}>
-        <path
-          d="M127 99Q133 70 154 57Q189 42 222 2Q224 19 206 36L232 16Q231 32 211 47L233 36Q230 54 205 64L225 60Q219 75 196 80L210 82Q205 92 180 94Q174 109 143 110Z"
-          fill="url(#flight)"
-        />
-        <path
-          d="M143 94Q163 73 205 36M154 96L211 47M165 96L205 64M176 95L196 80"
-          stroke="#4e607b"
-          opacity=".55"
-          strokeWidth="2"
-        />
-        <path
-          d="M126 99Q139 65 172 51Q168 64 159 72Q173 70 181 64Q177 80 158 83L177 80Q165 106 126 99"
-          fill="#bdcce1"
-        />
-      </g>
+      <FlightWing near />
     </svg>
   );
 }
@@ -281,103 +276,12 @@ export function Courier({ project }: { project?: ProjectHint }) {
     };
   }, [visible, hidden, project]);
 
-  const interrupted = useRef<{
-    bird: HTMLButtonElement;
-    pose: Keyframe;
-  } | null>(null);
+  const flights = useRef<FlightMemory>({ visits: {}, facing: -1 });
   useLayoutEffect(() => {
-    const host = section.current,
-      bird = trigger.current;
+    const host = section.current;
+    const bird = trigger.current;
     if (!host || !bird || project || !scene) return;
-    const leaving = scene === "away";
-    const tree = !!branch;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const finish = () => {
-      host.hidden = leaving;
-      host.classList.remove(styles.flying, styles.outbound);
-    };
-    if (leaving && host.hidden) return;
-    host.hidden = false;
-    if (reduced.matches) {
-      finish();
-      return;
-    }
-    const previous =
-      interrupted.current?.bird === bird ? interrupted.current.pose : null;
-    interrupted.current = null;
-    if (!tree && !leaving && !previous) {
-      // Replay the original entrance only on returning to the studio.
-      host.classList.remove(styles.flying, styles.outbound);
-      return;
-    }
-    const bounds = bird.getBoundingClientRect();
-    const distance = tree
-      ? Math.min(innerWidth * 0.23, 325)
-      : innerWidth - bounds.left;
-    const altitude = tree
-      ? Math.min(148, innerWidth * 0.17)
-      : Math.min(240, innerHeight * 0.3);
-    const pose = (
-      x: number,
-      y: number,
-      angle: number,
-      size: number,
-      opacity: number,
-      offset: number,
-    ) => ({
-      transform:
-        "translate3d(" +
-        x * distance +
-        "px," +
-        y * altitude +
-        "px,0) rotate(" +
-        angle +
-        "deg) scale(" +
-        size +
-        ")",
-      opacity,
-      offset,
-    });
-    const sign = tree ? -1 : 1;
-    const path: Keyframe[] = leaving
-      ? [
-          pose(0, 0, 0, 1, 1, 0),
-          pose(sign * 0.05, -0.27, -sign * 13, 0.98, 1, 0.18),
-          pose(sign * 0.38, -0.64, sign * 3, 0.8, 1, 0.49),
-          pose(sign * 0.78, -0.85, -sign * 6, 0.45, 0.78, 0.78),
-          pose(sign * 1.14, -1.32, -sign * 10, 0.15, 0, 1),
-        ]
-      : [
-          pose(0.91, 1.34, 14, 0.1, 0, 0),
-          pose(0.84, 0.96, 15, 0.25, 0.86, 0.21),
-          pose(0.63, 0.08, 14, 0.49, 1, 0.43),
-          pose(0.3, -0.59, 3, 0.77, 1, 0.64),
-          pose(0.15, -0.54, -4, 0.88, 1, 0.75),
-          pose(0.045, -0.23, -5, 0.98, 1, 0.89),
-          pose(0, 0, 0, 1, 1, 1),
-        ];
-    host.classList.add(styles.flying);
-    host.classList.toggle(styles.outbound, leaving && !tree);
-    // Keep the current pose when the visitor reverses midway through a flight.
-    const route = previous ? [previous, path[path.length - 1]] : path;
-    const flight = bird.animate(route, {
-      duration: previous ? 1350 : leaving ? 1850 : 2900,
-      easing: "cubic-bezier(.36,.10,.52,1)",
-    });
-    flight.onfinish = finish;
-    const skip = () => flight.finish();
-    reduced.addEventListener("change", skip);
-    bird.addEventListener("focus", skip);
-    return () => {
-      bird.removeEventListener("focus", skip);
-      reduced.removeEventListener("change", skip);
-      if (flight.playState === "running") {
-        const { transform, opacity } = getComputedStyle(bird);
-        interrupted.current = { bird, pose: { transform, opacity, offset: 0 } };
-      }
-      flight.onfinish = null;
-      flight.cancel();
-    };
+    return flyPip(host, bird, scene, flights.current);
   }, [scene, branch, visible, hidden, project]);
   if (!visible || hidden) return null;
   function switchChoice(key: OfferKey | null) {

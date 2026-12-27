@@ -190,16 +190,10 @@ function StudioReel() {
   );
 }
 export function Hero() {
-  const [i, set] = useState(0);
-  const views = [
-    ["above", "The floating studio"],
-    ["skyline", "Cloud nine"],
-    ["summit", "First light"],
-  ];
   return (
     <section
       className="hero"
-      data-view={views[i][0]}
+      data-view="above"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         e.currentTarget.style.setProperty(
@@ -213,14 +207,14 @@ export function Hero() {
       }}
     >
       <Image
-        key={i}
-        src={"/media/" + views[i][0] + ".webp"}
+        src="/media/above.webp"
         alt=""
         fill
         preload
         unoptimized
         className="backdrop"
       />
+      <Overture />
       <Courier />
       <div className="wrap cinema">
         <div className="pitch">
@@ -247,21 +241,6 @@ export function Hero() {
         </div>
         <div className="reel">
           <StudioReel />
-          <div className="controls">
-            <span aria-live="polite">
-              <b>0{i + 1}</b> &nbsp; / &nbsp; {views[i][1]}
-            </span>
-            <Overture />
-            <button
-              aria-label="Previous scene"
-              onClick={() => set((i + 2) % 3)}
-            >
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next scene" onClick={() => set((i + 1) % 3)}>
-              <ArrowRight />
-            </button>
-          </div>
         </div>
       </div>
     </section>

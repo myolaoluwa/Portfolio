@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { Clapperboard, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import styles from "./overture.module.css";
 
 // Set the cue before the first paint. With scripting disabled the content is immediately accessible.
@@ -15,14 +15,13 @@ const cue = `try {
 export function Overture() {
   const marker = useRef<HTMLScriptElement>(null);
   const screen = useRef<HTMLDivElement>(null);
-  const replay = useRef<HTMLButtonElement>(null);
   function stop() {
     const layer = screen.current;
     if (!layer || !marker.current?.dataset.playing) return;
     const focused = layer.contains(document.activeElement);
     delete marker.current.dataset.playing;
     window.dispatchEvent(new Event("studio-intro-end"));
-    if (focused) replay.current?.focus({ preventScroll: true });
+    if (focused) layer.closest(".hero")?.querySelector<HTMLAnchorElement>(".actions a")?.focus({ preventScroll: true });
   }
   useEffect(() => {
     const layer = screen.current;
@@ -48,23 +47,6 @@ export function Overture() {
   }, []);
   return (
     <>
-      <button
-        type="button"
-        ref={replay}
-        className={styles.replay}
-        aria-label="Replay cinematic intro"
-        title="Replay cinematic intro"
-        onClick={() => {
-          if (screen.current && marker.current) {
-            marker.current.dataset.playing = "true";
-            screen.current
-              .querySelector("button")
-              ?.focus({ preventScroll: true });
-          }
-        }}
-      >
-        <Clapperboard size={18} />
-      </button>
       <script
         ref={marker}
         suppressHydrationWarning

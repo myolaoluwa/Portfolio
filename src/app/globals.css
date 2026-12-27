@@ -54,7 +54,6 @@ button {
 .row,
 .actions,
 .reel,
-.controls,
 .logo,
 .bar nav,
 .textlink,
@@ -62,7 +61,6 @@ button {
 .outline,
 .scroll,
 .status,
-.controls a,
 .fine,
 .agency h3,
 .console > div {
@@ -94,8 +92,7 @@ button {
 }
 .bar nav a:hover,
 .bar nav a[aria-current],
-.foot a:not(.pill):hover,
-.controls a:hover {
+.foot a:not(.pill):hover {
   color: var(--accent);
 }
 .pill,
@@ -346,27 +343,17 @@ em {
   border-top: 1px solid #ffffff35;
   padding: 21px 0 29px;
 }
-.scroll,
-.controls {
+.scroll {
   font-size: 14px;
   font-weight: 500;
 }
 .scroll {
   gap: 10px;
 }
-.controls {
-  gap: 10px;
-}
-.controls a {
-  gap: 9px;
-  font-size: 19px;
-  margin-right: 20px;
-}
 .counter {
   font-size: 14px;
   margin-right: 10px;
 }
-.controls > button,
 .back {
   width: 46px;
   height: 46px;
@@ -378,13 +365,9 @@ em {
 .back {
   border-color: var(--line);
 }
-.controls > button:hover,
 .back:hover {
   background: var(--accent);
   color: var(--ink);
-}
-.controls > button svg {
-  width: 20px;
 }
 .block {
   padding-block: clamp(56px, 6vw, 104px);
@@ -812,13 +795,6 @@ em {
   .scroll {
     display: none;
   }
-  .controls {
-    width: 100%;
-  }
-  .controls a {
-    font-size: 16px;
-    margin-right: auto;
-  }
   .counter {
     margin: 0;
     font-size: 13px;
@@ -923,17 +899,11 @@ em {
   .logo {
     font-size: 18px;
   }
-  .controls {
-    gap: 5px;
-  }
   .tile .console strong {
     margin-bottom: 4px;
   }
   .tile .console > div:first-child {
     margin-bottom: 4px;
-  }
-  .controls a {
-    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1228,7 +1198,6 @@ em {
   margin-top: 32px;
 }
 .status,
-.controls > span,
 .eyebrow,
 .tile .meta {
   font: 500 12px/1.5 var(--mono);
@@ -1250,12 +1219,6 @@ em {
 }
 .reel {
   padding: 20px 0 27px;
-}
-.controls > span {
-  margin-right: 15px;
-}
-.controls b {
-  color: var(--accent);
 }
 .scroll svg {
   border-radius: 50%;
@@ -1470,28 +1433,17 @@ em {
     font-size: 14px;
     gap: 7px;
   }
-  .status,
-  .controls > span {
+  .status {
     font-size: 10px;
   }
   .hero .reel {
     padding: 10px 0 16px;
     display: flex;
-    justify-content: end;
+    justify-content: flex-start;
     border: 0;
   }
   .reel .scroll {
     display: none;
-  }
-  .reel .controls {
-    gap: 6px;
-  }
-  .controls > span {
-    margin: 0;
-  }
-  .controls > button {
-    width: 38px;
-    height: 38px;
   }
   .gallery:not(.full) .tile,
   .gallery:not(.full) .tile:nth-child(even) {
@@ -1622,9 +1574,6 @@ em {
   .lab .filters button {
     padding: 10px 13px;
     font-size: 14px;
-  }
-  .reel .controls > span {
-    margin-right: auto;
   }
 }
 
@@ -2121,10 +2070,7 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
 @media(max-width:740px) {
   .agency .pitch h1 {font-size:min(8.9vw,56px);letter-spacing:-.062em}
   .agency .pitch p {max-width:39ch}
-  .hero .reel {justify-content:space-between}
-  .hero .reel .controls {width:auto}
   .watchReel {white-space:nowrap}
-  .reel .controls > span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .watchReel {font-size:14px;gap:7px}
   .watchReel svg {width:33px;height:33px;padding:9px}
   .studioHome .wrap,.studio.founder .wrap {padding:clamp(220px,65vw,340px) 0 42px}

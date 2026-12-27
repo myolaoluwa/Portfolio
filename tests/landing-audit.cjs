@@ -27,12 +27,8 @@ require("./agency-browser.cjs")(
         await page.waitForFunction(() => document.querySelector("#process").getBoundingClientRect().top < innerHeight);
         await goto("/");
       }
-      await click("Next scene");
-      assert.equal(
-        await page.locator(".hero .backdrop").getAttribute("src"),
-        "/media/skyline.webp",
-      );
-      await click("Previous scene");
+      assert.equal(await page.locator(".hero .controls").count(), 0);
+      assert.equal(await page.locator(".hero .watchReel:visible").count(), 1);
       assert.equal(
         await page.locator(".hero .backdrop").getAttribute("src"),
         "/media/above.webp",

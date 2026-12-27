@@ -1,15 +1,13 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 require("./agency-browser.cjs")(
   "opening and flight",
-  async ({ page, base, assert, click }) => {
+  async ({ page, base, assert }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base, { waitUntil: "domcontentloaded" });
     const skip = page.getByRole("button", { name: "Skip intro" });
     await skip.waitFor();
     await skip.click();
-    await click("Replay cinematic intro");
-    await skip.waitFor();
-    await page.keyboard.press("Escape");
+    assert.equal(await page.getByRole("button", { name: /Replay cinematic intro|Next scene|Previous scene/ }).count(), 0);
     assert.ok(await skip.isHidden());
     await page.reload({waitUntil: "domcontentloaded"});
     assert.ok(await skip.isHidden());

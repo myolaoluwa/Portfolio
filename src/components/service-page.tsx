@@ -1,3 +1,4 @@
+import { getPublishedSolutions } from "@/lib/solutions";
 import { ProductFilms, ProductUGC } from "@/components/product-films";
 import { catalogue } from "@/lib/catalogue";
 import Link from "next/link";
@@ -180,12 +181,13 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
         )}
         <InsightsLinks relatedTo={`/services/${service.slug}`} />
         <nav className={styles.related} aria-label="Other services">
-          {service.slug === "business-websites" && (
-            <Link href="/solutions/author-websites">
-              Website design for authors{" "}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          )}
+          {getPublishedSolutions()
+            .filter(solution => solution.related.some(link => link.href === "/services/" + service.slug))
+            .map(solution => (
+              <Link key={solution.slug} href={"/solutions/" + solution.slug}>
+                {solution.name} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ))}
           {serviceOffers
             .filter((item) => item.slug !== service.slug)
             .map((item) => (

@@ -39,6 +39,184 @@ export const solutions: Solution[] = [{
     { question: "Can the website grow when I publish another book?", answer: "We can plan the content structure for additional titles. Discuss who will update it and whether a CMS belongs in your scope. An ongoing publishing or maintenance service is not assumed." },
   ],
   related: [{ title: "Business website design and development", href: "/services/business-websites" }, { title: "Improving an existing website", href: "/services/ongoing-improvements" }, { title: "Prepare for a discovery call", href: "/insights/prepare-for-software-discovery-call" }],
+}, {
+  slug: "publishing-agency-websites",
+  name: "Publishing agency websites",
+  title: "Publishing Agency Website Design — DelighTech",
+  description: "Guide authors from a first draft to a clear quote request. See how The Story House and BookForge present publishing services, samples and next steps.",
+  heading: "Help authors choose the right publishing service.",
+  audience: "Publishing studios, editors and book production teams who spend time untangling incomplete quote requests.",
+  introduction: "An author arrives with a manuscript and a deadline. They may have no idea whether to ask for a developmental edit or a proofread. We design your website around the questions your team asks on that first exchange.",
+  publication: "approved",
+  reviewed: true,
+  intent: "commission-publishing-agency-websites",
+  sections: [
+    {
+      heading: "Start with the manuscript",
+      body: "Offer a few recognisable starting points. A writer with a rough draft can explore editorial support. Someone with a final text can see cover design, typesetting and distribution options. Give returning clients a direct path to a specific service."
+    },
+    {
+      heading: "Put the sample beside the decision",
+      body: "A finished cover tells an author little about interior layout. Pair each service with an approved example, a short explanation of what your team contributed and a link to request that service. Show a spread at a readable size on a phone."
+    },
+    {
+      heading: "Ask only what changes the estimate",
+      body: "For editing, ask about word count and manuscript stage. For production, ask which formats are needed. Let authors revise answers before submitting. If your team needs a confidential file, agree on access and retention before adding an upload."
+    }
+  ],
+  proof: [
+    {
+      title: "The Story House",
+      href: "/work/story",
+      body: "Follow the route from manuscript stage to service examples and a quotation.",
+      image: "/media/story.webp",
+      alt: "Illustrated landing page for The Story House"
+    },
+    {
+      title: "BookForge",
+      href: "/work/bookforge",
+      body: "Explore a guided enquiry where authors can revise their publishing choices.",
+      image: "/media/bookforge.webp",
+      alt: "BookForge publishing services website"
+    }
+  ],
+  questions: [
+    {
+      question: "Do we need to list prices?",
+      answer: "You can show fixed packages where the scope is predictable. For variable work, explain the details you need to prepare a quote and what the author will receive."
+    },
+    {
+      question: "Can we keep our existing catalogue?",
+      answer: "Yes. We can inventory your titles, identify pages that already attract readers and map changed URLs to the relevant new pages."
+    }
+  ],
+  closingTitle: "Bring a typical author enquiry.",
+  closingBody: "Share the services you offer and the details you usually have to chase. We can plan the shortest route to a useful brief.",
+  cta: "Plan my agency website",
+  related: [
+    {
+      href: "/services/business-websites",
+      title: "Business websites"
+    },
+    {
+      href: "/solutions/author-websites",
+      title: "Author websites"
+    }
+  ]
+}, {
+  slug: "bookkeeping-app-development",
+  name: "Bookkeeping apps",
+  title: "Custom Bookkeeping App Development — DelighTech",
+  description: "Plan a cashbook app for web and Android. Try a sale and an expense in Cashflow, then explore how permissions, corrections and daily reconciliation can work.",
+  heading: "Give every balance a transaction trail.",
+  audience: "Retail teams, operators and founders planning a cashbook for several users, shops or business units.",
+  introduction: "If a till closes short, a total alone cannot tell you why. We design bookkeeping apps around the people who enter transactions and the person responsible for checking them.",
+  publication: "approved",
+  reviewed: true,
+  intent: "commission-bookkeeping-app-development",
+  sections: [
+    {
+      heading: "Test the arithmetic with a real shift",
+      body: "Start with 420 in the drawer. Add an 85 sale and record 32 for supplies. The expected balance is 473. In the Cashflow demo below, try both entries and trace the total back to its source. For your app, we repeat the exercise with a typical day from your business."
+    },
+    {
+      heading: "Decide who can correct an entry",
+      body: "A cashier may need to record a sale without seeing another branch. A supervisor may need to correct a mistake after closing. Define which records each role can see and whether a correction should keep a reason, a timestamp and the original amount."
+    },
+    {
+      heading: "Plan for the awkward cases",
+      body: "What happens if a phone loses signal after a payment? Walk through a retry, a refund and a transfer between cashbooks before choosing sync rules. A transfer should move the balance without inflating sales."
+    }
+  ],
+  proof: [
+    {
+      title: "Cashflow",
+      href: "/work/cashflow",
+      body: "Try the interactive cashbook from our own web and Android product.",
+      image: "/media/cash-current-dashboard.webp",
+      alt: "Cashflow dashboard with cashbook balances and activity"
+    }
+  ],
+  questions: [
+    {
+      question: "Do we need both web and mobile?",
+      answer: "A phone can be enough for a sole trader. A separate web view becomes useful when someone reviews entries across locations or prepares exports at a desk."
+    },
+    {
+      question: "Can it replace our accounting system?",
+      answer: "A cashbook tracks money in and out. Confirm your reporting and tax requirements with your accountant. We can then scope exports or integration with the accounting tools you retain."
+    }
+  ],
+  closingTitle: "Walk us through a day at the till.",
+  closingBody: "Describe one transaction and who checks it. Use sample figures and leave out customer or bank details.",
+  cta: "Plan my cashbook app",
+  related: [
+    {
+      href: "/services/mobile-apps",
+      title: "Mobile app development"
+    },
+    {
+      href: "/insights/how-to-scope-a-web-application",
+      title: "How to scope a web application"
+    }
+  ]
+}, {
+  slug: "custom-crm-development",
+  name: "Custom CRM development",
+  title: "Custom CRM Development for Service Teams — DelighTech",
+  description: "Design a CRM around client enquiries, projects and follow-ups. Explore Portlix and learn how to plan handovers, reminders and a migration from spreadsheets.",
+  heading: "Keep the next promise to each client in view.",
+  audience: "Studios, consultants and service teams juggling repeat clients across inboxes, calendars and spreadsheets.",
+  introduction: "A client returns after six months. The person taking the call needs to see the last agreement, the work delivered and the next action. We design custom CRM software around that conversation.",
+  publication: "approved",
+  reviewed: true,
+  intent: "commission-custom-crm-development",
+  sections: [
+    {
+      heading: "Separate the client from the project",
+      body: "One client may commission a website, then return for a launch video. Keep contact details on one record and give each job its own brief, status and dates. A handover should begin with a client search, even when someone forgets the project name."
+    },
+    {
+      heading: "Make follow-ups actionable",
+      body: "A reminder to follow up is easy to ignore. A task to send the revised proposal on Thursday has an owner, a due date and an outcome. Decide what moves a task out of the queue and who takes over when a colleague is away."
+    },
+    {
+      heading: "Rehearse the migration",
+      body: "Start with a small anonymised spreadsheet. Agree how to match duplicate contacts, which notes belong to a project and how to handle missing dates. Compare record counts and inspect a few histories together before scheduling a full import."
+    }
+  ],
+  proof: [
+    {
+      title: "Portlix",
+      href: "/work/portlix",
+      body: "Follow a freelancer from a client record to the next project reminder in our interactive example.",
+      image: "/media/02-clients.webp",
+      alt: "Portlix mobile client list"
+    }
+  ],
+  questions: [
+    {
+      question: "When is a custom CRM worth building?",
+      answer: "Start by checking whether your current tool can handle the process with a simpler setup. Custom development makes sense when recurring handovers, access rules or integrations still require manual work."
+    },
+    {
+      question: "Can website enquiries enter the CRM?",
+      answer: "Yes. We can map form fields to contacts, check for an existing record and agree who receives each new enquiry. Integration depends on the systems and permissions available."
+    }
+  ],
+  closingTitle: "Where do client details get lost?",
+  closingBody: "Tell us about one handover that is harder than it should be and the tools your team uses today.",
+  cta: "Discuss my CRM",
+  related: [
+    {
+      href: "/services/web-applications",
+      title: "Web applications"
+    },
+    {
+      href: "/insights/how-to-scope-a-web-application",
+      title: "How to scope a web application"
+    }
+  ]
 }];
 
 export function solutionIssues(entry: Solution, entries: Solution[] = solutions): string[] {

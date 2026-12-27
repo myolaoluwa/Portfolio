@@ -30,6 +30,7 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
       await page.goto(new URL(path, base).href);
       const data = await page.evaluate(() => ({
         title: document.title,
+        player: document.querySelector('main video')?.getAttribute('src'),
         description: document.querySelector('meta[name="description"]')?.content,
         canonical: document.querySelector('link[rel="canonical"]')?.href,
         robots: document.querySelector('meta[name="robots"]')?.content,
@@ -53,6 +54,14 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
       check(!data.missingAlt, `${path}: image missing alt attribute`);
       check(!data.robots?.includes('noindex'), `${path}: sitemap includes noindex page`);
       check(html.includes('<h1'), `${path}: H1 absent from server HTML`);
+      if (path.startsWith('/films/')) {
+        const video = data.schemas.find(s => s['@type'] === 'VideoObject');
+        check(video && video.name === data.h1[0] && video.mainEntityOfPage === url
+          && Number.isFinite(Date.parse(video.uploadDate)) && data.player
+          && video.contentUrl === new URL(data.player, origin).href
+          && xml.includes(video.contentUrl) && xml.includes(video.thumbnailUrl),
+        `${path}: watch page, player and video sitemap must agree`);
+      }
       check(data.schemas.length > 0 && data.schemas.every(s => s['@context'] === 'https://schema.org'), `${path}: JSON-LD structure`);
       for (const schema of data.schemas) {
         check(!schema.aggregateRating && !schema.review, `${path}: unapproved ratings/reviews in schema`);

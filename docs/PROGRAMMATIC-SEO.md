@@ -7,8 +7,8 @@ migration. No new database, runtime library or AI publishing service is required
 
 | Content | Data source | Rendering | Publication / indexing control |
 | --- | --- | --- | --- |
-| Services | `src/lib/services.ts` | Four existing static route wrappers reuse `ServicePage` | Add a real service record and route deliberately; route/metadata checks run before release |
-| Projects | `src/lib/case-studies.ts` | Four existing static routes reuse `CaseStudy` | Actual projects only; approved product links and evidence retain their separate gates |
+| Services | `src/lib/services.ts` | Seven service records reuse `ServicePage` | Add a real service record and route deliberately; route/metadata checks run before release |
+| Projects | `src/lib/projects.ts` | Seven case studies use /work/[slug] | Actual projects only; approved product links and evidence retain their separate gates |
 | Insights | `src/lib/insights.ts` | `/insights/[slug]` + `generateStaticParams` | Published, reviewed, valid dates/content; duplicate slugs/titles/descriptions fail closed; unknown/draft routes 404 |
 | Solutions | `src/lib/solutions.ts` | New `/solutions/[slug]` static template | Approved, reviewed, valid slug, distinct intent/metadata, useful sections, project proof, buyer questions and related links |
 
@@ -18,20 +18,22 @@ approved Insights automatically enter the build and sitemap. Metadata uses
 `pageMetadata` for complete canonical, Open Graph and Twitter output. Existing
 service/project URLs are preserved. No automatic slug changes or redirects.
 
-## This release
+## Production discovery
 
-One new eligible solution: `/solutions/author-websites`. It addresses commissioning
-an author website, separate from the general business website offer. It contains
-real Edmund Spencer Katso and P.J. Ray examples, responsive captures, catalogue
-structure, retailer-versus-direct ordering decisions, scope inputs, FAQs and
-booking/email actions. It is linked from the homepage website showcase and the
-business website service. The inherited editorial palette and components remain.
+The 30 public pages include four solutions and three dedicated video pages.
+Solutions link back from each service listed in their related links. Watch
+pages use src/lib/films.ts for the player, VideoObject and video sitemap.
+Preserve the actual publication date for each new film. Add a social card and
+keyword mapping for every new page and update the production route test.
 
-Existing templates retained: services, case studies and articles. New template:
-one solution template. Total public pages: **15**, up from 14. There are **zero
-real content records excluded by the new solution gate**; deliberately invalid
-fixtures are tested but are not counted as unpublished customer pages. No fake
-draft industries, countries or fabricated comparison products were added.
+The operations workflow runs every six hours and on manual dispatch. After
+production checks it compares public sitemap pages with a cached record of
+successful IndexNow submissions. It requires matching INDEXNOW_KEY values in
+Vercel production and GitHub Actions repository variables. The public key is
+served at /indexnow-key.txt. A cache reset triggers an initial full sync.
+The first sync and subsequent updates only submit canonical, indexable URLs.
+Use npm run seo:indexnow -- --sitemap to preview the list without submitting.
+Check Google coverage separately in the delightech.net Search Console property.
 
 ## Adding another legitimate solution
 
@@ -53,8 +55,7 @@ draft industries, countries or fabricated comparison products were added.
 6. Run lint, unit, build, production, SEO, responsive and accessibility checks.
    Inspect HTML with JavaScript disabled and a real browser. Check all new
    images, headings, booking actions and FAQs at mobile/desktop sizes.
-7. Review the diff and obtain deployment approval. Only after deployment may an
-   optional IndexNow notification be submitted for the actual changed URL.
+7. After deployment, verify the public URL and review the next operations run.
 
 Duplicate slug/title/description/heading/intent and repeated section bodies are
 blocked for solutions. Editorial review must additionally identify paraphrased

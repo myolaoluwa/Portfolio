@@ -95,5 +95,29 @@ export const cards: Record<string, [string, string]> = {
   "/insights/prepare-for-software-discovery-call": [
     "insights-prepare-for-software-discovery-call-8f3d16c16d",
     "DelighTech — Your first project brief. DelighTech insights"
+  ],
+  "/solutions/publishing-agency-websites": [
+    "solutions-publishing-agency-websites-cd61826ea1",
+    "DelighTech — Publishing websites. From manuscript to quote"
+  ],
+  "/solutions/bookkeeping-app-development": [
+    "solutions-bookkeeping-app-development-3b7ae771d2",
+    "DelighTech — Bookkeeping apps. From entry to daily balance"
+  ],
+  "/solutions/custom-crm-development": [
+    "solutions-custom-crm-development-43e8ec5103",
+    "DelighTech — Custom CRM development. Clients, projects and follow-ups"
+  ],
+  "/films/cashflow": [
+    "films-cashflow-d8ce31bda5",
+    "DelighTech — Cashflow cashbook. Bookkeeping demo"
+  ],
+  "/films/nomi": [
+    "films-nomi-dea679d819",
+    "DelighTech — Nomi payments. Digital payments film"
+  ],
+  "/films/vellune": [
+    "films-vellune-248b6c4535",
+    "DelighTech — Vellune Dew Veil. AI skincare video"
   ]
 };

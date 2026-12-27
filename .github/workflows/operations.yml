@@ -26,3 +26,23 @@ jobs:
       # Native Node only: no npm install, credentials or analytics traffic.
       - run: node --test tests/operations.test.mjs
       - run: npm run test:operations
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .cache/seo-indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow of changed public pages
+        id: indexnow
+        env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        run: |
+          before=$(sha256sum .cache/seo-indexnow.json 2>/dev/null || true)
+          node scripts/indexnow.mjs --sitemap --submit
+          if [ "$before" != "$(sha256sum .cache/seo-indexnow.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: steps.indexnow.outputs.changed == 'true'
+        with:
+          path: .cache/seo-indexnow.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

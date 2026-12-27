@@ -197,6 +197,8 @@
 .proofImage {
   width: 100%;
   height: auto;
+  max-height: 58svh;
+  object-fit: contain;
   display: block;
   margin-bottom: 24px;
   border: 1px solid var(--line);

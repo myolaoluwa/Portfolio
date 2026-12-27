@@ -1,3 +1,4 @@
+import { films } from "./films";
 import { projects } from "./projects";
 import { getPublishedInsights } from "./insights";
 import { serviceOffers } from "./services";
@@ -14,6 +15,7 @@ export function getPublicSeoPages() {
     { path: "/start" },
     { path: "/privacy" },
     ...Object.values(projects).map(({ slug }) => ({ path: `/work/${slug}` })),
+    ...films.map(({ slug }) => ({ path: "/films/" + slug })),
     ...serviceOffers.map(({ slug }) => ({ path: `/services/${slug}` })),
     ...getPublishedSolutions().map(({ slug }) => ({
       path: `/solutions/${slug}`,

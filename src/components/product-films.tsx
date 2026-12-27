@@ -113,17 +113,11 @@ export function ProductFilms({ cashOnly = false }: { cashOnly?: boolean }) {
                     </p>
                   )}
                   <div className={styles.category}>{category}</div>
-                  {id === "cashflow" && !cashOnly ? (
-                    <h3>
-                      <Link href="/work/cashflow">
-                        Cashflow <ArrowUpRight size={22} />
-                      </Link>
-                    </h3>
-                  ) : (
-                    <h3>
-                      {cashOnly ? "From daily entries to reports" : title}
-                    </h3>
-                  )}
+                  <h3>
+                    <Link href={"/films/" + id}>
+                      {cashOnly ? "From daily entries to reports" : title} <ArrowUpRight size={22} />
+                    </Link>
+                  </h3>
                   <p>{copy}</p>
                 </div>
               </article>
@@ -166,7 +160,7 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
           {featured ? "04 /" : <Film size={16} />} Product UGC · Skincare
         </div>
         <Heading id="ugc-heading">
-          Vellune <em>Dew Veil</em>
+          <Link href="/films/vellune">Vellune <em>Dew Veil</em></Link>
         </Heading>
         <p>
           This AI-generated skincare video follows a morning routine, from a

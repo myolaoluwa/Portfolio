@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { buildPayload } from '../scripts/indexnow.mjs';
+import { buildPayload, contentDigest } from '../scripts/indexnow.mjs';
+
+test('IndexNow ignores deployment churn and detects meaningful page changes', () => {
+  const page = '<title>CRM</title><main class="a"><a href="/start">Start</a></main><script>build1</script>';
+  assert.equal(contentDigest(page), contentDigest(page.replace('build1', 'build2').replace('class="a"', 'class="b"')));
+  for (const field of ['CRM', '/start', 'Start']) assert.notEqual(contentDigest(page), contentDigest(page.replace(field, 'changed')));
+});
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
@@ -92,7 +98,11 @@ test('Existing service and project templates retain useful content and complete 
 
 test('Solutions publish only approved, differentiated content with real linked evidence', () => {
   const { solutions, getPublishedSolutions } = load('src/lib/solutions.ts');
-  assert.equal(getPublishedSolutions().length, 1);
+  assert.equal(getPublishedSolutions().length, 4);
+  for (const page of getPublishedSolutions()) {
+    assert.ok(page.related.some(link => link.href.startsWith('/services/')));
+    for (const item of page.proof) assert.ok(fs.existsSync('public' + item.image));
+  }
   const sample = solutions[0];
   for (const override of [{ publication: 'draft' }, { reviewed: false }, { title: '' }, { slug: '../private' }, { intent: '' }, { sections: [] }, { proof: [] }, { questions: [] }, { related: [] }, { sections: [sample.sections[0], sample.sections[0]] }]) {
     assert.equal(getPublishedSolutions([{ ...sample, ...override }]).length, 0);

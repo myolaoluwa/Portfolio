@@ -35,6 +35,138 @@
   },
   "clusters": [
     {
+      "id": "cashflow-film",
+      "primary": "cashflow bookkeeping demo",
+      "secondary": [
+        "Cashflow product video"
+      ],
+      "intent": "navigational",
+      "audience": "Viewers looking for the Cashflow film",
+      "relevance": "Watch a shop owner record sales, check expenses and review the daily balance in Cashflow. Try the interactive cashbook after the film.",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/films/cashflow",
+      "structure": [
+        "Captioned film",
+        "Related work"
+      ]
+    },
+    {
+      "id": "nomi-film",
+      "primary": "nomi digital payments film",
+      "secondary": [
+        "Nomi product video"
+      ],
+      "intent": "navigational",
+      "audience": "Viewers looking for the Nomi film",
+      "relevance": "Watch Nomi turn several wallet balances into one coffee purchase. This product collaboration shows how spending limits shape the payment.",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/films/nomi",
+      "structure": [
+        "Captioned film",
+        "Related work"
+      ]
+    },
+    {
+      "id": "vellune-film",
+      "primary": "vellune dew veil skincare film",
+      "secondary": [
+        "Vellune product video"
+      ],
+      "intent": "navigational",
+      "audience": "Viewers looking for the Vellune film",
+      "relevance": "Watch an AI-generated skincare video for Vellune Dew Veil. See how the product reveal, texture and application fit into one morning routine.",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/films/vellune",
+      "structure": [
+        "Captioned film",
+        "Related work"
+      ]
+    },
+    {
+      "id": "publishing-agency-websites",
+      "primary": "publishing agency website design",
+      "secondary": [
+        "book publishing website development",
+        "website design for book service agencies"
+      ],
+      "intent": "transactional",
+      "audience": "Publishing studios, editors and book production teams who spend time untangling incomplete quote requests.",
+      "relevance": "The Story House and BookForge",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/solutions/publishing-agency-websites",
+      "structure": [
+        "Start with the manuscript",
+        "Put the sample beside the decision",
+        "Ask only what changes the estimate"
+      ]
+    },
+    {
+      "id": "bookkeeping-app-development",
+      "primary": "custom bookkeeping app development",
+      "secondary": [
+        "custom cashbook software",
+        "retail cash tracking app development"
+      ],
+      "intent": "transactional",
+      "audience": "Retail teams, operators and founders planning a cashbook for several users, shops or business units.",
+      "relevance": "Cashflow",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/solutions/bookkeeping-app-development",
+      "structure": [
+        "Test the arithmetic with a real shift",
+        "Decide who can correct an entry",
+        "Plan for the awkward cases"
+      ]
+    },
+    {
+      "id": "custom-crm-development",
+      "primary": "custom crm development for service teams",
+      "secondary": [
+        "client management software development",
+        "custom CRM for agencies"
+      ],
+      "intent": "transactional",
+      "audience": "Studios, consultants and service teams juggling repeat clients across inboxes, calendars and spreadsheets.",
+      "relevance": "Portlix",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "path": "/solutions/custom-crm-development",
+      "structure": [
+        "Separate the client from the project",
+        "Make follow-ups actionable",
+        "Rehearse the migration"
+      ]
+    },
+    {
       "id": "studio",
       "primary": "DelighTech",
       "secondary": [

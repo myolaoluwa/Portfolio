@@ -26,7 +26,9 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
       assert.ok(ready, `Production server did not start: ${output}`);
     }
     const paths = ['/', '/privacy', '/work/portlix', '/work/cashflow', '/work/oracle', '/work/bookforge', '/work/story', '/work/pj-ray', '/work/edmund-katso', '/work', '/start', '/about', '/services/business-websites', '/services/web-applications', '/services/mobile-apps', '/services/ongoing-improvements','/services/ai-automation','/services/saas-products','/services/ugc-video'];
-    paths.push('/solutions/author-websites');
+    paths.push('/films/cashflow', '/films/nomi', '/films/vellune');
+    paths.push('/solutions/author-websites', '/solutions/publishing-agency-websites',
+      '/solutions/bookkeeping-app-development', '/solutions/custom-crm-development');
     const insightsResponse = await fetch(new URL('/insights', base));
     assert.equal(insightsResponse.status, 200);
     const insightsHtml = await insightsResponse.text();

@@ -14,29 +14,41 @@ export function buildPayload({ origin, key, urls }) {
   return { host: new URL(origin).host, key, keyLocation: `${origin}/indexnow-key.txt`, urlList: [...new Set(urls)] };
 }
 
+// Ignore build-specific script URLs, CSS class names and hydration data.
+export function contentDigest(html) {
+  const visible = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+  const fields = visible.match(/<meta\b[^>]*(?:description|og:image)[^>]*>|(?:href|src|alt)="[^"]*"/gi) || [];
+  const text = visible.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return createHash('sha256').update(JSON.stringify([text, fields.filter(f => !f.includes('/_next/static/'))])).digest('hex');
+}
+
 async function main() {
   try { process.loadEnvFile('.env.local'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const args = process.argv.slice(2);
   const submit = args.includes('--submit'), deleted = args.includes('--deleted');
-  const unknown = args.filter(arg => arg.startsWith('--') && !['--submit', '--deleted'].includes(arg));
+  const sync = args.includes('--sitemap');
+  const unknown = args.filter(arg => arg.startsWith('--') && !['--submit', '--deleted', '--sitemap'].includes(arg));
   if (unknown.length) throw Error(`Unknown option: ${unknown.join(', ')}`);
   const paths = args.filter(arg => !arg.startsWith('--'));
-  if (!paths.length) throw Error('Provide changed canonical paths, e.g. npm run seo:indexnow -- /solutions/author-websites. Dry-run is the default.');
+  if (sync && (deleted || paths.length)) throw Error('Sitemap sync cannot be mixed with explicit paths or deletions.');
+  if (!paths.length && !sync) throw Error('Provide changed canonical paths, e.g. npm run seo:indexnow -- /solutions/author-websites. Dry-run is the default.');
   const origin = 'https://delightech.net';
   for (const value of paths) if (!/^\/(?!\/)/.test(value) || /[?#]/.test(value)) throw Error('Use internal paths without query or fragment.');
   const urls = [...new Set(paths.map(value => new URL(value, origin).href))];
-  if (!submit) {
+  if (!submit && !sync) {
     console.log(JSON.stringify({ mode: 'dry-run; nothing submitted', origin, urls, deleted, keyConfigured: !!process.env.INDEXNOW_KEY }, null, 2));
     return;
   }
-  const payload = buildPayload({ origin, key: process.env.INDEXNOW_KEY || '', urls });
   const request = url => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
-  const proof = await request(payload.keyLocation);
-  if (proof.status !== 200 || (await proof.text()).trim() !== payload.key) throw Error('Deploy the matching public key before submitting.');
   const sitemapResponse = await request(`${origin}/sitemap.xml`);
   if (!sitemapResponse.ok) throw Error('Production sitemap unavailable.');
   const sitemap = await sitemapResponse.text();
   const eligible = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
+  if (sync && !submit) return console.log('Dry run', [...eligible]);
+  const payload = buildPayload({ origin, key: process.env.INDEXNOW_KEY || '', urls: sync ? [...eligible] : urls });
+  const proof = await request(payload.keyLocation);
+  if (proof.status !== 200 || (await proof.text()).trim() !== payload.key) throw Error('Deploy the matching public key before submitting.');
   const ledgerPath = path.resolve('.cache/seo-indexnow.json');
   const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : {};
   const pending = [];
@@ -48,7 +60,7 @@ async function main() {
     } else if (response.status !== 200 || !eligible.has(url) || !html.includes(`rel="canonical" href="${url}"`) || /name="robots" content="[^"]*noindex/.test(html) || response.headers.get('x-robots-tag')?.includes('noindex')) {
       throw Error(`Not an eligible deployed canonical page: ${url}`);
     }
-    const hash = createHash('sha256').update(deleted ? `deleted:${response.status}` : html).digest('hex');
+    const hash = contentDigest(deleted ? `deleted:${response.status}` : html);
     const previous = ledger[url];
     if (previous?.hash === hash || (previous && Date.now() - previous.at < 86400000)) continue;
     pending.push({ url, hash });

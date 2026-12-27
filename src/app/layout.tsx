@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/showroom";
 import { Footer } from "@/components/footer";
 import { indexingEnabled, siteUrl } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo-metadata";
 import { OrganizationData } from "@/components/structured-data";
 
 const display = Space_Grotesk({
@@ -31,9 +32,11 @@ const serifNormal = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "DelighTech — Web Design & Software Development Agency",
-  description:
-    "DelighTech creates websites, web and mobile apps, SaaS products, AI workflow automations and UGC videos. Explore our work and request a proposal.",
+  ...pageMetadata({
+    path: "/",
+    title: "DelighTech — Web Design, Apps & AI Automation",
+    description: "We design websites, build mobile apps and SaaS products, automate workflows with AI and create product videos. Explore our work and try the demos.",
+  }),
   metadataBase: siteUrl,
   robots: { index: indexingEnabled, follow: indexingEnabled },
   authors: [{ name: "Olaoluwa Moshood", url: "https://github.com/myolaoluwa" }],
@@ -48,32 +51,6 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/delightech-mark.svg",
-  },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: "DelighTech",
-    title: "DelighTech — Web & Mobile Software Studio",
-    description:
-      "Custom websites, apps, SaaS, AI automation and UGC video production for teams worldwide.",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "DelighTech — Digital products that take flight.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "DelighTech — Web & Mobile Software Studio",
-    description:
-      "Custom websites, apps, SaaS, AI automation and UGC video production for teams worldwide.",
-    images: ["/opengraph-image"],
   },
 };
 

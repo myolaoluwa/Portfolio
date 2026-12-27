@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { cards } from "./src/lib/share-cards";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -9,6 +10,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: { qualities: [60, 65, 75] },
+  async rewrites() {
+    return [{ source: "/opengraph-image", destination: "/share/" + cards["/"][0] + ".jpg" }];
+  },
   headers() {
     return [{
       source: "/:path*",
@@ -23,6 +27,9 @@ const nextConfig: NextConfig = {
         ...(["preview", "development"].includes(process.env.VERCEL_ENV || "") || process.env.SITE_INDEXING_ENABLED === "false"
           ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
       ],
+    }, {
+      source: "/share/:file*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     }];
   },
 };

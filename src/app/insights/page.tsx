@@ -5,16 +5,15 @@ import { InsightsShell } from "@/components/insights-shell";
 import { BreadcrumbData } from "@/components/structured-data";
 import { getPublishedInsights, readingMinutes } from "@/lib/insights";
 import { indexingEnabled } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo-metadata";
 import styles from "@/components/service-page.module.css";
 
 const articles = getPublishedInsights();
 const title = "Insights — Software & Product Decisions | DelighTech";
 const description = "Practical perspectives on planning websites, web applications and mobile products, from the DelighTech studio.";
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/insights" },
+  ...pageMetadata({ title, description, path: "/insights" }),
   robots: { index: indexingEnabled && articles.length > 0, follow: indexingEnabled },
-  openGraph: { title, description, url: "/insights", type: "website", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };
 
 export default function InsightsPage() {

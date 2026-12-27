@@ -2000,7 +2000,7 @@ em {
 
 @media (max-width: 740px) {
   #work .indexLink {
-    padding-block: 14px;
+    padding-block: 12px;
     row-gap: 1px;
   }
   #work .projectSummary > span {
@@ -2011,8 +2011,8 @@ em {
     color: #375445;
   }
   #work .gallery .tile {
-    padding-block: 19px;
-    gap: 16px;
+    padding-block: 16px;
+    gap: 12px;
   }
   #work .gallery .tile .meta {
     margin-bottom: 7px;
@@ -2120,6 +2120,8 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
   .watchReel svg {width:33px;height:33px;padding:9px}
   #work .filmLinks {margin-bottom:0}
   #work .shipped {width:100%;font-size:13px}
+  #work .row {flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+  #work .row h2 {font-size:clamp(32px,9.4vw,54px)}
   #work .filmLinks a {min-height:36px}
   #work .switchView {left:7px;bottom:7px;min-height:36px;padding:7px 11px;font-size:12px}
   .studioHome .wrap,.studio.founder .wrap {padding:clamp(220px,65vw,340px) 0 42px}

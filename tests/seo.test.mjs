@@ -5,6 +5,27 @@ import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { buildPayload } from '../scripts/indexnow.mjs';
+import { createHash } from 'node:crypto';
+import sharp from 'sharp';
+
+test('Every public route has a lightweight, versioned social card', async () => {
+  const env = { NODE_ENV: 'production' };
+  const { getPublicSeoPages } = load('src/lib/seo-pages.ts', env);
+  const { pageMetadata } = load('src/lib/seo-metadata.ts', env);
+  const ids = new Set();
+  for (const { path: route } of getPublicSeoPages()) {
+    const metadata = pageMetadata({ path: route, title: 'Test', description: 'Test' });
+    const image = metadata.openGraph.images[0];
+    assert.equal(metadata.twitter.images[0].url, image.url);
+    assert.ok(image.alt && !ids.has(image.url), route);
+    ids.add(image.url);
+    const bytes = fs.readFileSync('public' + new URL(image.url).pathname);
+    assert.ok(bytes.length < 120000, route);
+    assert.ok(image.url.endsWith(createHash('sha256').update(bytes).digest('hex').slice(0, 10) + '.jpg'));
+    const { width, height, format } = await sharp(bytes).metadata();
+    assert.deepEqual([width, height, format], [1200, 630, 'jpeg']);
+  }
+});
 
 function load(file, env = {}, cache = new Map()) {
   file = path.resolve(file);

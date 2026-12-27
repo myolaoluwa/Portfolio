@@ -204,20 +204,27 @@ export function Courier({ project }: { project?: ProjectHint }) {
     const nav = performance.getEntriesByType("navigation")[0];
     const elapsed =
       nav && new URL(nav.name).pathname === "/" ? performance.now() : 0;
-    const timer = setTimeout(
-      () => {
-        try {
-          if (sessionStorage.getItem("pip-dismissed")) return;
-          if (!project) {
-            welcome(localStorage.getItem("pip-visited") === "yes");
-            localStorage.setItem("pip-visited", "yes");
-          }
-        } catch {}
-        show(true);
-      },
-      Math.max(0, 3000 - elapsed),
-    );
-    return () => clearTimeout(timer);
+    function arrive() {
+      try {
+        if (sessionStorage.getItem("pip-dismissed")) return;
+        if (!project) {
+          welcome(localStorage.getItem("pip-visited") === "yes");
+          localStorage.setItem("pip-visited", "yes");
+        }
+      } catch {}
+      show(true);
+    }
+    const timer = setTimeout(() => {
+      if (!project && document.querySelector("script[data-playing] + [data-studio-intro]")) {
+        window.addEventListener("studio-intro-end", arrive, { once: true });
+      } else {
+        arrive();
+      }
+    }, Math.max(0, 3000 - elapsed));
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("studio-intro-end", arrive);
+    };
   }, [project]);
   // Only change scenes at the edges. The scenery owns Pip's position, and
   // the flight clock runs independently of how fast someone scrolls.

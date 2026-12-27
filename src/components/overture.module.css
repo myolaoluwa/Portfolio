@@ -11,7 +11,7 @@
   color: #fff;
   background: #0d261e;
   isolation: isolate;
-  animation: reveal 2.35s ease-in-out forwards;
+  animation: reveal 5.35s ease-in-out forwards;
 }
 .screen:before {
   content: "";
@@ -21,7 +21,7 @@
   background:
     linear-gradient(180deg, #071f16b3, #0e291c47 55%, #071e14cc),
     url(/media/skyline.webp) 58% center / cover;
-  animation: push 2.4s cubic-bezier(0.22, 0.55, 0.32, 1) both;
+  animation: push 5.4s cubic-bezier(0.22, 0.55, 0.32, 1) both;
 }
 .screen:after {
   content: "";
@@ -36,7 +36,7 @@
   justify-items: center;
   gap: 19px;
   text-shadow: 0 4px 26px #0915248c;
-  animation: signature 2.1s ease-out both;
+  animation: signature 5.1s ease-out both;
 }
 .title strong {
   line-height: 1;
@@ -103,8 +103,8 @@
     opacity: 0;
     transform: translateY(20px) scale(0.95);
   }
-  32%,
-  78% {
+  13%,
+  91% {
     opacity: 1;
   }
   100% {
@@ -114,7 +114,7 @@
 }
 @keyframes reveal {
   0%,
-  73% {
+  88% {
     opacity: 1;
   }
   100% {

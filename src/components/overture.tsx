@@ -21,13 +21,14 @@ export function Overture() {
     if (!layer || !marker.current?.dataset.playing) return;
     const focused = layer.contains(document.activeElement);
     delete marker.current.dataset.playing;
+    window.dispatchEvent(new Event("studio-intro-end"));
     if (focused) replay.current?.focus({ preventScroll: true });
   }
   useEffect(() => {
     const layer = screen.current;
     if (!layer) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    if (scrollY > 4 || performance.now() > 2800) stop();
+    if (scrollY > 4 || reduce.matches || getComputedStyle(layer).visibility === "hidden") stop();
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") stop();
     };
@@ -72,6 +73,7 @@ export function Overture() {
       />
       <div
         ref={screen}
+        data-studio-intro=""
         className={styles.screen}
         onAnimationEnd={(e) => {
           if (e.target === e.currentTarget) stop();

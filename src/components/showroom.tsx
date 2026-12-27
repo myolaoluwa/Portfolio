@@ -199,6 +199,7 @@ export function Hero() {
   return (
     <section
       className="hero"
+      data-view={views[i][0]}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         e.currentTarget.style.setProperty(

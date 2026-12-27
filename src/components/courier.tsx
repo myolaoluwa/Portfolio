@@ -48,6 +48,22 @@ function FlightWing({ near }: { near: boolean }) {
   );
 }
 
+const letters = ["Click me", "For you", "Open me", "Curious?", "Say hi", "An idea?", "New mail", "Peek in"];
+let nextLetter = 0;
+function deliverLetter() {
+  try {
+    const saved = localStorage.getItem("pip-visited");
+    if (saved === "yes") nextLetter = 1;
+    else if (saved && /^\d+$/.test(saved)) nextLetter = Number(saved) % letters.length;
+  } catch {}
+  const note = letters[nextLetter];
+  nextLetter = (nextLetter + 1) % letters.length;
+  try {
+    localStorage.setItem("pip-visited", String(nextLetter));
+  } catch {}
+  return note;
+}
+
 function Pigeon({ note }: { note: string }) {
   return (
     <svg viewBox="0 0 248 190" fill="none" aria-hidden="true">
@@ -185,7 +201,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
   const [goal, setGoal] = useState("");
   const [visible, show] = useState(false);
   const [choice, choose] = useState<OfferKey | null>(null);
-  const [hidden, hide] = useState(false);
+  const [note, setNote] = useState(letters[0]);
   const panel = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const section = useRef<HTMLDivElement>(null);
@@ -201,12 +217,9 @@ export function Courier({ project }: { project?: ProjectHint }) {
       nav && new URL(nav.name).pathname === "/" ? performance.now() : 0;
     function arrive() {
       try {
-        if (sessionStorage.getItem("pip-dismissed")) return;
-        if (!project) {
-          welcome(localStorage.getItem("pip-visited") === "yes");
-          localStorage.setItem("pip-visited", "yes");
-        }
+        welcome(localStorage.getItem("pip-visited") !== null);
       } catch {}
+      if (project) setNote(deliverLetter());
       show(true);
     }
     const timer = setTimeout(() => {
@@ -227,7 +240,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
   const [scene, setScene] = useState<Scene | null>(null);
   const [branch, setBranch] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    if (!visible || hidden || project) return;
+    if (!visible || project) return;
     const perch = document.getElementById("pip-perch");
     let frame = 0;
     const contact = document.getElementById("pip-contact");
@@ -254,6 +267,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
           : "away";
       if (next === current) return;
       current = next;
+      if (next !== "away") setNote(deliverLetter());
       if (next !== "away") setBranch(next === "tree" ? perch : next === "contact" ? contact : next === "work" ? work : null);
       setScene(next);
     };
@@ -274,7 +288,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [visible, hidden, project]);
+  }, [visible, project]);
 
   const flights = useRef<FlightMemory>({ visits: {}, facing: -1 });
   useLayoutEffect(() => {
@@ -282,8 +296,8 @@ export function Courier({ project }: { project?: ProjectHint }) {
     const bird = trigger.current;
     if (!host || !bird || project || !scene) return;
     return flyPip(host, bird, scene, flights.current);
-  }, [scene, branch, visible, hidden, project]);
-  if (!visible || hidden) return null;
+  }, [scene, branch, visible, project]);
+  if (!visible) return null;
   function switchChoice(key: OfferKey | null) {
     const index = choice ? offerKeys.indexOf(choice) : 0;
     setGoal("");
@@ -313,23 +327,12 @@ export function Courier({ project }: { project?: ProjectHint }) {
         <button
           ref={trigger}
           className={styles.bird}
-          aria-label="Click me — find a starting point for your project"
+          data-pip=""
+          aria-label={note + " — open Pip’s project guide"}
           aria-haspopup="dialog"
           onClick={() => panel.current?.showModal()}
         >
-          <Pigeon note={scene === "contact" ? "Say hi" : returning ? "Hi again" : "Click me"} />
-        </button>
-        <button
-          className={styles.dismiss}
-          aria-label="Dismiss pigeon"
-          onClick={() => {
-            hide(true);
-            try {
-              sessionStorage.setItem("pip-dismissed", "1");
-            } catch {}
-          }}
-        >
-          <X size={15} />
+          <Pigeon note={note} />
         </button>
       </div>
     );

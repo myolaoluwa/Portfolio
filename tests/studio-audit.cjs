@@ -19,7 +19,7 @@ require("./agency-browser.cjs")(
     await page
       .locator("#pip-perch")
       .evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await page.locator('[aria-label^="Click me"]').click();
+    await page.locator('[data-pip]').click();
     await click("Websites");
     await page.locator("dialog select").selectOption("1");
     await page.getByRole("link", { name: "Start my brief" }).click();

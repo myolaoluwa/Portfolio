@@ -67,10 +67,10 @@ export default function PrivacyPage() {
         <section>
           <h2>4. Your choices and browser storage</h2>
           <p>
-            The opening sequence plays once per tab. Dismissing Pip stores a
-            preference for this tab in session storage. A local browser flag,
-            <code>pip-visited</code>, lets Pip greet you on a return visit.
-            Clear site storage to reset the greeting. You can browse without
+            The opening sequence plays once per tab. Pip uses a local browser
+            setting, <code>pip-visited</code>, to rotate the messages on the
+            envelope and greet returning visitors. Clear site storage to reset
+            the messages. You can browse without
             making an analytics choice. A previous version may have stored a
             choice under <code>delightech.analytics-choice</code> in browser
             local storage. The current version does not use that saved

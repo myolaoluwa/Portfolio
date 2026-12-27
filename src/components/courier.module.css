@@ -29,7 +29,6 @@
   scale: -1 1;
 }
 .carrier[data-airborne] .note { transition: none; }
-.carrier[data-airborne] .dismiss { visibility: hidden; }
 .bird { transform-origin: 56.45% 50%; }
 .note {
   transform-origin: 69px 67px;
@@ -89,9 +88,7 @@
 .bird {
   pointer-events: auto;
 }
-.dismiss {
-  display: none;
-}
+
 
 .station {
   position: absolute;
@@ -109,21 +106,7 @@
 .station .bird:focus-visible {
   outline-color: #235898;
 }
-.station .dismiss {
-  z-index: 4;
-  pointer-events: auto;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  top: 0;
-  right: 0;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  color: white;
-  background: var(--ink);
-  box-shadow: 0 1px 6px #0003;
-}
+
 .panel {
   position: fixed;
   margin: auto;
@@ -392,22 +375,6 @@ body:has(.panel[open]) {
   aspect-ratio: 248/190;
   transform: translate(-56.45%, -76.84%);
 }
-.perched .dismiss {
-  opacity: 0;
-  transition: opacity 0.18s;
-}
-.perched:hover .dismiss,
-.perched:focus-within .dismiss {
-  opacity: 1;
-}
-@media (hover: none) {
-  .perched .dismiss {
-    opacity: 1;
-    width: 26px;
-    height: 26px;
-  }
-}
-
 .perched:not([data-airborne]) .tail {
   transform: rotate(4deg);
 }

@@ -13,8 +13,13 @@ require("./agency-browser.cjs")(
     assert.ok(await skip.isHidden());
     await page.reload();
     assert.ok(await skip.isHidden());
-    const bird = page.locator('button[aria-label^="Click me"]');
+    const bird = page.locator('button[data-pip]');
     await bird.waitFor();
+    const passBehindStudio = () => page.waitForFunction(() => {
+      const pip = document.querySelector('.hero [data-pip]');
+      return pip?.parentElement.style.clipPath.startsWith("polygon") && pip.style.opacity === "1";
+    });
+    await passBehindStudio();
     const heading = () => bird.evaluate(el => el.parentElement.dataset.facing);
     const firstHeading = await heading();
     const feathers = bird.locator('[data-wing="near"] path').nth(1);
@@ -30,11 +35,12 @@ require("./agency-browser.cjs")(
     await scroll(180);
     await page.waitForTimeout(400);
     assert.ok(await bird.isVisible(), "Pip should take time to fly out");
+    await passBehindStudio();
     await scroll(1100);
     await bird.waitFor({ state: "hidden" });
     await page.locator("#pip-work").evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
     await rest();
-    assert.equal(await page.locator('#pip-work [aria-label^="Click me"]').count(), 1);
+    assert.equal(await page.locator('#pip-work [data-pip]').count(), 1);
     await scroll(1250);
     await bird.waitFor({ state: "hidden" });
     assert.ok(await bird.isHidden(), "No fixed bird covering project images");
@@ -89,7 +95,7 @@ require("./agency-browser.cjs")(
     }
     await page.locator("#contact").evaluate(el=>el.scrollIntoView({behavior:"instant"}));
     await rest();
-    await page.locator('#pip-contact [aria-label^="Click me"]').click();
+    await page.locator('#pip-contact [data-pip]').click();
     await page.getByRole("link", {name:"Send your idea"}).waitFor();
     await page.keyboard.press("Escape");
     await page.emulateMedia({ reducedMotion: "reduce" });

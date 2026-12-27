@@ -97,6 +97,44 @@ function rig(bird: HTMLButtonElement) {
 // cycle between a high dive, a low rising arc and a long, shallow glide.
 const entry: Record<Stop, Side> = { studio: -1, work: 1, tree: -1, contact: 1 };
 const lane: Record<Stop, number> = { studio: 0, work: 2, tree: 1, contact: 0 };
+
+// The edge of the terrace and cliff, traced in the 840 × 392 composition of
+// above.webp. Only the stretch of cliff crossed by the flight needs a mask.
+const cliff = [
+  [442,180],[571,174],[606,145],[758,155],[735,246],[713,266],
+  [683,314],[638,319],[612,294],[603,279],[583,279],[573,259],
+  [552,242],[531,239],[519,218],[501,207],[498,193],[490,189],
+];
+
+function studioRoute(host: HTMLElement, box: DOMRect, variant: number) {
+  const image = host.parentElement?.querySelector<HTMLImageElement>('[data-view="above"] > img.backdrop');
+  if (!image || !host.parentElement?.matches('[data-view="above"]')) return;
+  const frame = image.getBoundingClientRect();
+  const css = getComputedStyle(image);
+  const [px, py] = css.objectPosition.split(" ").map(v => parseFloat(v)/100);
+  const scale = Math.max(frame.width/1836, frame.height/856);
+  const w = css.objectFit === "cover" ? scale*1836 : frame.width;
+  const h = css.objectFit === "cover" ? scale*856 : frame.height;
+  const left = frame.left + (frame.width-w)*px;
+  const top = frame.top + (frame.height-h)*py;
+  const origin = host.getBoundingClientRect();
+  const x = (u: number) => left + w*u/840;
+  const y = (v: number) => top + h*v/392;
+  const points = [...cliff, cliff[0]].map(([u,v]) => `${x(u)-origin.left}px ${y(v)-origin.top}px`);
+  const clip = `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${points.join(",")},0 0)`;
+  const cx = box.left + box.width*.5645, cy = box.top+box.height/2;
+  // Pass around the nearest visible rock even when object-fit crops the ledge.
+  const edge = Math.max(origin.width*.09, x(412));
+  const turn = variant === 1 || cx > x(525);
+  return {
+    clip, turn,
+    x: x(591 + variant*10)-cx, y: y(205 + variant*7)-cy,
+    nearX: edge-cx, nearY: y(variant === 2 ? 293 : 235)-cy,
+    farX: turn ? -Math.min(cx*.67, w*.19) : Math.max(12, (edge-cx)*.46),
+    farY: y(variant === 1 ? 190 : 264)-cy,
+  };
+}
+
 export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop | "away", memory: FlightMemory) {
   const leaving = scene === "away";
   if (leaving && host.hidden) return;
@@ -110,27 +148,30 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
   }
   const visit = leaving ? 0 : memory.visits[scene] ?? 0;
   const variant = leaving ? Number(host.dataset.route || 0) : (visit + lane[scene]) % 3;
-  const facing = leaving ? memory.facing : last && Math.abs(last.x) > 25
+  const box = bird.getBoundingClientRect();
+  const studio = studioRoute(host, box, variant);
+  const facing = studio && (leaving || !last) ? (leaving || studio.turn ? 1 : -1)
+    : leaving ? memory.facing : last && Math.abs(last.x) > 25
     ? (last.x > 0 ? -1 : 1)
     : entry[scene] * (visit % 2 ? -1 : 1) as Side;
-  const before = memory.facing;
+  const before = studio && !leaving && !last ? -1 : memory.facing;
   if (!leaving && !last) memory.visits[scene] = visit + 1;
   host.dataset.route = String(variant);
   host.dataset.airborne = "";
   const model = rig(bird);
-  const box = bird.getBoundingClientRect();
   const center = box.left + box.width*.5645;
   const direction = leaving ? facing : -facing;
   const distance = direction * ((direction > 0 ? innerWidth-center : center) + box.width*.58);
   const h = Math.min(innerHeight*.36, Math.max(120, innerWidth*.25));
   const duration = last ? 1480 : leaving ? 1740 : scene === "studio" ? 2230 : 2860;
-  const x0 = last?.x ?? (leaving ? 0 : distance);
-  const y0 = last?.y ?? (leaving ? 0 : [-h, h*.46, -h*.38][variant]);
-  const x1 = last ? x0 + last.vx*duration*.24 : leaving ? distance*.1 : distance*.72;
-  const y1 = last ? y0 + last.vy*duration*.24 : leaving ? -h*.46 : [h*.25,-h*.85,-h*.7][variant];
-  const x2 = leaving ? distance*.57 : x0*.08;
-  const y2 = leaving ? [-h, -h*.55, -h*.93][variant] : -h*.3;
-  const x3 = leaving ? distance : 0, y3 = leaving ? [-h*.68,-h*1.36,-h*.28][variant] : 0;
+  const x0 = last?.x ?? (leaving ? 0 : studio?.x ?? distance);
+  const y0 = last?.y ?? (leaving ? 0 : studio?.y ?? [-h, h*.46, -h*.38][variant]);
+  const x1 = last ? x0 + last.vx*duration*.24 : studio ? (leaving ? studio.farX : studio.nearX) : leaving ? distance*.1 : distance*.72;
+  const y1 = last ? y0 + last.vy*duration*.24 : studio ? (leaving ? studio.farY : studio.nearY) : leaving ? -h*.46 : [h*.25,-h*.85,-h*.7][variant];
+  const x2 = studio ? (leaving ? studio.nearX : studio.farX) : leaving ? distance*.57 : x0*.08;
+  const y2 = studio ? (leaving ? studio.nearY : studio.farY) : leaving ? [-h, -h*.55, -h*.93][variant] : -h*.3;
+  const x3 = leaving ? studio?.x ?? distance : 0;
+  const y3 = leaving ? studio?.y ?? [-h*.68,-h*1.36,-h*.28][variant] : 0;
   let frame = 0, finished = false, pose: Pose | undefined;
   const start = performance.now();
   let clock = start;
@@ -139,6 +180,7 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     finished = true;
     host.hidden = leaving;
     delete host.dataset.airborne;
+    host.style.removeProperty("clip-path");
     model.clear();
   }
   function render(now: number) {
@@ -150,9 +192,15 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     const x = curve(x0,x1,x2,x3,t), y = curve(y0,y1,y2,y3,t);
     const vx = pose && dt ? (x-pose.x)/dt : last?.vx ?? 0;
     const vy = pose && dt ? (y-pose.y)/dt : last?.vy ?? 0;
-    const turning = last && before !== facing;
-    const turn = turning ? Math.sin(Math.PI*ease(.04,.30,t)) : 0;
-    const side = turning && t < .17 ? before : facing;
+    if (studio) {
+      const behind = leaving ? t > .53 : t < .47 && (!last || last.size < .55);
+      if (behind && !host.style.clipPath) host.style.clipPath = studio.clip;
+      if (!behind && host.style.clipPath) host.style.removeProperty("clip-path");
+    }
+    const turning = (last || studio) && before !== facing;
+    const pivot = studio && !last ? (leaving ? .20 : .58) : .17;
+    const turn = turning ? Math.sin(Math.PI*ease(pivot-.13,pivot+.13,t)) : 0;
+    const side = turning && t < pivot ? before : facing;
     memory.facing = side;
     const brake = leaving ? 0 : ease(.64,.87,t);
     const open = leaving ? mix(last?.spread ?? 0,1,ease(0,.13,t))
@@ -168,7 +216,7 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
       x,y,vx,vy,phase,spread:open,
       size: size * (1-.12*turn),
       angle: mix(last?.angle ?? 0,tilt,ease(0,.16,t)),
-      opacity: leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
+      opacity: studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
     };
     const look = side === 1 ? "right" : "left";
     if (host.dataset.facing !== look) host.dataset.facing = look;
@@ -184,6 +232,7 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     bird.removeEventListener("focus",finish);
     if (!finished && pose) {
       memory.interrupted = { bird, pose };
+      host.style.removeProperty("clip-path");
       model.clear();
     }
   };

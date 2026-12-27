@@ -4,7 +4,7 @@ require("./agency-browser.cjs")(
   async ({ assert, page, goto, click }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await goto("/");
-    const pigeon = page.getByRole("button", { name: /Click me/ });
+    const pigeon = page.locator("button[data-pip]");
     await pigeon.waitFor();
     assert.ok(await page.evaluate(() => performance.now() >= 2990));
     for (const [width, height] of [
@@ -47,8 +47,11 @@ require("./agency-browser.cjs")(
       await pigeon.evaluate((el) => el.getAnimations({ subtree: true }).length),
       0,
     );
+    const firstNote = await pigeon.locator("text").textContent();
     await page.locator("#pip-perch").scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: "Dismiss pigeon" }).waitFor();
+    await page.locator("#pip-perch [data-pip]").waitFor();
+    assert.notEqual(await pigeon.locator("text").textContent(), firstNote);
+    assert.equal(await page.locator("#pip-perch button").count(), 1);
     assert.ok(
       await pigeon.evaluate(
         (el) => el.getBoundingClientRect().bottom <= innerHeight,
@@ -70,13 +73,9 @@ require("./agency-browser.cjs")(
       await click("All services");
     }
     await click("Close project guide");
-    await click("Dismiss pigeon");
-    assert.equal(await pigeon.count(), 0);
+    await pigeon.waitFor();
+    await page.evaluate(() => sessionStorage.setItem("pip-dismissed", "1"));
     await page.reload();
-    await page.waitForTimeout(3300);
-    assert.equal(await pigeon.count(), 0);
-    await page.evaluate(() => sessionStorage.removeItem("pip-dismissed"));
-    await goto("/");
     await pigeon.waitFor();
     for (const [choice, name, type] of [
       ["Websites", "The Story House", "Website"],

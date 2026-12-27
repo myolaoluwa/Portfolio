@@ -1,0 +1,64 @@
+.section { margin: clamp(45px,6vw,90px) 0; scroll-margin-top: 68px; }
+.head, .actions, .arrows, .tabs, .top, .bottom, .bottom a, .tabs button, .actions button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.head, .actions, .bottom, .top { justify-content: space-between; }
+.head { margin-bottom: 26px; align-items: end; }
+.section .head h2 { font-size:clamp(36px,5vw,80px); line-height:1; margin:0; }
+.section .head em { color:#377151; font-family:var(--serif); font-weight:400; }
+.kicker, .cover span { font: 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+.kicker { margin-bottom:12px; }
+.arrows button, .top button {
+  width:44px; height:44px; display:grid; place-items:center; border:1px solid #8c9d90; border-radius:50%;
+}
+.arrows button:hover, .top button:hover { background:var(--accent); }
+.rail, .grid { display:grid; gap:clamp(16px,2vw,30px); }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%,360px),1fr)); row-gap:36px; }
+.rail { grid-auto-flow: column; grid-auto-columns: calc((100% - 4vw)/3); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#829e86 transparent; padding:4px 3px 12px; }
+.card { scroll-snap-align:start; display:flex; min-width:0; flex-direction:column; }
+.cover { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; text-align:left; position:relative; isolation:isolate; overflow:hidden; background:var(--deep); border-radius:15px; aspect-ratio:1.25; padding:6%; color:white; width:100%; }
+.cover img { object-fit:cover; z-index:-2; }
+.cover:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 28%,#03130b20 45%,#04130bdf 88%);}
+.cover strong { font-size:clamp(27px,2.7vw,43px); line-height:1.06; letter-spacing:-.05em; margin-top:6px; font-weight:550; }
+.cover span { color:var(--tint); }
+.card p, .bottom p { font-size:16px; line-height:1.46; margin:15px 0; }
+.actions { margin-top:auto; flex-wrap:wrap; gap:4px; }
+.actions button, .tabs button, .bottom a { font-weight:600; font-size:15px; min-height:44px; }
+.actions button:first-child, .bottom a {background:var(--ink);color:white;border-radius:28px;padding:0 16px;}
+.actions button:last-child:hover { text-decoration:underline; }
+.actions button:first-child:hover,.bottom a:hover { background:var(--accent);color:var(--ink); }
+:global(body):has(.modal[open]) { overflow:hidden; }
+.modal { margin:auto; padding:0; width:min(960px,94vw);max-width:none;max-height:93dvh;background:var(--paper);border:0;border-radius:20px;color:var(--ink);overscroll-behavior:contain; }
+.modal::backdrop { background:#03140ed6; backdrop-filter:blur(10px); }
+.shell { padding:clamp(12px,2vw,23px); }
+.top { font-size:clamp(22px,3vw,34px); letter-spacing:-.05em; }
+.top strong {font-weight:550;}
+.tabs { margin:10px 0 16px; gap:4px; }
+.tabs button { padding:0 13px; border-radius:28px; }
+.tabs [aria-pressed=true] { background:var(--deep);color:white; }
+.tabs button:last-child:not([aria-pressed]) { margin-left:auto; }
+.bottom { margin-top:6px; gap:20px; }
+.bottom a {flex-shrink:0;}
+.movie {display:block;background:var(--deep);width:100%;aspect-ratio:1.8;border-radius:12px;}
+.loading { padding:70px 20px; }
+@media (prefers-reduced-motion:no-preference) {
+  .cover img { transition:transform .65s ease; }
+  .cover:hover img { transform:scale(1.045); }
+}
+@media(max-width:1050px){.rail { grid-auto-columns:calc((100% - 21px)/2); }}
+@media(max-width:740px) {
+  .head {align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:15px;}
+  .section .head h2 {font-size:clamp(28px,8.5vw,44px);}
+  .arrows {gap:5px;}
+  .rail {grid-auto-columns:100%;}
+  .actions button,.tabs button { font-size:14px;gap:6px; }
+  .actions button:first-child, .tabs button { padding-inline:10px; }
+  .bottom { align-items:start; flex-direction:column; gap:0; }
+  .bottom p { font-size:15px; }
+  .modal { width:min(96vw,490px);max-height:96dvh; }
+  .top { position:sticky;top:-12px;background:var(--paper);z-index:1; }
+  .tabs { margin:4px 0 10px; }
+  .card p { font-size:15px; }
+}

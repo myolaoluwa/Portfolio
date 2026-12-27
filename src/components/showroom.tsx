@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { catalogue } from "@/lib/catalogue";
+import { spotlights } from "@/lib/spotlights";
 import { Overture } from "./overture";
 import { Courier } from "./courier";
 import Link from "next/link";
@@ -648,7 +649,8 @@ export function WebsitePreview({ p }: { p: Project }) {
 export function EnquiryPrompt() {
   const query = useSearchParams();
   const service = Object.values(catalogue).find(item => item.type === query.get("type"));
-  const project = projects.find(item => item.slug === query.get("project"));
+  const project = projects.find(item => item.slug === query.get("project"))
+    ?? spotlights.find(item => item.id === query.get("project"));
   const focus = query.get("focus");
   const example = focus !== null ? service?.examples[Number(focus)] : undefined;
   const [feedback, setFeedback] = useState("");

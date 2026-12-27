@@ -1,5 +1,6 @@
 import { ProductFilms, ProductUGC } from "@/components/product-films";
 import { Labs } from "@/components/labs";
+import { Spotlights } from "@/components/spotlights";
 import { QuickEnquiry } from "@/components/enquiry";
 import { projects, storeUrl } from "@/lib/projects";
 import { Hero, Gallery, Visual, Pine } from "@/components/showroom";
@@ -32,6 +33,7 @@ export default function Home() {
             <ArrowUpRight />
           </Link>
         ))}
+        <div><a className="textlink" href="#spotlight">Try 8 more projects <ArrowUpRight /></a></div>
       </section>
       <section className="grove" aria-labelledby="grove-title">
         <Pine />
@@ -84,6 +86,7 @@ export default function Home() {
         </div>
       </section>
       <div className="wrap">
+        <Spotlights />
         <ProductFilms />
       </div>
       <Labs />

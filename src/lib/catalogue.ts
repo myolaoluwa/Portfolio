@@ -2,17 +2,16 @@ export const catalogue = {
   "business-websites": {
     type: "Website",
     label: "Websites",
-    title: "Give visitors a clear next step",
+    title: "What should your website do?",
     summary:
-      "Real estate, booking, trading and e-commerce websites, author portfolios and custom sites.",
+      "Custom websites for any industry, from a single landing page to a full online platform.",
     examples: [
-      "Real estate listings with search, saved homes and viewing requests",
-      "Bookings for hotels, appointments, restaurant tables and events",
-      "Trading websites with market information and account onboarding",
-      "Online shops, professional services, publishing agencies and portfolios",
+      "Launch a new website for my business",
+      "Redesign my existing website",
+      "Sell products or services online",
+      "Add custom features or connect my tools",
     ],
-    tip: "What should visitors do first? A property buyer may want to book a viewing, while a reader wants to browse your latest book. We’ll design the path to that action.",
-    sample: "story",
+    tip: "Tell us about your audience and what you want visitors to do. We can start with an idea or work with a site you already have.",
   },
   "web-applications": {
     type: "Web application",

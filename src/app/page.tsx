@@ -55,34 +55,17 @@ export default function Home() {
       <section id="services" className="wrap block ruled">
         <div className="row">
           <h2>What we do</h2>
-          <Link className="textlink" href="/start">
-            Tell us about your project <ArrowUpRight />
-          </Link>
         </div>
         <div className="offerList">
-          {offerKeys.map((key, index) => (
+          {offerKeys.map((key) => (
             <Link key={key} className="offer" href={"/services/" + key}>
               <h3>
                 {catalogue[key].label}
                 <ArrowUpRight />
               </h3>
               <p>{catalogue[key].summary}</p>
-              <span className="tryService">{[
-                "Explore four website concepts", "Try the cashbook", "Walk through Portlix",
-                "Explore a subscription plan", "Route an enquiry", "Watch the skincare campaign",
-                "Compare two checkouts",
-              ][index]} →</span>
             </Link>
           ))}
-          <Link className="consult" href="/start">
-            <h3>
-              Not sure where to start? <ArrowUpRight />
-            </h3>
-            <p>
-              Describe the problem in your own words. We’ll help you choose a
-              starting point.
-            </p>
-          </Link>
         </div>
       </section>
       <div className="wrap">
@@ -93,7 +76,7 @@ export default function Home() {
       <section className="wrap split block evidence" aria-labelledby="evidence-title">
         <h2 id="evidence-title">We build products for clients and run our own.</h2>
         <div>
-          <p>Businesses use Cashflow to track sales and expenses on the web and Android. We use Portlix to manage enquiries like yours. Its Android app is in closed testing on Google Play.</p>
+          <p>Businesses use Cashflow to track sales and expenses on the web and Android. We use Portlix to manage enquiries like yours.</p>
           <a href={storeUrl}>Read Cashflow reviews on Google Play <ArrowUpRight /></a>
           <a href="https://www.cashflowapp.biz">Open Cashflow on the web <ArrowUpRight /></a>
           <a href="https://portlix.site">Explore Portlix, the tool behind our enquiries <ArrowUpRight /></a>
@@ -118,8 +101,8 @@ export default function Home() {
             [
               "02",
               "Test the journey",
-              "We design a route through the choices. Try picking a manuscript stage and see how it changes an author’s next step.",
-              "Find a publishing service",
+              "We test how visitors get from a first impression to an enquiry, on phones and desktops.",
+              "See The Story House",
               "story",
             ],
             [
@@ -138,7 +121,7 @@ export default function Home() {
                 href={
                   "/work/" +
                   slug +
-                  (slug === "portlix" ? "#preview" : "#experience")
+                  (slug === "cashflow" ? "#experience" : "#preview")
                 }
                 className="textlink"
               >

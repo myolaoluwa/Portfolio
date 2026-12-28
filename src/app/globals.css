@@ -1597,19 +1597,6 @@ em {
 .detail [id] {
   scroll-margin-top: 80px;
 }
-.reader {
-  background: #f0e6da;
-  padding: clamp(24px, 4vw, 70px);
-  margin-bottom: 40px;
-  border-radius: 12px;
-}
-.reader h2 {
-  font-size: clamp(32px, 3.5vw, 60px);
-  margin: 14px 0;
-}
-.reader .filters {
-  margin: 18px 0 0;
-}
 .phoneZoom {
   display: grid;
   place-items: center;
@@ -1626,9 +1613,6 @@ em {
     font-size: 12px;
     gap: 0;
     justify-content: space-between;
-  }
-  .reader > div + div {
-    margin-top: 24px;
   }
   .chapters a {
     padding: 5px 0;
@@ -1757,19 +1741,6 @@ em {
 .suggestion span {
   display: block;
   font-size: 14px;
-}
-.consult {
-  background: #e7efdb;
-  border-top: 1px solid var(--line);
-  padding: 25px;
-  transition: background-color 0.25s;
-}
-.consult:hover {
-  background: #dcf6a7;
-}
-.consult p {
-  font-size: 17px;
-  margin-top: 7px;
 }
 .peek.art {
   display: none;
@@ -2046,8 +2017,6 @@ body:has(#pip-perch) .foot {padding-top:max(140px,12vw)}
 #work .artLink .cash-stack {width:93%}
 .switchView {margin:0 0 12px;background:#0c251ef5;color:white;display:flex;align-items:center;gap:8px;padding:9px 15px;min-height:44px;border:1px solid #ffffff70;border-radius:40px;font-size:14px}
 .switchView:hover {background:var(--accent);color:var(--ink)}
-.tryService {display:block;color:#245736;margin-top:16px;font-weight:550;font-size:15px}
-.offer:hover .tryService {text-decoration:underline;text-underline-offset:5px}
 .evidence {border-bottom:1px solid var(--line)}
 .evidence a {display:flex;justify-content:space-between;padding-block:19px;border-bottom:1px solid var(--line);gap:16px;font-weight:550}
 .evidence a:hover {color:#34643b}

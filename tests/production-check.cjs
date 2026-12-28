@@ -101,8 +101,8 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
       if (path.startsWith('/services/')) {
         assert.ok(html.includes('Start a project'));
         assert.ok(html.includes('mailto:hello@delightech.net'));
-        assert.ok(html.includes('Important boundaries.'));
-        assert.ok(html.includes('See the thinking in practice.'));
+        assert.doesNotMatch(html, /Important boundaries|What we plan together|Explore a sample website|Bay House/i);
+        assert.ok(html.includes('Related work'));
         assert.match(html, /href="(?:\/work\/(?:portlix|cashflow|story)|\/)"/);
       }
       if (path === '/') {

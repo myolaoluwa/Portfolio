@@ -9,21 +9,13 @@ import { projects } from "@/lib/projects";
 import { demos } from "./labs";
 import s from "./service-preview.module.css";
 
-const sites = [
-  ["Real estate", "pavilion", "Bay House", "Sea views · 3 bedrooms", "View property", "Two terraces, an open kitchen and direct beach access."],
-  ["Booking", "city", "A city escape", "Two nights · Two guests", "See availability", "Friday to Sunday · Two rooms available"],
-  ["Shop", "vellune-film", "Dew Veil", "Vellune · Daily moisturizer", "Add to bag", "1 item in your bag · Dew Veil"],
-  ["Business", "story", "The Story House", "Publishing services", "See services", "Editing, book design and publishing support"],
-];
 const screens = ["01-home", "02-clients", "03-projects", "04-follow-ups"];
-const plans = [["Solo", 12, "One workspace"], ["Team", 36, "Five team seats"]] as const;
 
-export function ServicePreview({kind}: {kind: OfferKey}) {
+export function ServicePreview({kind}: {kind: Exclude<OfferKey, "business-websites" | "saas-products" | "ugc-video">}) {
   const [i, select] = useState(0);
   const [step, move] = useState(0);
   const [split, slide] = useState(100);
   const mobile = projects.find(p => p.slug === "portlix")!;
-  const site = sites[i];
   const flow = demos[0];
   function choices(labels: readonly string[]) {
     return <div className={s.choices}>{labels.map((label, index) =>
@@ -36,15 +28,6 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
     </button>;
   }
   return <section className={s.stage} aria-label="Interactive service preview">
-    {kind === "business-websites" && <>
-      <small>Explore the website</small>
-      {choices(sites.map(item => item[0]))}
-      <div className={s.cover} aria-live="polite">
-        <Image src={"/media/" + site[1] + ".webp"} fill alt="" unoptimized />
-        <strong>{site[2]}</strong><p>{site[step ? 5 : 3]}</p>
-        {next(site[4], 1)}
-      </div>
-    </>}
     {kind === "mobile-apps" && <>
       <small>Portlix / App tour</small>
       <div className={s.handset}>
@@ -77,17 +60,6 @@ export function ServicePreview({kind}: {kind: OfferKey}) {
         </div>)}
       </div>
       {next(flow.steps[step+1], 3)}
-    </>}
-    {kind === "saas-products" && <>
-      <small>Workspace / Plan selection</small>
-      <strong>{["Choose a workspace", "Review your plan", "Your workspace is ready"][step]}</strong>
-      {step === 0 && choices(plans.map(plan => plan[0]))}
-      <div className={s.ledger} aria-live="polite">
-        <span>{plans[i][0]} · {plans[i][2]}</span>
-        <strong>${plans[i][1]} / month</strong>
-        <p>{step === 2 ? "Your first project board is ready. Add a task or invite a collaborator." : "Explore the workspace included in this plan."}</p>
-      </div>
-      {next(step ? "Preview workspace" : "Review plan", 2)}
     </>}
     {kind === "ongoing-improvements" && <>
       <small>Checkout / Before and after</small>

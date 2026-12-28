@@ -1,5 +1,4 @@
 import { ProductFilms } from "@/components/product-films";
-import { Reader } from "@/components/case-explorer";
 import { Courier } from "@/components/courier";
 import { BreadcrumbData } from "@/components/structured-data";
 import { notFound } from "next/navigation";
@@ -53,11 +52,11 @@ export default async function Work(props: PageProps<"/work/[slug]">) {
           01 {p.image || p.slug === "cashflow" ? "Preview" : "Try it"}
         </a>
         <a href="#challenge">02 Challenge</a>
-        {(p.image || p.slug === "cashflow") && (
+        {p.slug === "cashflow" && (
           <a href="#experience">03 Try it</a>
         )}
         <a href="#benefit">
-          {p.image || p.slug === "cashflow" ? "04" : "03"} Benefit
+          {p.slug === "cashflow" ? "04" : "03"} Benefit
         </a>
       </nav>
       <div id="preview">
@@ -95,17 +94,9 @@ export default async function Work(props: PageProps<"/work/[slug]">) {
           )}
         </div>
       </div>
-      <div id="experience">
-        {p.slug === "cashflow" && <Tour p={p} />}
-        {p.image && <Reader p={p} />}
-        {!p.image && p.slug !== "cashflow" && (
-          <a className="textlink" href="#preview">
-            Return to the interactive walkthrough <ArrowUpRight />
-          </a>
-        )}
-      </div>
+      {p.slug === "cashflow" && <div id="experience"><Tour p={p} /></div>}
       {p.image && (
-        <section className="journey">
+        <section id="experience" className="journey">
           {p.steps.map(([step, desc]) => (
             <div key={step}>
               <h3>{step}</h3>

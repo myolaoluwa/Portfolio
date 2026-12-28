@@ -3,7 +3,7 @@ import { ProductFilms, ProductUGC } from "@/components/product-films";
 import { catalogue } from "@/lib/catalogue";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { serviceOffers, type ServiceOffer } from "@/lib/services";
+import type { ServiceOffer } from "@/lib/services";
 import { BreadcrumbData, StructuredData } from "./structured-data";
 import { siteUrl } from "@/lib/site-config";
 import { InsightsLinks } from "./insights-links";
@@ -13,6 +13,15 @@ import { ServicePreview } from "./service-preview";
 export function ServicePage({ service }: { service: ServiceOffer }) {
   const entry = catalogue[service.slug];
   const start = "/start?type=" + encodeURIComponent(entry.type);
+  const scope = (
+    <section id="service-scope" className={styles.scope} aria-labelledby="scope-title">
+      <h2 id="scope-title">What we deliver</h2>
+      <ul>
+        {service.scope.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </section>
+  );
+  const showScopeInIntro = service.slug === "business-websites" || service.slug === "saas-products";
   return (
     <div className={styles.page}>
       <BreadcrumbData name={service.title} path={`/services/${service.slug}`} />
@@ -41,9 +50,6 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
           aria-labelledby="service-title"
         >
           <div className={styles.hero}>
-            <span className={styles.eyebrow}>
-              {service.number} / {service.title.toUpperCase()}
-            </span>
             <h1 id="service-title">{service.heading}</h1>
             <p>{service.benefit}</p>
             <div className={styles.actions}>
@@ -51,68 +57,19 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
                 Discuss your project{" "}
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-              <a href="#service-scope">
-                What we can deliver <ArrowRight size={17} aria-hidden="true" />
-              </a>
             </div>
           </div>
-          {service.slug === "ugc-video" ? <ProductUGC compact /> : <ServicePreview kind={service.slug} />}
+          {showScopeInIntro ? scope : service.slug === "ugc-video" ? (
+            <ProductUGC compact />
+          ) : (
+            <ServicePreview kind={service.slug} />
+          )}
         </section>
+        {!showScopeInIntro && scope}
         {service.slug === "saas-products" && <ProductFilms />}
-        {service.slug !== "ugc-video" && (
-          <section className={styles.split}>
-            <h2>What we can create</h2>
-            <ul>
-              {entry.examples.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <section className={styles.split} aria-labelledby="fit-title">
-          <h2 id="fit-title">When this is a good fit.</h2>
-          <div>
-            <p>{service.fit}</p>
-            <p>
-              You’ll review working versions with our studio lead, Olaoluwa
-              Moshood. We agree on milestones and handover before work begins.
-            </p>
-          </div>
-        </section>
-        <section
-          id="service-scope"
-          className={styles.split}
-          aria-labelledby="scope-title"
-        >
-          <div>
-            <span className={styles.eyebrow}>THE DELIVERABLES</span>
-            <h2 id="scope-title">What we can deliver.</h2>
-          </div>
-          <div>
-            <p>{service.deliverable}</p>
-            <ul>
-              {service.scope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-        <section aria-labelledby="decisions-title" className={styles.section}>
-          <span className={styles.eyebrow}>HOW WE THINK ABOUT THE BUILD</span>
-          <h2 id="decisions-title">Decisions that shape the work.</h2>
-          <ol className={styles.cards}>
-            {service.decisions.map((body, index) => (
-              <li key={body}>
-                <span className={styles.eyebrow}>0{index + 1}</span>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
         <section className={styles.section} aria-labelledby="proof-title">
-          <span className={styles.eyebrow}>RELATED WORK</span>
-          <h2 id="proof-title">See the thinking in practice.</h2>
-          <div className={styles.proof}>
+          <h2 id="proof-title">Related work</h2>
+          <div className={styles.workList}>
             {service.proof.map((item) => (
               <article key={item.href}>
                 <h3>
@@ -125,16 +82,8 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
             ))}
           </div>
         </section>
-        <section className={styles.split} aria-labelledby="inputs-title">
-          <h2 id="inputs-title">What to include in your brief.</h2>
-          <p>{service.inputs}</p>
-        </section>
-        <aside className={styles.boundary} aria-labelledby="boundary-title">
-          <h2 id="boundary-title">What we plan together.</h2>
-          <p>{service.boundary}</p>
-        </aside>
-        <section className={styles.section} aria-labelledby="questions-title">
-          <h2 id="questions-title">Questions before we begin.</h2>
+        <section className={styles.section} aria-labelledby="questions-title" data-faq="">
+          <h2 id="questions-title">Common questions</h2>
           {service.questions.map((item) => (
             <details key={item.question}>
               <summary>{item.question}</summary>
@@ -142,56 +91,24 @@ export function ServicePage({ service }: { service: ServiceOffer }) {
             </details>
           ))}
           <Link className={styles.inlineLink} href="/#engagement">
-            Read about proposals, milestones and handover{" "}
+            Pricing, timelines and handover{" "}
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>
-        <section className={styles.close} aria-labelledby="next-title">
-          <span className={styles.eyebrow}>START WITH THE PROBLEM</span>
-          <h2 id="next-title">Tell us what needs to work better.</h2>
-          <p>
-            Tell us who it’s for and where they get stuck. We’ll reply by
-            email with a suggested first step.
-          </p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href={start}>
-              Start a project <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a href="mailto:hello@delightech.net">
-              Email our team <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-        {["ai-automation", "ugc-video", "business-websites"].includes(
-          service.slug,
-        ) && (
-          <Link className="textlink" href={"/?demo=" + service.slug + "#labs"}>
-            Try the{" "}
-            {service.slug === "ugc-video"
-              ? "storyboard"
-              : service.slug === "ai-automation"
-                ? "automation"
-                : "booking"}{" "}
-            example <ArrowRight />
-          </Link>
-        )}
-        <InsightsLinks relatedTo={`/services/${service.slug}`} />
-        <nav className={styles.related} aria-label="Other services">
-          {getPublishedSolutions()
-            .filter(solution => solution.related.some(link => link.href === "/services/" + service.slug))
-            .map(solution => (
-              <Link key={solution.slug} href={"/solutions/" + solution.slug}>
-                {solution.name} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            ))}
-          {serviceOffers
-            .filter((item) => item.slug !== service.slug)
-            .map((item) => (
-              <Link key={item.slug} href={`/services/${item.slug}`}>
-                {item.title} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            ))}
-        </nav>
+        <details className={styles.resources}>
+          <summary>Related services and guides</summary>
+          <InsightsLinks relatedTo={`/services/${service.slug}`} />
+          <nav className={styles.related} aria-label="Other services">
+            {getPublishedSolutions()
+              .filter(solution => solution.related.some(link => link.href === "/services/" + service.slug))
+              .map(solution => (
+                <Link key={solution.slug} href={"/solutions/" + solution.slug}>
+                  {solution.name} <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              ))}
+            <Link href="/#services">All services <ArrowRight size={16} aria-hidden="true" /></Link>
+          </nav>
+        </details>
       </main>
     </div>
   );

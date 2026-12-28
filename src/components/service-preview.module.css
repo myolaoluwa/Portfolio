@@ -21,9 +21,6 @@
 .advance {justify-self:start;padding:11px 18px;border-radius:32px;font-weight:600;font-size:15px}
 .stage button:hover {background:#fff;color:var(--ink)}
 .stage button:focus-visible {outline:3px solid white;outline-offset:3px}
-.cover {display:grid;align-content:end;gap:12px;position:relative;min-height:285px;isolation:isolate;overflow:hidden;border-radius:12px;padding:22px}
-.cover img {z-index:-2;object-fit:cover}
-.cover:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#081811da 60%,#061410)}
 .handset {display:grid;grid-template-columns:41% 1fr;gap:6%;align-items:center}
 .handset img {width:100%;border-radius:12%/6%;border:4px solid #101511;box-shadow:0 20px 24px -16px #000a}
 .handset p {margin:14px 0}
@@ -49,5 +46,4 @@
   .handset {gap:18px}
   .compare>div {padding:14px}
   .stage {gap:14px}
-  .cover {padding:14px}
 }

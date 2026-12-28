@@ -161,22 +161,10 @@
   padding: 54px 0;
   border-top: 1px solid var(--line);
 }
-.cards {
-  padding: 0;
-  margin: 30px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  list-style: none;
-}
-.cards li,
 .proof article {
   padding: 26px;
   border: 1px solid var(--line);
   background: #e9eee1;
-}
-.cards p {
-  margin-bottom: 0;
 }
 .proof {
   display: grid;
@@ -293,10 +281,6 @@
   .section {
     padding: 36px 0;
   }
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cards li,
   .proof article {
     padding: 22px;
   }
@@ -360,30 +344,52 @@
   }
 }
 
-.examples {
-  padding: clamp(22px, 3vw, 42px);
-  background:
-    linear-gradient(120deg, #0d261ef5, #0e211cbf),
-    url(/media/skyline.webp) center/cover;
-  color: white;
-  border-radius: 20px;
+.scope {
+  border-top: 1px solid var(--line);
+  padding: clamp(28px, 4vw, 48px) 0;
 }
-.page .examples h2 {
-  color: var(--accent);
-  font-size: 32px;
-  margin-top: 0;
+.page .scope h2 { margin: 0 0 18px; }
+.scope ul { margin: 0; padding: 0; }
+.scope li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 10px 0;
+  color: var(--muted);
+  line-height: 1.55;
 }
-.examples li {
-  font-size: 17px;
-  padding: 15px 0;
-  border-top: 1px solid #ffffff45;
-  list-style: none;
-  color: white;
+.scope li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #33644d;
 }
-.examples ul {
-  padding: 0;
-  margin: 0;
+.serviceIntro .scope {
+  padding: clamp(21px, 3vw, 38px);
+  background: #e9eee1;
+  border: none;
+  border-radius: 16px;
 }
-.related {
-  flex-wrap: wrap;
+.serviceIntro .scope h2 { font-size: clamp(25px, 2.4vw, 34px); }
+.serviceIntro .scope li + li { border-top: 1px solid #13271f22; }
+.workList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 0 6%;
 }
+.workList article {
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.workList h3 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.workList a { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.workList a::after { content: ""; position: absolute; inset: 0; }
+.workList svg { flex: none; }
+.workList a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.workList p { margin-top: 5px; line-height: 1.55; }
+.section[data-faq] { border-top: none; padding: 0; }
+.page .resources { margin: 12px 0 38px; border: none; }
+.resources .related { padding: 6px 0; }

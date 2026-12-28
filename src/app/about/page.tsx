@@ -30,13 +30,11 @@ export default function About() {
         <h2>We build and run products, too.</h2>
         <div>
           <p>
-            We built Cashflow for businesses that need to track money between
-            customers. It’s available on the web and Google Play. Our other
+            We built Cashflow to help businesses track sales and expenses. It’s available on the web and Google Play. Our other
             product, Portlix, connects client enquiries, projects and follow-ups.
-            Its Android app is in closed testing on Google Play.
           </p>
           <Link href="/work/cashflow" className="textlink">
-            Try the Cashflow example <ArrowUpRight />
+            Explore Cashflow <ArrowUpRight />
           </Link>
           <Link href="/work/portlix" className="textlink">
             See how Portlix works <ArrowUpRight />

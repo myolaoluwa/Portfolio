@@ -86,8 +86,8 @@ test('Existing service and project templates retain useful content and complete 
   };
   for (const service of serviceOffers) {
     inspect(serviceMetadata(service), `/services/${service.slug}`);
-    for (const field of ['title', 'heading', 'description', 'benefit', 'deliverable', 'fit', 'inputs', 'boundary']) assert.ok(service[field].trim(), field);
-    for (const field of ['decisions', 'scope', 'proof', 'questions']) assert.ok(service[field].length, field);
+    for (const field of ['title', 'heading', 'description', 'benefit']) assert.ok(service[field].trim(), field);
+    for (const field of ['scope', 'proof', 'questions']) assert.ok(service[field].length, field);
   }
   for (const study of Object.values(caseStudies)) {
     inspect(caseStudyMetadata(study), `/work/${study.slug}`);

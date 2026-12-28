@@ -33,23 +33,6 @@ export const demos = [
     ],
   },
   {
-    name: "Booking app",
-    type: "Web application",
-    title: "One table, two perspectives.",
-    intro:
-      "Pick a time for dinner. Follow the same reservation on both sides of the counter.",
-    options: ["18:30", "20:00"],
-    steps: ["Guest selects", "Host receives", "Host confirms", "Guest sees"],
-    paths: ["18:30", "20:00"].map((t) => [
-      "Table for two · Friday at " + t + " · Terrace",
-      "New request at " + t + ". One terrace table fits two guests.",
-      "Table 04 reserved at " + t + ". This slot leaves the availability list.",
-      "You’re booked for Friday at " +
-        t +
-        ". The host and guest now have the same plan.",
-    ]),
-  },
-  {
     name: "UGC storyboard",
     type: "UGC video",
     title: "What should the first three seconds say?",
@@ -85,7 +68,7 @@ export function Labs() {
   useEffect(() => {
     const q = new URL(location.href).searchParams.get("demo");
     const timer = setTimeout(
-      () => change(q === "ugc-video" ? 2 : q === "business-websites" ? 1 : 0),
+      () => change(q === "ugc-video" ? 1 : 0),
       0,
     );
     return () => clearTimeout(timer);

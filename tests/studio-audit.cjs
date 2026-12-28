@@ -6,7 +6,6 @@ require("./agency-browser.cjs")(
     await goto("/");
     for (const name of [
       "AI automation demo",
-      "Booking app",
       "UGC storyboard",
     ]) {
       await click(name);
@@ -24,16 +23,16 @@ require("./agency-browser.cjs")(
     await page.locator("dialog select").selectOption("1");
     await page.getByRole("link", { name: "Start my brief" }).click();
     await page.waitForURL("**/start?*");
-    await page.locator(".suggestion").filter({ hasText: /Bookings/ }).waitFor();
+    await page.locator(".suggestion").filter({ hasText: /Redesign my existing website/ }).waitFor();
     await click("Copy opening line");
     await page.locator(".suggestion span").filter({ hasText: /Copied|Select/ }).waitFor();
     assert.equal(await page.locator(".letter iframe").getAttribute("src"),
       "https://portlix.site/e/delightech/embed");
     for (const slug of ["story", "bookforge", "pj-ray", "edmund-katso"]) {
       await goto("/work/" + slug);
-      const next = page.locator(".reader button").last();
-      await next.click();
-      assert.equal(await next.getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator(".reader").count(), 0);
+      assert.equal(await page.locator(".siteCapture img").count(), 1);
+      assert.equal(await page.locator('a[href="#experience"]').count(), 0);
     }
     await goto("/work/portlix");
     await click("Play tour");

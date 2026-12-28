@@ -75,9 +75,20 @@ function FrontPigeon() {
           <stop offset="1" stopColor="#16293e" />
         </radialGradient>
       </defs>
-      <path d="M124 121L123 142L112 146M123 142L129 146M156 121L157 142L168 146M157 142L151 146"
+      <g data-part="span" className={styles.wing}>
+        <g id="pip-primary">
+          <path fill="url(#flight)" />
+          <path fill="#354563" stroke="#bdcbe0" strokeWidth=".8" />
+          <path fill="url(#plume)" />
+          <path stroke="#40516e" strokeWidth="4" />
+          <path stroke="#ecf7ff" strokeWidth="2" />
+        </g>
+        <use href="#pip-primary" transform="translate(280 0) scale(-1 1)" />
+      </g>
+      <path data-part="talons" d="M124 121L123 142L112 146M123 142L129 146M156 121L157 142L168 146M157 142L151 146"
         stroke="#fa9875" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M108 60C77 81 94 137 140 137C186 137 203 81 172 60Z" fill="url(#plume)" />
+      <g data-part="resting">
       {[false,true].map(right => (
         <g key={String(right)} transform={right ? "translate(280 0) scale(-1 1)" : undefined}>
           <path d="M115 59C94 55 79 72 79 95Q77 115 69 122Q95 124 110 102Z" fill="url(#plume)" />
@@ -85,6 +96,7 @@ function FrontPigeon() {
           <path d="M85 79Q92 62 108 65M86 85Q93 92 98 83" stroke="#e1f0ff" strokeWidth="2" />
         </g>
       ))}
+      </g>
       <path d="M113 39Q114 56 103 70C92 91 121 104 140 108C159 104 188 91 177 70Q166 56 167 39Z" fill="url(#throat)" />
       <path d="M108 71Q119 80 127 77M172 71Q161 80 153 77M109 79Q118 86 126 84M171 79Q162 86 154 84"
         stroke="#acffe5" opacity=".58" strokeWidth="2" />

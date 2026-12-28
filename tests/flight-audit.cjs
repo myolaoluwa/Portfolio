@@ -5,8 +5,10 @@ require("./agency-browser.cjs")(
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base, { waitUntil: "domcontentloaded" });
     const skip = page.getByRole("button", { name: "Skip intro" });
-    await skip.waitFor();
-    await skip.click();
+    const intro = page.locator("[data-studio-intro]");
+    await intro.waitFor();
+    assert.equal(await skip.count(), 0);
+    await intro.waitFor({state:"hidden"});
     assert.equal(await page.getByRole("button", { name: /Replay cinematic intro|Next scene|Previous scene/ }).count(), 0);
     assert.ok(await skip.isHidden());
     await page.reload({waitUntil: "domcontentloaded"});
@@ -18,8 +20,8 @@ require("./agency-browser.cjs")(
       const sample = () => {
         const pip = document.querySelector(".hero [data-pip]");
         if (pip && !pip.parentElement.hidden) {
-          const {x, width} = pip.getBoundingClientRect();
-          first ??= {x, width};
+          const {x, y, width} = pip.getBoundingClientRect();
+          first ??= {x, y, width, front: pip.querySelector('[data-part="front"]').style.opacity};
           if (width > first.width * 3 || !pip.parentElement.hasAttribute("data-airborne")) {
             resolve([first, {x, width}]);
             return;
@@ -35,13 +37,13 @@ require("./agency-browser.cjs")(
       return pip?.parentElement.style.clipPath.startsWith("polygon") && pip.style.opacity === "1";
     });
     const hero = await page.locator(".hero").boundingBox();
-    assert.ok(distant.x > hero.width*.88 && distant.width < 28, "Start small on the sun side");
-    const heading = () => bird.evaluate(el => el.parentElement.dataset.facing);
-    const firstHeading = await heading();
-    const feathers = bird.locator('[data-wing="near"] path').nth(1);
+    assert.ok(Math.abs(distant.x/hero.width-.88)<.03 && distant.y < hero.height*.28 && distant.width < 28, "Start at the rooftop tree");
+    assert.equal(distant.front, "1");
+    const feathers = bird.locator('[data-part="span"] path').nth(1);
+    assert.equal(await bird.locator('[data-part="front"]').evaluate(el => el.style.opacity), "1");
     const initialWing = await feathers.getAttribute("d");
     await page.waitForFunction(initial =>
-      document.querySelector('[data-wing="near"] path:nth-child(2)')?.getAttribute("d") !== initial,
+      document.querySelector('[data-part="span"] path:nth-child(2)')?.getAttribute("d") !== initial,
     initialWing);
     const rest = async () => page.waitForTimeout(3230);
     const scroll = async (y) =>
@@ -83,7 +85,7 @@ require("./agency-browser.cjs")(
     assert.ok(await bird.isHidden(), "No fixed bird covering project images");
     await scroll(0);
     await rest();
-    assert.notEqual(await heading(), firstHeading, "Return from the opposite side");
+    assert.equal(await bird.evaluate(el => el.parentElement.dataset.route), "1", "Return from the sun");
     await checkFront();
     assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2);
     await scroll(180);

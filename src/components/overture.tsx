@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
 import styles from "./overture.module.css";
 
 // Set the cue before the first paint. With scripting disabled the content is immediately accessible.
@@ -18,10 +17,8 @@ export function Overture() {
   function stop() {
     const layer = screen.current;
     if (!layer || !marker.current?.dataset.playing) return;
-    const focused = layer.contains(document.activeElement);
     delete marker.current.dataset.playing;
     window.dispatchEvent(new Event("studio-intro-end"));
-    if (focused) layer.closest(".hero")?.querySelector<HTMLAnchorElement>(".actions a")?.focus({ preventScroll: true });
   }
   useEffect(() => {
     const layer = screen.current;
@@ -75,9 +72,6 @@ export function Overture() {
           <strong>DelighTech</strong>
           <span>Design &amp; Engineering</span>
         </div>
-        <button onClick={stop}>
-          Skip intro <ArrowRight size={17} />
-        </button>
       </div>
     </>
   );

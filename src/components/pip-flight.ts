@@ -61,11 +61,42 @@ function wing(group: SVGGElement, side: Side) {
   };
 }
 
+// The front view mirrors one full wing about the breast. The wrist trails
+// the upper arm, with the outer feathers folding in on the recovery stroke.
+function frontWing(group: SVGGElement) {
+  const [arm, tips, coverts, bars, edge] = group.querySelectorAll("path");
+  return (phase: number, power: number, spread: number) => {
+    group.style.opacity = String(ease(.08,.42,spread));
+    if (!spread) return;
+    const bend = Math.max(0,Math.cos(phase))*power;
+    const lift = .25 + .88*Math.sin(phase)*power;
+    const wrist = .15 + 1.1*Math.sin(phase-.55)*power;
+    const x = 167 + 71*Math.cos(lift)*spread;
+    const y = 76 - 73*Math.sin(lift)*spread;
+    const reach = spread*(1-.42*bend);
+    const dx = 87*Math.cos(wrist)*reach, dy = -94*Math.sin(wrist)*reach;
+    const point = (length: number, offset: number) =>
+      `${x+dx*length+offset*Math.sin(wrist)} ${y+dy*length+offset*Math.cos(wrist)}`;
+    arm.setAttribute("d",`M166 65 Q190 ${y-7} ${point(0,0)} L${point(.42,24)} Q${x} ${y+40} 166 104Z`);
+    let fan = "";
+    for (let i=0;i<9;i++) {
+      const f = i/8, len = 1-.66*f*f, offset = 42*f*spread;
+      fan += `M${point(0,offset-4)} Q${point(len*.78,offset-8)} ${point(len,offset)} Q${point(len,offset+7)} ${point(0,offset+6)}Z`;
+    }
+    tips.setAttribute("d",fan);
+    coverts.setAttribute("d",`M164 65 Q185 ${y-8} ${point(.45,0)} Q${point(.48,22)} ${point(.16,39)} Q${x-23} ${y+41} 166 103Z`);
+    bars.setAttribute("d",`M${point(.11,2)} Q${point(.2,19)} ${point(-.05,36)} M${point(.27,1)} Q${point(.36,19)} ${point(.08,38)}`);
+    edge.setAttribute("d",`M169 65 Q185 ${y-8} ${point(.45,0)}`);
+  };
+}
+
 function rig(bird: HTMLButtonElement) {
   const part = (name: string) => bird.querySelector<SVGGElement>(`[data-part="${name}"]`)!;
   const note = part("note"), tail = part("tail"), head = part("head");
   const feet = part("feet"), fold = part("fold");
   const profile = part("profile"), front = part("front");
+  const span = part("span"), resting = part("resting"), talons = part("talons");
+  const flap = frontWing(span);
   const wings = Array.from(bird.querySelectorAll<SVGGElement>("[data-wing]"));
   const far = wing(wings[0], -1), near = wing(wings[1], 1);
   return {
@@ -85,6 +116,11 @@ function rig(bird: HTMLButtonElement) {
       profile.style.opacity = String(1-reveal);
       front.style.transform = `translateX(${-38*(1-yaw)}px) scaleX(${.72+.28*yaw})`;
       front.style.opacity = String(reveal);
+      if (reveal > 0) {
+        flap(p.phase,power,open);
+        resting.style.opacity = String(1-ease(.12,.48,open));
+        talons.style.opacity = String(1-ease(.6,.96,open));
+      }
       // Keep one envelope suspended from the moving beak in both poses.
       const a = pitch*.65*Math.PI/180;
       const beakX = 101-32*Math.cos(a)-12*Math.sin(a)-9*open;
@@ -96,15 +132,17 @@ function rig(bird: HTMLButtonElement) {
       feet.style.transform = `rotate(${-78*ease(.25,.88,open)}deg) scale(${1-.32*open})`;
       feet.style.opacity = String(1-ease(.62,.94,open));
       fold.style.opacity = String(1-ease(.14,.65,open));
-      far(p.phase, power, bank, open);
-      near(p.phase, power, bank, open);
+      if (reveal < 1) {
+        far(p.phase, power, bank, open);
+        near(p.phase, power, bank, open);
+      }
     },
     clear() {
       bird.style.removeProperty("transform");
       bird.style.removeProperty("opacity");
       bird.style.removeProperty("filter");
       head.removeAttribute("transform");
-      for (const node of [profile, front, feet, tail, note, fold, ...wings]) node.removeAttribute("style");
+      for (const node of [span, resting, talons, profile, front, feet, tail, note, fold, ...wings]) node.removeAttribute("style");
     },
   };
 }
@@ -145,6 +183,7 @@ function studioRoute(host: HTMLElement, box: DOMRect, variant: number) {
   return {
     clip, turn,
     sunX: x(797)-cx, sunY: y(207)-cy,
+    treeX: x(738)-cx, treeY: y(94)-cy,
     dip: Math.min(h*.14, origin.bottom-y(207)-box.height*.45),
     x: x(591 + variant*10)-cx, y: y(205 + variant*7)-cy,
     nearX: edge-cx, nearY: y(variant === 2 ? 293 : 235)-cy,
@@ -168,8 +207,9 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
   const variant = leaving ? Number(host.dataset.route || 0) : (visit + lane[scene]) % 3;
   const box = bird.getBoundingClientRect();
   const studio = studioRoute(host, box, variant);
-  const sunrise = scene === "studio" && visit === 0 && !last && studio;
-  const facing = sunrise ? -1 : studio && (leaving || !last) ? (leaving || studio.turn ? 1 : -1)
+  const approach = scene === "studio" && variant !== 2 && !last && studio;
+  const fromTree = variant === 0;
+  const facing = approach ? -1 : studio && (leaving || !last) ? (leaving || studio.turn ? 1 : -1)
     : leaving ? memory.facing : last && Math.abs(last.x) > 25
     ? (last.x > 0 ? -1 : 1)
     : entry[scene] * (visit % 2 ? -1 : 1) as Side;
@@ -182,7 +222,7 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
   const direction = leaving ? facing : -facing;
   const distance = direction * ((direction > 0 ? innerWidth-center : center) + box.width*.58);
   const h = Math.min(innerHeight*.36, Math.max(120, innerWidth*.25));
-  const duration = sunrise ? 3700 : last ? 1480 : leaving ? 1740 : scene === "studio" ? 2230 : 2860;
+  const duration = approach ? (visit === 0 ? 3700 : 2850) : last ? 1480 : leaving ? 1740 : scene === "studio" ? 2230 : 2860;
   const x0 = last?.x ?? (leaving ? 0 : studio?.x ?? distance);
   const y0 = last?.y ?? (leaving ? 0 : studio?.y ?? [-h, h*.46, -h*.38][variant]);
   const x1 = last ? x0 + last.vx*duration*.24 : studio ? (leaving ? studio.farX : studio.nearX) : leaving ? distance*.1 : distance*.72;
@@ -209,19 +249,20 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     const dt = Math.max(0, now-clock);
     clock = now;
     let x = curve(x0,x1,x2,x3,t), y = curve(y0,y1,y2,y3,t);
-    if (sunrise) {
+    if (approach) {
       // A slow distant approach, a dive past the falls, then a flare and touchdown.
       const travel = ease(0,.95,t);
-      x = sunrise.sunX * (1-travel);
-      y = sunrise.sunY * (1-travel) + sunrise.dip * (
+      x = (fromTree ? approach.treeX : approach.sunX) * (1-travel);
+      y = (fromTree ? approach.treeY : approach.sunY) * (1-travel) + approach.dip * (
+        (fromTree ? -.36*Math.sin(Math.PI*ease(0,.31,t)) : 0) +
         .88 * Math.sin(Math.PI*ease(.04,.76,t)) - .26 * Math.sin(Math.PI*ease(.62,.98,t))
       );
-      const light = ease(.08,.72,t);
+      const light = fromTree ? .58+.42*ease(0,.48,t) : ease(.08,.72,t);
       bird.style.filter = light < 1 ? `brightness(${mix(.24,1,light)}) sepia(${1-light})` : "";
     }
     const vx = pose && dt ? (x-pose.x)/dt : last?.vx ?? 0;
     const vy = pose && dt ? (y-pose.y)/dt : last?.vy ?? 0;
-    if (studio && !sunrise) {
+    if (studio && !approach) {
       const behind = leaving ? t > .53 : t < .47 && (!last || last.size < .55);
       if (behind && !host.style.clipPath) host.style.clipPath = studio.clip;
       if (!behind && host.style.clipPath) host.style.removeProperty("clip-path");
@@ -238,17 +279,17 @@ export function flyPip(host: HTMLElement, bird: HTMLButtonElement, scene: Stop |
     const power = 1-glide*(leaving ? .68 : .94);
     const phase = (pose?.phase ?? last?.phase ?? -.95) + dt*.001*Math.PI*2*(4.8+brake*1.4)*power;
     const bank = open * (.32*Math.sin(t*Math.PI*2) + turn*.52);
-    const tilt = (11 + Math.min(12,Math.max(-16,vy*70)) - brake*21) * open * side;
+    const tilt = approach ? -bank*18 : (11 + Math.min(12,Math.max(-16,vy*70)) - brake*21) * open * side;
     const growth = leaving ? ease(.12,1,t) : ease(0,.91,t);
-    const size = sunrise ? mix(.085,1,growth ** 1.65)
+    const size = approach ? mix(.085,1,growth ** 1.65)
       : mix(last?.size ?? (leaving ? 1 : .21),leaving ? .26 : 1,growth);
     pose = {
       x,y,vx,vy,phase,spread:open,
-      front: leaving ? (last?.front ?? 1)*(1-ease(0,.15,t))
+      front: approach ? 1 : leaving ? (last?.front ?? 1)*(1-ease(0,.15,t))
         : mix(last?.front ?? 0,1,ease(.79,.98,t)),
       size: size * (1-.12*turn),
       angle: mix(last?.angle ?? 0,tilt,ease(0,.16,t)),
-      opacity: sunrise ? mix(.35,1,ease(0,.13,t)) : studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
+      opacity: approach ? mix(fromTree ? .8 : .35,1,ease(0,.13,t)) : studio ? 1 : leaving ? (last?.opacity ?? 1)*(1-ease(.81,1,t)) : mix(last?.opacity ?? 0,1,ease(0,.15,t)),
     };
     const look = side === 1 ? "right" : "left";
     if (host.dataset.facing !== look) host.dataset.facing = look;

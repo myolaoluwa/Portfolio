@@ -61,24 +61,6 @@
 .title circle {
   animation: sunrise 1s 0.14s ease-out backwards;
 }
-.screen button {
-  position: absolute;
-  bottom: 5%;
-  right: 6%;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 19px;
-  font-size: 14px;
-  background: #0814268c;
-  border: 1px solid #fff6;
-  border-radius: 28px;
-}
-.screen button:hover {
-  color: var(--ink);
-  background: white;
-}
 @keyframes push {
   from {
     transform: scale(1.26) translateY(7%);

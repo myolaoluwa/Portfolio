@@ -297,6 +297,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
   type Scene = "studio" | "tree" | "contact" | "work" | "away";
   const [scene, setScene] = useState<Scene | null>(null);
   const [branch, setBranch] = useState<HTMLElement | null>(null);
+  const [workDeparture, setWorkDeparture] = useState(false);
   useEffect(() => {
     if (!visible || project) return;
     const perch = document.getElementById("pip-perch");
@@ -330,6 +331,8 @@ export function Courier({ project }: { project?: ProjectHint }) {
           ? "studio"
           : "away";
       if (next === current) return;
+      setWorkDeparture(current === "studio" && next === "away" &&
+        selectedWorkTop <= 0 && (workSection?.getBoundingClientRect().bottom ?? 0) > 0);
       current = next;
       if (next !== "away") setNote(deliverLetter());
       if (next !== "away") setBranch(next === "tree" ? perch : next === "contact" ? contact : next === "work" ? work : null);
@@ -386,6 +389,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
               ? " " + styles.station + " " + styles.project
               : "")
         }
+        data-work-departure={workDeparture ? "" : undefined}
         inert={scene === "away"}
       >
         <button

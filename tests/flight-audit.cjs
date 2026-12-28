@@ -32,10 +32,6 @@ require("./agency-browser.cjs")(
       sample();
       setTimeout(() => resolve([]), 10000);
     }));
-    const passBehindStudio = () => page.waitForFunction(() => {
-      const pip = document.querySelector('.hero [data-pip]');
-      return pip?.parentElement.style.clipPath.startsWith("polygon") && pip.style.opacity === "1";
-    });
     const hero = await page.locator(".hero").boundingBox();
     assert.ok(Math.abs(distant.x/hero.width-.88)<.03 && distant.y < hero.height*.28 && distant.width < 28, "Start at the rooftop tree");
     assert.equal(distant.front, "1");
@@ -79,7 +75,13 @@ require("./agency-browser.cjs")(
     assert.equal(await bird.evaluate(el => el.parentElement.hasAttribute("data-airborne")), false,
       "Pip stays put until Selected Work reaches the top");
     await scroll(edge);
-    await passBehindStudio();
+    await page.waitForFunction(() => {
+      const pip = document.querySelector("[data-work-departure][data-airborne] [data-pip]");
+      if (!pip) return false;
+      const box = pip.getBoundingClientRect();
+      return Number(pip.style.opacity) > .9 && box.top >= 0 &&
+        box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
+    });
     await scroll(1100);
     await bird.waitFor({ state: "hidden" });
     await page.locator("#pip-work").evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
@@ -96,7 +98,7 @@ require("./agency-browser.cjs")(
     await scroll(await workTop());
     await page.waitForTimeout(540);
     await scroll(0);
-    await page.waitForTimeout(1850);
+    await rest();
     assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2, "Recover after a mid-flight reversal");
     assert.equal(await bird.evaluate(el => el.parentElement.hasAttribute("data-airborne")), false);
     await bird.click();

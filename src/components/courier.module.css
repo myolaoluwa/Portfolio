@@ -95,6 +95,13 @@
   pointer-events: auto;
 }
 
+.carrier[data-work-departure] {
+  position: fixed;
+}
+.carrier[data-work-departure][data-airborne] .bird {
+  inset: clamp(64px, 12vh, 112px) clamp(18px, 9vw, 144px) auto auto;
+  width: clamp(104px, 14vw, 190px);
+}
 
 .station {
   position: absolute;

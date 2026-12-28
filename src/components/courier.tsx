@@ -303,6 +303,7 @@ export function Courier({ project }: { project?: ProjectHint }) {
     let frame = 0;
     const contact = document.getElementById("pip-contact");
     const work = document.getElementById("pip-work");
+    const workSection = document.getElementById("work");
     let current: Scene = "away";
     const check = () => {
       frame = 0;
@@ -314,13 +315,18 @@ export function Courier({ project }: { project?: ProjectHint }) {
         y < innerHeight * (current === "tree" ? 0.93 : 0.82);
       const end = contact?.getBoundingClientRect().top ?? Infinity;
       const preview = work?.getBoundingClientRect().top ?? Infinity;
-      const next = end < innerHeight - 30 && end > 90
+      const selectedWorkTop = workSection?.getBoundingClientRect().top ?? Infinity;
+      const waitingAtStudio = current === "studio" &&
+        (workSection ? selectedWorkTop > 0 : scrollY < 120);
+      const next = waitingAtStudio
+        ? "studio"
+        : end < innerHeight - 30 && end > 90
         ? "contact"
-        : innerWidth >= 1100 && preview > 150 && preview < innerHeight * 0.55
+        : innerWidth >= 1100 && selectedWorkTop > 0 && preview > 150 && preview < innerHeight * 0.55
         ? "work"
         : inTree
         ? "tree"
-        : scrollY < (current === "studio" ? 120 : 55)
+        : scrollY < 55
           ? "studio"
           : "away";
       if (next === current) return;

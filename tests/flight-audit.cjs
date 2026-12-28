@@ -71,9 +71,14 @@ require("./agency-browser.cjs")(
     };
     await checkFront();
     assert.ok(home.width > approaching.width);
-    await scroll(180);
-    await page.waitForTimeout(400);
-    assert.ok(await bird.isVisible(), "Pip should take time to fly out");
+    const workTop = async () => page.locator("#work").evaluate(el =>
+      Math.ceil(scrollY + el.getBoundingClientRect().top));
+    const edge = await workTop();
+    await scroll(edge - 24);
+    await page.waitForTimeout(300);
+    assert.equal(await bird.evaluate(el => el.parentElement.hasAttribute("data-airborne")), false,
+      "Pip stays put until Selected Work reaches the top");
+    await scroll(edge);
     await passBehindStudio();
     await scroll(1100);
     await bird.waitFor({ state: "hidden" });
@@ -88,7 +93,7 @@ require("./agency-browser.cjs")(
     assert.equal(await bird.evaluate(el => el.parentElement.dataset.route), "1", "Return from the sun");
     await checkFront();
     assert.ok(Math.abs((await bird.boundingBox()).x - home.x) < 2);
-    await scroll(180);
+    await scroll(await workTop());
     await page.waitForTimeout(540);
     await scroll(0);
     await page.waitForTimeout(1850);

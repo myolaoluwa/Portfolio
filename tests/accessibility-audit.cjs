@@ -16,15 +16,18 @@ const axePath = process.env.AXE_SCRIPT || require.resolve('axe-core/axe.min.js')
     for (const width of [393, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       await context.route('**/api/send', route => route.abort());
-      const page = await context.newPage();
       const errors = [];
-      page.on('pageerror', error => errors.push(error.message));
-      for (const route of routes) {
-        await page.goto(`${base}${route}`);
-        // Full-page test navigation must not cancel the previous visit's RSC
-        // prefetch. WebKit can surface those cancellations as access-control
-        // page errors. This is a network-settlement check, not UI readiness.
+      async function openPage(url) {
+        const page = await context.newPage();
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(url);
         await page.waitForLoadState('networkidle');
+        return page;
+      }
+      // Isolate documents so navigation never interrupts a previous page's
+      // Next.js prefetches. WebKit reports those cancellations as page errors.
+      for (const route of routes) {
+        const page = await openPage(`${base}${route}`);
         await page.locator('main').waitFor();
         assert.equal(await page.locator('h1').count(), 1, `Single page heading: ${route}`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `Overflow: ${route}`);
@@ -59,10 +62,17 @@ const axePath = process.env.AXE_SCRIPT || require.resolve('axe-core/axe.min.js')
           assert.deepEqual(visibleViolations, [], `${engine} ${width}px ${route}: visible contrast failure ${node.target}`);
         }
         if (violations.length) console.log(`PASS ${engine} ${width}px ${route}: every off-screen contrast report revalidated in viewport`);
+        await page.waitForLoadState('networkidle');
+        await page.close();
       }
-      await page.goto(base);
-      await page.waitForLoadState('networkidle');
-      await page.keyboard.press('Tab');
+      const page = await openPage(base);
+      // Playwright's Windows WebKit tabs through form controls only.
+      // Check keyboard activation directly there, and tab order in CI.
+      if (engine === 'webkit' && process.platform === 'win32') {
+        await page.locator('.skip').focus();
+      } else {
+        await page.keyboard.press('Tab');
+      }
       assert.equal(await page.locator('.skip').evaluate(e=>e===document.activeElement),true);
       await page.keyboard.press('Enter');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'main');

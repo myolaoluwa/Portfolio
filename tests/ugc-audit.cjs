@@ -10,6 +10,7 @@ require("./agency-browser.cjs")(
       await page.setViewportSize({ width, height: 844 });
       await goto(route);
       const film = page.locator("#ugc");
+      assert.equal(await film.getByRole("button", { name: /Product reveal|Texture|Application/ }).count(), 0);
       assert.equal(await film.locator("video").count(), 0);
       if (route === "/") {
         await page.getByRole("button", { name: /Play Cashflow/ }).click();
@@ -17,9 +18,9 @@ require("./agency-browser.cjs")(
           () => document.querySelector("#films video")?.currentTime > 0,
         );
       }
-      await film.getByRole("button", { name: /Texture/ }).click();
+      await film.getByRole("button", { name: /Play Vellune/ }).click();
       await page.waitForFunction(
-        () => document.querySelector("#ugc video")?.currentTime > 16,
+        () => document.querySelector("#ugc video")?.currentTime > 0,
       );
       if (route === "/")
         assert.ok(
@@ -33,14 +34,7 @@ require("./agency-browser.cjs")(
           document.querySelector("#ugc video").textTracks[0].cues?.length ===
           15,
       );
-      await film.getByRole("button", { name: /Application/ }).click();
-      await page.waitForFunction(
-        () => document.querySelector("#ugc video").currentTime >= 24,
-      );
-      await film.getByRole("button", { name: /Product reveal/ }).click();
-      await page.waitForFunction(
-        () => document.querySelector("#ugc video").currentTime < 12,
-      );
+      assert.equal(await video.evaluate((el) => el.controls), true);
       assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,

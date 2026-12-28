@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type SyntheticEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 import { ArrowUpRight, Play, Film } from "lucide-react";
 import styles from "./product-films.module.css";
 
@@ -128,27 +128,12 @@ export function ProductFilms({ cashOnly = false }: { cashOnly?: boolean }) {
   );
 }
 
-const cuts = [
-  [8, "Product reveal"],
-  [16, "Texture"],
-  [24, "Application"],
-] as const;
 export function ProductUGC({ featured = false, compact = false }: { featured?: boolean; compact?: boolean }) {
   const Heading = featured ? "h3" : "h2";
-  const [start, select] = useState<number | null>(null);
+  const [started, start] = useState(false);
   const [failed, fail] = useState(false);
-  const ref = useRef<HTMLVideoElement>(null);
   const url = "/media/vellune-product.mp4",
     poster = "/media/vellune-film.webp";
-  function play(seconds: number) {
-    const player = ref.current;
-    if (!player) {
-      select(seconds);
-      return;
-    }
-    player.currentTime = seconds;
-    player.play().catch(() => player.focus());
-  }
   return (
     <section
       className={[styles.ugc, featured && styles.featured, compact && styles.compact].filter(Boolean).join(" ")}
@@ -166,30 +151,17 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
           See how Dew Veil fits into a morning routine, from the first touch of
           cream to the finish on skin.
         </p>
-        <div
-          className={styles.cuts}
-          role="group"
-          aria-label="Jump to a moment in the video"
-        >
-          {cuts.map(([seconds, label]) => (
-            <button key={seconds} onClick={() => play(seconds)}>
-              <span>0:{String(seconds).padStart(2, "0")}</span>
-              {label}
-              <Play size={13} />
-            </button>
-          ))}
-        </div>
         <Link className="pill dark" href="/start?type=UGC%20video">
           Plan a product video <ArrowUpRight />
         </Link>
       </div>
       <div className={styles.screen}>
         <div className={styles.frame}>
-          {start === null ? (
+          {!started ? (
             <button
               type="button"
               aria-label="Play Vellune Dew Veil skincare film, 40 seconds"
-              onClick={() => play(0)}
+              onClick={() => start(true)}
             >
               <Image src={poster} alt="" fill unoptimized />
               <span className={styles.play}>
@@ -201,7 +173,6 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
             <video
               data-studio-film
               onPlay={pauseOthers}
-              ref={ref}
               aria-label="Vellune Dew Veil morning routine"
               controls
               playsInline
@@ -209,7 +180,6 @@ export function ProductUGC({ featured = false, compact = false }: { featured?: b
               poster={poster}
               src={url}
               onLoadedMetadata={(e) => {
-                if (start) e.currentTarget.currentTime = start;
                 e.currentTarget.focus({ preventScroll: true });
               }}
               onError={() => fail(true)}

@@ -199,33 +199,6 @@
   line-height: 1.5;
   margin: 0;
 }
-.cuts {
-  margin: 22px 0 26px;
-}
-.cuts button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 44px;
-  border-bottom: 1px solid #54463440;
-  font-size: 15px;
-  text-align: left;
-}
-.cuts button:first-child {
-  border-top: 1px solid #54463440;
-}
-.cuts button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.cuts span {
-  font: 13px var(--mono);
-  color: #675338;
-}
-.cuts svg {
-  margin-left: auto;
-}
 .screen {
   min-width: 0;
 }
@@ -257,10 +230,6 @@
   }
   .screen {
     order: 1;
-  }
-  .cuts {
-    order: 3;
-    margin: 0;
   }
   .ugcCopy a {
     order: 4;
@@ -313,5 +282,3 @@
 .compact .ugcCopy a {order:5}
 .ugc.compact .ugcCopy h2 {font-size:32px;margin:0}
 .compact .ugcCopy em {display:inline}
-.compact .cuts {margin:0}
-.compact .cuts button {font-size:15px}

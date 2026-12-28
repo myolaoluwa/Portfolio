@@ -33,7 +33,6 @@ export default function Home() {
             <ArrowUpRight />
           </Link>
         ))}
-        <div><a className="textlink" href="#spotlight">Try 8 more projects <ArrowUpRight /></a></div>
       </section>
       <section className="grove" aria-labelledby="grove-title">
         <Pine />
@@ -68,11 +67,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <div className="wrap">
-        <Spotlights />
-        <ProductFilms />
-      </div>
-      <Labs />
       <section className="wrap split block evidence" aria-labelledby="evidence-title">
         <h2 id="evidence-title">We build products for clients and run our own.</h2>
         <div>
@@ -202,6 +196,11 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <div className="wrap">
+        <ProductFilms />
+        <Spotlights />
+      </div>
+      <Labs />
     </main>
   );
 }

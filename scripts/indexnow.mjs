@@ -14,6 +14,13 @@ export function buildPayload({ origin, key, urls }) {
   return { host: new URL(origin).host, key, keyLocation: `${origin}/indexnow-key.txt`, urlList: [...new Set(urls)] };
 }
 
+export function matchesCanonical(html, url) {
+  const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/i)?.[0]
+    ?.match(/\bhref="([^"]+)"/i)?.[1];
+  if (!canonical) return false;
+  try { return new URL(canonical).href === url; } catch { return false; }
+}
+
 // Ignore build-specific script URLs, CSS class names and hydration data.
 export function contentDigest(html) {
   const visible = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '')
@@ -57,8 +64,8 @@ async function main() {
     const html = await response.text();
     if (deleted) {
       if (![404, 410].includes(response.status) || eligible.has(url)) throw Error(`Deleted URL must be 404/410 and absent from sitemap: ${url}`);
-    } else if (response.status !== 200 || !eligible.has(url) || !html.includes(`rel="canonical" href="${url}"`) || /name="robots" content="[^"]*noindex/.test(html) || response.headers.get('x-robots-tag')?.includes('noindex')) {
-      throw Error(`Not an eligible deployed canonical page: ${url}`);
+    } else if (response.status !== 200 || !eligible.has(url) || !matchesCanonical(html, url) || /name="robots" content="[^"]*noindex/.test(html) || response.headers.get('x-robots-tag')?.includes('noindex')) {
+      throw Error(`Not an eligible deployed canonical page (HTTP ${response.status}): ${url}`);
     }
     const hash = contentDigest(deleted ? `deleted:${response.status}` : html);
     const previous = ledger[url];

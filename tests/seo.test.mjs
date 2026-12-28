@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { buildPayload, contentDigest } from '../scripts/indexnow.mjs';
+import { buildPayload, contentDigest, matchesCanonical } from '../scripts/indexnow.mjs';
 
 test('IndexNow ignores deployment churn and detects meaningful page changes', () => {
   const page = '<title>CRM</title><main class="a"><a href="/start">Start</a></main><script>build1</script>';
@@ -151,4 +151,11 @@ test('IndexNow payload rejects foreign hosts, query variants and missing credent
   assert.equal(buildPayload(sample).keyLocation, 'https://delightech.net/indexnow-key.txt');
   assert.equal(buildPayload({ ...sample, urls: [...sample.urls, ...sample.urls] }).urlList.length, 1);
   for (const override of [{ origin: 'https://staging.example' }, { key: '' }, { urls: [] }, { urls: ['https://foreign.example/'] }, { urls: ['https://delightech.net/?utm_source=test'] }]) assert.throws(() => buildPayload({ ...sample, ...override }));
+});
+
+test('IndexNow accepts the production root canonical with or without a trailing slash', () => {
+  const home = 'https://delightech.net/';
+  assert.ok(matchesCanonical('<link rel="canonical" href="https://delightech.net"/>', home));
+  assert.ok(matchesCanonical('<link href="https://delightech.net/" rel="canonical">', home));
+  assert.equal(matchesCanonical('<link rel="canonical" href="https://delightech.net/work">', home), false);
 });

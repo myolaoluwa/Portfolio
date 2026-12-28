@@ -78,17 +78,18 @@ require("./agency-browser.cjs")(
     await page.reload();
     await pigeon.waitFor();
     for (const [choice, name, type] of [
-      ["Websites", "The Story House", "Website"],
+      ["Websites", null, "Website"],
       ["Web apps", "Portlix", "Web application"],
       ["Mobile apps", "Cashflow", "Mobile app"],
     ]) {
       await pigeon.click();
       await click(choice);
       const dialog = page.getByRole("dialog");
-      assert.equal(
-        await dialog.getByRole("link", { name: "See " + name }).count(),
-        1,
-      );
+      if (name) {
+        assert.equal(await dialog.getByRole("link", { name: "See " + name }).count(), 1);
+      } else {
+        assert.equal(await dialog.getByRole("link", { name: "View service details" }).getAttribute("href"), "/services/business-websites");
+      }
       if (type === "Mobile app") {
         await dialog.getByRole("link", { name: "Start my brief" }).click();
         await page.locator(".suggestion").filter({ hasText: /mobile apps/i }).waitFor();

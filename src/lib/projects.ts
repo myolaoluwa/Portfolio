@@ -51,6 +51,7 @@ export const projects: Project[] = [
     category: "Agency websites",
     type: "Client website · Book services agency",
     image: "story",
+    url: "https://the-story-house-delta.vercel.app/",
     title: "Find the right help for a manuscript.",
     problem:
       "An author with a rough draft may not know whether to ask for editing, design or publishing support.",
@@ -98,6 +99,7 @@ export const projects: Project[] = [
     category: "Agency websites",
     type: "Client website · Publishing agency",
     image: "bookforge",
+    url: "https://bookforge.ink/",
     title: "Turn publishing choices into a clear brief.",
     problem:
       "For first-time authors, picking a format, platform and production service can feel like three separate research projects.",

@@ -105,7 +105,7 @@ function Phone({
         width={680}
         height={1470}
         loading={priority ? "eager" : "lazy"}
-        unoptimized
+        sizes="(max-width: 740px) 180px, 260px"
       />
     </div>
   );
@@ -119,7 +119,7 @@ export function Visual({ p, hero = false, alternate = false }: { p: Project; her
           width={1440}
           height={935}
           alt="Cashflow dashboard with three cashbooks and their combined balance"
-          unoptimized
+          sizes="(max-width: 740px) 90vw, 640px"
         />
         <Image
           src={alternate ? "/media/cash-current-entry.webp" : "/media/cash-current-books.webp"}
@@ -211,7 +211,8 @@ export function Hero() {
         alt=""
         fill
         preload
-        unoptimized
+        sizes="(max-width: 740px) 680px, 100vw"
+        quality={65}
         className="backdrop"
       />
       <Overture />

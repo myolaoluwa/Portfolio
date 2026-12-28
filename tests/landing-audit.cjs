@@ -29,10 +29,8 @@ require("./agency-browser.cjs")(
       }
       assert.equal(await page.locator(".hero .controls").count(), 0);
       assert.equal(await page.locator(".hero .watchReel:visible").count(), 1);
-      assert.equal(
-        await page.locator(".hero .backdrop").getAttribute("src"),
-        "/media/above.webp",
-      );
+      const backdrop = new URL(await page.locator(".hero .backdrop").getAttribute("src"), page.url());
+      assert.equal(backdrop.searchParams.get("url") ?? backdrop.pathname, "/media/above.webp");
       if (width <= 900) {
         await click("Open menu");
         await page.keyboard.press("Escape");

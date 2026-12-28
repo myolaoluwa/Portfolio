@@ -1691,16 +1691,8 @@ em {
 .address {
   color: #fff;
   padding: clamp(28px, 3.3vw, 65px);
-  background:
-    linear-gradient(180deg, #0d251e 2%, #0e2921e8 47%, transparent 90%),
-    url(/media/airmail.webp) 44% bottom / 100% auto no-repeat,
-    #0a251e;
+  background: linear-gradient(145deg, #112e27, #0a251e);
   border-radius: 14px;
-  padding-bottom: 65%;
-}
-.address .eyebrow {
-  color: var(--accent);
-  margin-bottom: 24px;
 }
 .letters .address h1 {
   font-size: clamp(46px, 5.5vw, 94px);
@@ -1782,21 +1774,15 @@ em {
   .letters {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
   }
   .letters > * {
     width: 100%;
   }
   .address {
-    background:
-      linear-gradient(90deg, #0d261ef0, #0d261ebd),
-      url(/media/airmail.webp) center 40% / cover;
-    padding: 25px;
+    padding: 16px 20px;
   }
-  .address .eyebrow {
-    font-size: 10px;
-    margin-bottom: 14px;
-  }
+  .letters .address h1 { margin: 0; }
   .letters .address p {
     font-size: 16px;
     line-height: 1.45;
@@ -1809,7 +1795,7 @@ em {
     padding-top: 24px;
   }
   .letter {
-    padding-top: 18px;
+    padding-top: 0;
   }
   .letters .address h1 {
     font-size: clamp(36px, 10vw, 54px);

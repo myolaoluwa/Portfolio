@@ -42,10 +42,16 @@ export default async function Work(props: PageProps<"/work/[slug]">) {
             <a className="textlink" href={storeUrl}>Read user reviews on Google Play <ArrowUpRight /></a>
           )}
         </div>
-        <Link className="pill dark" href={"/start?project=" + p.slug}>
-          {p.image ? "Plan a similar website" : "Plan a similar app"}{" "}
-          <ArrowUpRight />
-        </Link>
+        {p.image && p.url ? (
+          <a className="pill dark" href={p.url} target="_blank" rel="noopener noreferrer">
+            Visit live website <ArrowUpRight aria-hidden="true" />
+          </a>
+        ) : (
+          <Link className="pill dark" href={"/start?project=" + p.slug}>
+            {p.image ? "Plan a similar website" : "Plan a similar app"}{" "}
+            <ArrowUpRight />
+          </Link>
+        )}
       </div>
       <nav className="chapters" aria-label="Case study">
         <a href="#preview">
@@ -110,7 +116,7 @@ export default async function Work(props: PageProps<"/work/[slug]">) {
         <div>
           <p>{p.benefit}</p>
           <div className="actions">
-            {p.url && (
+            {!p.image && p.url && (
               <a className="pill dark" href={p.url}>
                 {p.slug === "oracle" ? "View source" : "Visit " + p.name}
                 <ArrowUpRight />
@@ -139,7 +145,7 @@ export default async function Work(props: PageProps<"/work/[slug]">) {
       </div>
       <div className="row">
         <Link href={"/start?project=" + p.slug} className="pill dark">
-          Use {p.name} as a reference <ArrowUpRight />
+          {p.image ? "Plan a similar website" : `Use ${p.name} as a reference`} <ArrowUpRight />
         </Link>
         <Link href={"/work/" + next.slug} className="textlink">
           Next project · {next.name} <ArrowUpRight />

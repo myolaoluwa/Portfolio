@@ -4,7 +4,6 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const cards = [
-  ["/", "Websites. Apps.", "AI automation.", "SaaS products & UGC video", "home"],
   ["/work", "Selected", "work.", "Design, development & film", "home"],
   ["/start", "Let’s build", "something.", "Tell us about your project", "airmail"],
   ["/about", "Inside", "DelighTech.", "Our people & process", "myolaoluwa-studio"],
@@ -68,7 +67,13 @@ try {
     #social .studio{object-position:80% 42%}
   `});
   mkdirSync("public/share",{recursive:true});
-  const manifest = {};
+  // Keep the approved homepage artwork when regenerating the page templates.
+  const manifest = {
+    "/": [
+      "studio-ef5d9d16ce",
+      "DelighTech — We design. We build. Light-mode Cashflow desktop and mobile screens in front of the floating studio. Explore our work."
+    ],
+  };
   for(const [route,first,second,caption,art] of cards) {
     const screen=art==="story"||art==="bookforge"||art.startsWith("websites/");
     const scene = screen || ["mobile","cash","home"].includes(art) ? "above" : art;

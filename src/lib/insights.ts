@@ -1,6 +1,7 @@
 export type Insight = {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   category: string;
   author: string;
@@ -8,6 +9,8 @@ export type Insight = {
   reviewed: boolean;
   publishedAt: string | null;
   updatedAt?: string;
+  introduction?: string;
+  closing?: string[];
   sections: { heading: string; paragraphs: string[]; points?: string[] }[];
   related: { title: string; href: string }[];
   references?: { title: string; href: string }[];
@@ -16,6 +19,68 @@ export type Insight = {
 // Original studio guidance, checked against the published project evidence.
 // The owner authorised publication as part of the SEO implementation.
 export const insights: Insight[] = [
+  {
+    "slug": "website-enquiry-check",
+    "title": "Is your website losing enquiries? Try this before a redesign",
+    "seoTitle": "Is your website losing enquiries? A 10-minute check for small businesses",
+    "description": "Test your website on a phone, check the customer journey and fix five common enquiry handoff gaps before a full redesign.",
+    "category": "Website readiness",
+    "author": "DelighTech",
+    "published": true,
+    "reviewed": true,
+    "publishedAt": "2026-12-30",
+    "introduction": "A polished website can still make it difficult for a customer to contact you. Before budgeting for a new design, try going through the same steps a new customer would take. You may discover that one practical fix would make your current site easier to use.",
+    "sections": [
+      {
+        "heading": "1. Start on your phone",
+        "paragraphs": [
+          "Open the homepage on a phone and imagine you have never heard of the business. Can you identify the service, who it is for and the next step without guessing? If you have more than one service, is there a clear way to find the right one? Ask someone outside your team to try the same thing."
+        ]
+      },
+      {
+        "heading": "2. Follow the primary call to action",
+        "paragraphs": [
+          "Choose the action that matters most: request a quote, book an appointment, enquire about a product or arrange a consultation. Tap the button. Check that it opens the intended page, that the page works on a small screen, and that the wording matches what happens next. If a button opens a form, keep required questions relevant to the actual enquiry."
+        ]
+      },
+      {
+        "heading": "3. Test a real handoff",
+        "paragraphs": [
+          "Send an approved test enquiry, using test details rather than someone else's personal information. Did a clear confirmation appear? Did the right inbox or system receive it? Can an appropriate team member find it and respond? Record what happened. A working form is only half the journey; the business needs to know who handles the request."
+        ]
+      },
+      {
+        "heading": "4. Check useful proof and information",
+        "paragraphs": [
+          "Look at the services page. Does it explain the outcomes, what is included and how to enquire? If you have genuine reviews, completed projects or useful qualifications, make that evidence easy to find. Remove out-of-date information and unsubstantiated claims."
+        ]
+      },
+      {
+        "heading": "5. Pick one improvement and measure it",
+        "paragraphs": [
+          "Write down the first obstacle you found. Choose a small correction, assign someone to handle it, and repeat the same test once it is fixed. If you measure enquiries, compare the relevant numbers over a meaningful period; don't assume that a change caused a result without supporting evidence."
+        ]
+      }
+    ],
+    "closing": [
+      "Want to check the rest of your customer journey and identify repetitive work you could simplify? DelighTech's free Business Growth Checklist covers ten questions across website readiness and automation. Use it online or download the PDF. No signup required.",
+      "If you find a problem that requires technical help, DelighTech builds websites, apps and business automation. You can explore our actual projects or discuss a specific challenge when you're ready."
+    ],
+    "related": [
+      {
+        "title": "Use the free Business Growth Checklist",
+        "href": "/insights/business-growth-checklist"
+      },
+      {
+        "title": "Explore our actual projects",
+        "href": "/work"
+      },
+      {
+        "title": "Discuss a specific challenge",
+        "href": "/start"
+      }
+    ]
+  },
   {
     slug: "how-to-scope-a-web-application",
     title: "How to scope a web application before development",
@@ -118,9 +183,13 @@ export function getPublishedInsights(entries: Insight[] = insights) {
   return entries.filter(entry =>
     entry.published && entry.reviewed && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug) &&
     entry.title.trim() && entry.description.trim() && entry.author.trim() &&
+    (!entry.seoTitle || entry.seoTitle.trim()) &&
+    (!entry.introduction || entry.introduction.trim()) &&
+    (!entry.closing || (entry.closing.length && entry.closing.every(text => text.trim()))) &&
     !entries.some(other => other !== entry && other.published && other.reviewed && (
       other.slug === entry.slug || other.title.trim().toLowerCase() === entry.title.trim().toLowerCase() ||
-      other.description.trim().toLowerCase() === entry.description.trim().toLowerCase())) &&
+      other.description.trim().toLowerCase() === entry.description.trim().toLowerCase() ||
+      (other.seoTitle || other.title).trim().toLowerCase() === (entry.seoTitle || entry.title).trim().toLowerCase())) &&
     validDate(entry.publishedAt) && (!entry.updatedAt || (validDate(entry.updatedAt) && entry.updatedAt >= entry.publishedAt!)) &&
     entry.sections.length > 0 && entry.sections.every(section =>
       section.heading.trim() && section.paragraphs.length > 0 && section.paragraphs.every(text => text.trim())),
@@ -132,6 +201,6 @@ export function getInsight(slug: string) {
 }
 
 export function readingMinutes(entry: Insight) {
-  const words = entry.sections.flatMap(section => [section.heading, ...section.paragraphs, ...(section.points || [])]).join(" ").trim().split(/\s+/).length;
+  const words = [entry.introduction || "", ...entry.sections.flatMap(section => [section.heading, ...section.paragraphs, ...(section.points || [])]), ...(entry.closing || [])].join(" ").trim().split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 200));
 }

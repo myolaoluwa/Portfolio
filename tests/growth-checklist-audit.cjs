@@ -9,7 +9,7 @@ const path = '/insights/business-growth-checklist';
     for (const width of [320, 390, 768, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       const thirdParty = [], errors = [];
-      page.on('request', request => { if (request.url().includes('sibforms.com') || request.url().includes('challenges.cloudflare.com')) thirdParty.push(request.url()); });
+      page.on('request', request => { if (request.url().includes('sibforms.com') || request.url().includes('challenges.cloudflare.com') || request.url().includes('umami.is/api/send')) thirdParty.push(request.url()); });
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + '/insights');
       await page.getByRole('link', { name: /Use the free checklist/ }).click();
@@ -35,7 +35,8 @@ const path = '/insights/business-growth-checklist';
       const join = page.getByRole('link', {name: /Join Growth Notes/});
       assert.match(await join.getAttribute('href'), /^https:\/\/2d939716\.sibforms\.com\/serve\//);
       assert.equal(await page.locator('main form, main iframe').count(), 0);
-      assert.deepEqual(thirdParty, [], 'No Brevo or Turnstile requests before explicit click');
+      assert.deepEqual(thirdParty, [], 'No Brevo, Turnstile or Umami requests before explicit click');
+      assert.equal(await page.getByRole('complementary', { name: 'Optional checklist analytics' }).count(), 0, 'Analytics remain off in default local/CI build');
       assert.deepEqual(errors, []);
       await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
       const issues = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations.map(item => ({ id:item.id, nodes:item.nodes.map(n=>n.target) })));

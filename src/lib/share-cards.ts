@@ -84,6 +84,10 @@ export const cards: Record<string, [string, string]> = {
     "insights-80de8c3a36",
     "DelighTech — Studio insights. Guides for planning a product"
   ],
+  "/insights/business-growth-checklist": [
+    "insights-business-growth-checklist-8e566ce8d6",
+    "DelighTech — Business Growth Checklist. Ten practical website and workflow checks."
+  ],
   "/insights/how-to-scope-a-web-application": [
     "insights-how-to-scope-a-web-application-3bc49a5e45",
     "DelighTech — Planning a web app. DelighTech insights"

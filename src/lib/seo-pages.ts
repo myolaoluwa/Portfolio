@@ -14,6 +14,7 @@ export function getPublicSeoPages() {
     { path: "/about" },
     { path: "/start" },
     { path: "/privacy" },
+    { path: "/insights/business-growth-checklist" },
     ...Object.values(projects).map(({ slug }) => ({ path: `/work/${slug}` })),
     ...films.map(({ slug }) => ({ path: "/films/" + slug })),
     ...serviceOffers.map(({ slug }) => ({ path: `/services/${slug}` })),

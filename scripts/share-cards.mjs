@@ -69,6 +69,7 @@ try {
   mkdirSync("public/share",{recursive:true});
   // Keep the approved homepage artwork when regenerating the page templates.
   const manifest = {
+    "/insights/business-growth-checklist": ["insights-business-growth-checklist-8e566ce8d6", "DelighTech — Business Growth Checklist. Ten practical website and workflow checks."],
     "/": [
       "studio-ef5d9d16ce",
       "DelighTech — We design. We build. Light-mode Cashflow desktop and mobile screens in front of the floating studio. Explore our work."

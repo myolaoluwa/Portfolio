@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             contact us about your privacy.
           </p>
           <span className={styles.updated}>
-            Last updated: December 26, 2026
+            Last updated: December 30, 2026
           </span>
         </div>
         <section>
@@ -52,6 +52,23 @@ export default function PrivacyPage() {
             your contact details and message for our team to follow up.
             You can also email hello@delightech.net directly.
             Please leave out sensitive information.
+          </p>
+        </section>
+        <section>
+          <h2>Growth Notes email newsletter</h2>
+          <p>
+            The Business Growth Checklist is free and does not collect your self-assessment answers.
+            If you choose to subscribe to Growth Notes, the link opens our separate Brevo-hosted
+            subscription form. Brevo processes your email address, opt-in and confirmation records, and
+            email delivery and unsubscribe records so we can send practical website and automation guidance,
+            project examples and occasional service updates. Cloudflare Turnstile helps protect the form
+            from automated submissions; your browser connects to the provider when you open it.
+          </p>
+          <p>
+            You can unsubscribe using the link in our emails or contact us at hello@delightech.net.
+            Newsletter and consent records are retained as needed to provide and administer subscriptions,
+            maintain opt-out records and meet applicable obligations; provider retention depends on the
+            account settings and operational requirements.
           </p>
         </section>
         <section>

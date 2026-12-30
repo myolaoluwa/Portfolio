@@ -719,6 +719,29 @@
         "Deliverables",
         "Questions"
       ]
+    },
+    {
+      "id": "business-growth-checklist",
+      "path": "/insights/business-growth-checklist",
+      "primary": "business growth checklist",
+      "secondary": [
+        "website and workflow self audit"
+      ],
+      "intent": "informational",
+      "audience": "Founders and small business owners assessing website and workflow readiness",
+      "relevance": "Ten practical questions with free PDF download; no sign-up required.",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "status": "existing",
+      "structure": [
+        "Website readiness",
+        "Workflow readiness",
+        "Optional newsletter"
+      ]
     }
   ],
   "expansion": [

@@ -1,8 +1,8 @@
 # Growth Notes measurement groundwork
 
-This branch is inactive by default. It does not turn on existing sitewide analytics,
+This configuration is inactive by default outside Vercel production. It does not turn on existing sitewide analytics,
 change Brevo, change Portlix, create a provider account, make payments, publish content,
-send emails or introduce a new database. Do not deploy or enable until reviewed.
+send emails or introduce a new database. The owner-approved public website ID and endpoint are isolated in src/lib/growth-analytics-build.ts.
 
 ## Traffic-source convention
 Use the existing checklist URL with one campaign tag on public posts:
@@ -16,23 +16,24 @@ Never include email, account IDs, names or private tokens in any URL. An unattri
 visit can be direct/untagged or unknown; browser privacy protections can remove referrers.
 The label describes the current checklist visit, not lifetime/first-click attribution.
 
-## Before activation
+## Activation and rollback
 The repo records DelighTech's existing Umami Cloud Hobby account and disabled legacy
 portfolio integration. Confirm current account access, current free-plan quota and
 retention, the existing website ID/domain ownership and active provider endpoint.
 Official current collect endpoint: https://gateway.umami.is/api/send
-(https://docs.umami.is/docs/api/sending-stats). A legacy Umami Cloud endpoint is also
-allowlisted for an account confirmed to require it. Do not provision a paid plan,
+(https://docs.umami.is/docs/api/sending-stats). The exact verified endpoint is the only accepted endpoint. Do not provision a paid plan,
 copy API keys into public env vars, or use a different provider without approval.
 
-Set the existing public collector URL and website ID plus the new switch
-NEXT_PUBLIC_GROWTH_ANALYTICS_ENABLED=true only after explicit approval. Keep legacy
+Vercel production builds inject the verified public website ID, collector endpoint,
+and enable switch into dedicated Growth-only variables via next.config.ts. Preview,
+development, and missing/unknown deployment environments fail closed. No secret
+or legacy sitewide setting is added or changed. Keep legacy
 AnalyticsPreferences and PerformanceMetrics unmounted. The new UI appears only on
 the checklist and only on the production domain when all three configuration values
 are valid. It requires a new independent, unselected analytics choice; previously
 granted portfolio analytics or newsletter consent is insufficient. Decline, privacy
-signals, missing storage or invalid config result in no collection. Set the switch
-false and rebuild to disable promptly. Clearing site storage also resets a choice.
+signals, missing storage or invalid config result in no collection. Set GROWTH_ANALYTICS_ENABLED=false in the production build environment and rebuild
+to disable promptly, or revert the isolated source activation commit. Clearing site storage also resets a choice.
 
 Use an owner-approved test on the public page after release, with clearly labelled
 test traffic, test both grant and decline, inspect the expected aggregate events and
@@ -73,6 +74,7 @@ client distinct IDs are provided, no raw URL, form answers, contact info or scre
 resolution are sent. Avoid claiming “anonymous” data.
 
 ## Review checks
-Run lint, unit tests, typecheck, build and HTTP release tests with the switch off (default).
+Run lint, unit tests, typecheck, build and HTTP release tests with the switch off (default outside production). Build-configuration tests cover
+production, preview, development, missing environment and the emergency disable flag.
 The focused unit tests simulate collector calls to assert privacy and source labels; they
 send no real telemetry. Verify with browser and actual account only after approval.

@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
+import { growthAnalyticsBuildEnv } from "./src/lib/growth-analytics-build";
 import { cards } from "./src/lib/share-cards";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: growthAnalyticsBuildEnv(process.env),
   async redirects() {
     return [
       { source: "/work/elara", destination: "/work", permanent: true },

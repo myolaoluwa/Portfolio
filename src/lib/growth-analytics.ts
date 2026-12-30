@@ -1,4 +1,4 @@
-import { analyticsConfiguration, privacySignalEnabled } from "./analytics";
+import { privacySignalEnabled } from "./analytics";
 
 // Separate from the previously disabled, site-wide telemetry. This preference
 // cannot be inferred from the old portfolio preference or newsletter consent.
@@ -17,13 +17,13 @@ export type GrowthEvent = typeof events[number];
 
 export function growthAnalyticsConfiguration() {
   if (process.env.NEXT_PUBLIC_GROWTH_ANALYTICS_ENABLED !== "true") return null;
-  const config = analyticsConfiguration();
+  const endpoint = process.env.NEXT_PUBLIC_GROWTH_ANALYTICS_COLLECT_URL;
+  const website = process.env.NEXT_PUBLIC_GROWTH_ANALYTICS_WEBSITE_ID;
   // The existing approved account is Umami Cloud; fail closed if the
   // configuration is absent or points anywhere except its documented endpoints.
-  if (!config || ![
-    "https://gateway.umami.is/api/send", "https://cloud.umami.is/api/send",
-  ].includes(config.endpoint)) return null;
-  return config;
+  if (endpoint !== "https://gateway.umami.is/api/send" ||
+      !website || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(website)) return null;
+  return { endpoint, website };
 }
 
 export function growthAnalyticsAvailable() {

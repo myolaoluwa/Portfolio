@@ -87,7 +87,16 @@ const base = process.env.BASE_URL || `http://127.0.0.1:${port}`;
         assert.equal(crumbs[1].position, 2);
         assert.equal(crumbs[1].item, `${canonicalOrigin}${path}`);
       }
-      if (path.startsWith('/insights/')) {
+      if (path === '/insights/business-growth-checklist') {
+        assert.ok(schemas.some(item => item['@type'] === 'WebPage' && item.url === canonical));
+        assert.ok(html.includes('href="/resources/business-growth-checklist.pdf"'));
+        assert.match(html, /https:\/\/2d939716\.sibforms\.com\/serve\//);
+        assert.ok(!html.includes('<form'));
+        const resource = await fetch(new URL('/resources/business-growth-checklist.pdf', base));
+        assert.equal(resource.status, 200);
+        assert.match(resource.headers.get('content-type') || '', /application\/pdf/);
+        assert.ok(Buffer.from(await resource.arrayBuffer()).subarray(0, 5).equals(Buffer.from('%PDF-')));
+      } else if (path.startsWith('/insights/')) {
         const article = schemas.find(item => item['@type'] === 'Article');
         assert.ok(article?.headline && article.datePublished);
         assert.equal(article.mainEntityOfPage, canonical);

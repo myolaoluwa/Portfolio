@@ -13,7 +13,7 @@ const title = "Insights — Software & Product Decisions | DelighTech";
 const description = "Practical perspectives on planning websites, web applications and mobile products, from the DelighTech studio.";
 export const metadata: Metadata = {
   ...pageMetadata({ title, description, path: "/insights" }),
-  robots: { index: indexingEnabled && articles.length > 0, follow: indexingEnabled },
+  robots: { index: indexingEnabled, follow: indexingEnabled },
 };
 
 export default function InsightsPage() {
@@ -24,6 +24,14 @@ export default function InsightsPage() {
       <span className={styles.eyebrow}>DELIGHTECH / STUDIO NOTES</span>
       <h1 id="insights-title">Better decisions.<br />More useful software.</h1>
       <p>Practical perspectives on what to build, how to scope it, and what to consider before bringing a digital product to life.</p>
+    </section>
+    <section className={styles.section} aria-labelledby="growth-resource">
+      <div className={styles.boundary}>
+        <span className={styles.eyebrow}>FREE FIELD GUIDE / 10 MINUTES</span>
+        <h2 id="growth-resource">Business Growth Checklist</h2>
+        <p>Find practical website and workflow improvements with ten checks and a free two-page PDF. No contact details required.</p>
+        <Link className={styles.inlineLink} href="/insights/business-growth-checklist">Use the free checklist <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
     </section>
     <section className={styles.section} aria-labelledby="articles-title">
       <h2 id="articles-title">From the studio.</h2>

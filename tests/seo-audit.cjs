@@ -83,7 +83,7 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
       const target = new URL(href, new URL(path, origin));
       if (target.origin !== origin) { if (target.protocol === 'https:') externals.add(target.href); continue; }
       // Check downloadable assets independently of the HTML page graph.
-      const mime = target.pathname === '/DelighTech.pdf' ? 'application/pdf'
+      const mime = ['/DelighTech.pdf','/resources/business-growth-checklist.pdf'].includes(target.pathname) ? 'application/pdf'
         : /^\/media\/[\w/-]+\.webp$/.test(target.pathname) ? 'image/webp' : null;
       if (mime) {
         const asset = await fetch(new URL(target.pathname, base), { method: 'HEAD', redirect: 'manual' });

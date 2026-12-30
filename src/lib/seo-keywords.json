@@ -742,6 +742,31 @@
         "Workflow readiness",
         "Optional newsletter"
       ]
+    },
+    {
+      "id": "website-enquiry-check",
+      "path": "/insights/website-enquiry-check",
+      "primary": "website enquiry check",
+      "secondary": [
+        "website enquiry journey checklist"
+      ],
+      "intent": "informational",
+      "audience": "Small business owners checking website enquiries before considering redesign",
+      "relevance": "Five practical steps with a clear internal link to the free Business Growth Checklist.",
+      "evidence": "inferred",
+      "sources": [
+        "repository"
+      ],
+      "metricsVerified": false,
+      "competition": null,
+      "status": "existing",
+      "structure": [
+        "Phone check",
+        "Primary CTA",
+        "Enquiry handoff",
+        "Proof and information",
+        "Measure one fix"
+      ]
     }
   ],
   "expansion": [

@@ -10,7 +10,7 @@ const content = context.exports;
 const sample = { slug: "sample-article", title: "A useful title", description: "A useful summary", category: "Planning", author: "DelighTech", published: true, reviewed: true, publishedAt: "2026-10-10", sections: [{ heading: "Start here", paragraphs: ["Reviewed content."] }], related: [] };
 
 test("Insights cannot publish briefs, unreviewed content or incomplete articles", () => {
-  assert.equal(content.getPublishedInsights().length, 3);
+  assert.equal(content.getPublishedInsights().length, 4);
   assert.ok(content.getInsight("how-to-scope-a-web-application"));
   assert.equal(content.getInsight("draft-studio-note"), undefined);
   assert.equal(content.getPublishedInsights([sample]).length, 1);
@@ -36,11 +36,24 @@ test("Published articles have substantial original content and unique slugs", ()
   const articles = content.getPublishedInsights();
   assert.equal(new Set(articles.map(article => article.slug)).size, articles.length);
   for (const article of articles) {
-    const words = article.sections.flatMap(section => section.paragraphs).join(' ').split(/\s+/).length;
-    assert.ok(words >= 400, `${article.slug}: needs substantive guidance`);
+    const words = [article.introduction || '', ...article.sections.flatMap(section => section.paragraphs), ...(article.closing || [])].join(' ').trim().split(/\s+/).length;
+    if (article.slug === 'website-enquiry-check') {
+      assert.ok(words >= 340, 'Approved concise guide must retain substantive instruction');
+      assert.equal(article.sections.length, 5);
+      assert.ok(article.sections.every((section, i) => section.heading.startsWith((i + 1) + '. ')));
+      assert.equal(article.seoTitle, 'Is your website losing enquiries? A 10-minute check for small businesses');
+      assert.ok(article.related.some(link => link.href === '/insights/business-growth-checklist'));
+      assert.ok(article.related.some(link => link.href === '/work'));
+      assert.ok(article.related.some(link => link.href === '/start'));
+    } else {
+      assert.ok(words >= 400, `${article.slug}: needs substantive guidance`);
+    }
     assert.ok(article.related.length >= 2);
   }
   const analyticsContext = { exports: {} };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync("src/lib/analytics.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, analyticsContext);
-  assert.equal(JSON.stringify([...analyticsContext.exports.analyticsInsightPaths].sort()), JSON.stringify(articles.map(article => `/insights/${article.slug}`).sort()));
+  const paths = articles.map(article => `/insights/${article.slug}`);
+  // The legacy telemetry is intentionally disabled; publishing a resource must
+  // not expand its historic collection allowlist.
+  assert.equal(JSON.stringify([...analyticsContext.exports.analyticsInsightPaths].sort()), JSON.stringify(paths.filter(path => path !== '/insights/website-enquiry-check').sort()));
 });

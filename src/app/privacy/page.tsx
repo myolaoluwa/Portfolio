@@ -1,3 +1,4 @@
+import { growthAnalyticsConfiguration } from "@/lib/growth-analytics";
 import { pageMetadata } from "@/lib/seo-metadata";
 import styles from "./privacy.module.css";
 
@@ -10,6 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   const email = "hello@delightech.net";
+  const growthAnalytics = Boolean(growthAnalyticsConfiguration());
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#privacy-content">
@@ -74,11 +76,29 @@ export default function PrivacyPage() {
         <section>
           <h2>3. Optional analytics</h2>
           <p>
-            Optional analytics is disabled on this portfolio. We do not load the
-            Umami integration or send portfolio page views, interaction events
-            or Core Web Vitals measurements to it. No analytics permission prompt or
-            preferences button is displayed. We do not enable advertising
-            trackers, session replay or cross-device identity tracking.
+            Optional analytics is disabled across the general portfolio. We do not load
+            the site-wide Umami integration or send general portfolio page views,
+            interaction events or Core Web Vitals measurements to it. We do not enable
+            advertising trackers, session replay or cross-device identity tracking.
+          </p>
+          {growthAnalytics ? <p>
+            On the Business Growth Checklist only, you may independently choose optional
+            Umami analytics. If allowed, we send the page path, an allowlisted broad
+            traffic source and campaign category, and counts of visits and clicks on
+            the PDF, signup and project-enquiry links. We do not transmit your checklist
+            answers, email, full URLs, raw referrer, screen resolution, form contents
+            or client visitor identifiers. The existing analytics provider receives
+            ordinary network information, including your IP address and browser
+            information, and may derive sessions. We do not match these records to contact
+            or payment records. You can decline or withdraw at any time in the
+            checklist analytics preferences. The checklist and PDF remain free.
+          </p> : <p>
+            No checklist analytics are collected and no checklist analytics preference
+            is displayed. The checklist and PDF work without analytics.
+          </p>}
+          <p>
+            Newsletter consent and analytics consent are separate; subscribing does not
+            enable analytics.
           </p>
         </section>
         <section>
@@ -94,6 +114,10 @@ export default function PrivacyPage() {
             preference to activate tracking, even if you previously allowed
             analytics. You may remove the old preference by clearing this
             website’s browser storage.
+            {growthAnalytics && <> If you choose a checklist analytics setting, it is
+            saved separately as <code>delightech.growth-analytics-choice</code>. It
+            stores only your preference, not a visitor ID; clearing site storage
+            resets it.</>}
           </p>
         </section>
         <section>

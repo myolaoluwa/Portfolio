@@ -6,6 +6,7 @@ import { StructuredData } from "@/components/structured-data";
 import { pageMetadata } from "@/lib/seo-metadata";
 import { siteUrl } from "@/lib/site-config";
 import { Checklist } from "./checklist";
+import { GrowthAnalytics } from "./growth-analytics";
 import styles from "./growth.module.css";
 
 const path = "/insights/business-growth-checklist";
@@ -31,7 +32,7 @@ export default function GrowthPage() {
             <div className={styles.eyebrow}>FIELD GUIDE 01 / 10 MINUTES, NO SIGN-UP</div>
             <h1 id="growth-title">Build a business that <em>works better.</em></h1>
             <p className={styles.lead}>Find the small website and workflow gaps that waste time, lose enquiries and slow your next step. Get a clear starting point in just ten minutes.</p>
-            <div className={styles.actions}><a className={styles.primary} href="#audit">Start the free check <ArrowDownRight size={18} aria-hidden="true" /></a><a className={styles.secondary} href={pdf} download>Download the PDF <ArrowDown size={18} aria-hidden="true" /></a></div>
+            <div className={styles.actions}><a className={styles.primary} href="#audit">Start the free check <ArrowDownRight size={18} aria-hidden="true" /></a><a className={styles.secondary} href={pdf} download data-growth-event="growth_pdf_click">Download the PDF <ArrowDown size={18} aria-hidden="true" /></a></div>
             <p className={styles.reassurance}><Check size={18} aria-hidden="true" /> Free to use. No account, no email, no sales call.</p>
           </div>
           <div className={styles.art} aria-label="Two-page Business Growth Checklist">
@@ -51,20 +52,21 @@ export default function GrowthPage() {
       <div><span className={styles.trustIcon} aria-hidden="true">02</span><div><b>Your information stays yours.</b><p>The check runs in this page. We don’t ask for private business details.</p></div></div>
       <div><span className={styles.trustIcon} aria-hidden="true">03</span><div><b>You’re in control.</b><p>Access the resource whether or not you subscribe.</p></div></div>
     </section>
+    <GrowthAnalytics />
     <Checklist />
     <section className={styles.notes} id="notes" aria-labelledby="growth-notes-title">
       <div className={styles.notesGrid}>
         <div className={styles.notesCopy}><span className={styles.eyebrow}>DELIGHTECH GROWTH NOTES</span><h2 id="growth-notes-title">Keep learning.<br /><em>One useful idea at a time.</em></h2><p>Practical weekly guidance for founders and business owners building websites, apps and better systems. Real project lessons, useful tips and occasional service updates.</p><ul className={styles.noteItems}><li>01 / Website improvements that make enquiries easier</li><li>02 / Simple automation ideas you can actually try</li><li>03 / Lessons from genuine DelighTech work</li></ul></div>
         <div className={styles.signup}>
           <span className={styles.miniLabel}>COMPLETELY OPTIONAL</span><h3>Get the next Growth Note.</h3><p>A useful weekly email. You choose whether to stay.</p>
-          <a className={styles.primary} href={formUrl} referrerPolicy="no-referrer">Join Growth Notes <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className={styles.primary} href={formUrl} referrerPolicy="no-referrer" data-growth-event="growth_signup_click">Join Growth Notes <ArrowUpRight size={18} aria-hidden="true" /></a>
           <p className={styles.signupFine}>Opens the secure Brevo signup form. Enter your email and consent, then confirm your subscription in your inbox. Unsubscribe at any time. <Link href="/privacy">Privacy notice</Link>.</p>
         </div>
       </div>
     </section>
     <section className={styles.about} aria-labelledby="growth-about">
       <div><span className={styles.eyebrow}>MEET THE MAKERS</span><h2 id="growth-about">Ideas to build.<br />People to <em>help.</em></h2></div>
-      <div><p>DelighTech is a web, app and AI automation agency. We build practical digital products and workflows with the businesses that use them. You’re welcome to use this guide yourself, share it, or ask us a question.</p><div className={styles.proofLinks}><Link href="/work">Explore our actual projects <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/start">Discuss a project, if you’re ready <ArrowUpRight size={16} aria-hidden="true" /></Link></div></div>
+      <div><p>DelighTech is a web, app and AI automation agency. We build practical digital products and workflows with the businesses that use them. You’re welcome to use this guide yourself, share it, or ask us a question.</p><div className={styles.proofLinks}><Link href="/work">Explore our actual projects <ArrowUpRight size={16} aria-hidden="true" /></Link><Link href="/start" data-growth-event="growth_enquiry_click">Discuss a project, if you’re ready <ArrowUpRight size={16} aria-hidden="true" /></Link></div></div>
     </section>
   </main>;
 }
